@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="MitLib.Modules.Reports.Views.GUILogView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:System="clr-namespace:System;assembly=mscorlib"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding cmdLoadedCommand}"
+             behavior:ElementLoadUnloadBehavior.UnLoadedCommand="{Binding cmdUnLoadedCommand}"
+             mc:Ignorable="d" 
+             d:DesignHeight="800"  d:DesignWidth="850">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}"/>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinWidth" Value="280"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid IsEnabled="{Binding isenabled}" Visibility="{Binding isaccessright, Converter={StaticResource BoolToVis}}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Expander Grid.Column="0" IsExpanded="{Binding IsFileListExpand}" Header="{Binding LBGUIEventLogFile}" ExpandDirection="Right" Template="{StaticResource MiTVertiHeaderExpander}">
+        <GroupBox VerticalAlignment="Stretch" Style="{StaticResource MiTScrollableGBStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                  </Grid.RowDefinitions>
+                    <DataGrid Grid.Row="0" ItemsSource="{Binding LogFileInfoList}"
+                          SelectedItem="{Binding SelectedFile}"
+                          CanUserSortColumns="True"
+                          MouseDoubleClick="DataGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="File Name" Width="Auto" Binding="{Binding FileName}" />
+                            <DataGridTextColumn Header="Date/Time" Width="Auto" Binding="{Binding ModifieddDate}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <Button Grid.Row="1" Content="{Binding LBView}" Command="{Binding cmdViewLog}"/>
+                    <Button Grid.Row="2" Content="{Binding LBSnapShot}" Command="{Binding CmdSnapShot}"/>
+             </Grid>
+        </GroupBox>
+        </Expander>
+        <GroupBox Grid.Column="1" Header="{Binding LBGUIEventLogData}" VerticalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <ListView ItemsSource="{Binding GUIEventLogDataList}" 
+                          AlternationCount="2" ScrollViewer.CanContentScroll="True" 
+                          ScrollViewer.HorizontalScrollBarVisibility="Visible" HorizontalAlignment="Stretch">
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="Background" Value="AliceBlue" />
+                            <Setter Property="BorderBrush" Value="BlanchedAlmond" />
+                            <Setter Property="BorderThickness" Value="2" />
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Foreground" Value="Red" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                </ListView>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

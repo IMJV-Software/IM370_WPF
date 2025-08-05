@@ -1,0 +1,155 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.WaferTableModulePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCPackagePageViews"
+             xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             xmlns:mitctrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+    </UserControl.Resources>
+    <GroupBox Header="{Binding GroupHeader}" Style="{StaticResource MiTScrollableGBStyle}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                <GroupBox Header="Conveyor Auto Width Adjustable Setting">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" DockPanel.Dock="Left" Text="Conveyor Clamper Up / Down Dwell" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" DockPanel.Dock="Left" Text="Conveyor After Stopper Up Dwell" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" DockPanel.Dock="Left" Text="Conveyor After Stopper Down Dwell" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" DockPanel.Dock="Left" Text="Conveyor Before Off Dwell" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" DockPanel.Dock="Left" Text="Conveyor Standby Pos Offset" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" DockPanel.Dock="Left" Text="Conveyor Unloading Before Off Dwell" />
+                        <CheckBox Grid.Row="6" Grid.Column="0" Content="Bypass Clamper Up" IsChecked ="{Binding IsBypassClamperUp}" />
+                        <CheckBox Grid.Row="7" Grid.Column="0" Content="Without Clamper" IsChecked ="{Binding IsWithoutClamper}" />
+                        <CheckBox Grid.Row="8" Grid.Column="0" Content="Without Stopper" IsChecked ="{Binding IsWithoutStopper}" />
+                        <CheckBox Grid.Row="9" Grid.Column="0" Content="Bypass SMEMA" IsChecked ="{Binding IsBypassSMEMA}" />
+                        <mitCtrl:IntegerTextBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding ConveyorClamperDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding ConveyorAfterStopperUpDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding ConveyorAfterStopperDownDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding ConveyorBeforeOffDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding ConveyorStandbyPosOffset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="5" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding ConveyorUnloadingBeforeOffDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                    </Grid>
+                </GroupBox>   
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                <GroupBox Header="Gantry Table Setting">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" DockPanel.Dock="Left" Text="Gantry Table After Move Dwell" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" DockPanel.Dock="Left" Text="Gantry Table Center X Pos Offset" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" DockPanel.Dock="Left" Text="Gantry Table Center Y Pos Offset" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" DockPanel.Dock="Left" Text="Gantry Table Inspect Z Pos Offset" />
+                        <mitCtrl:IntegerTextBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding GantryTableAfterMoveDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding GantryTableCenterXPosOffset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding GantryTableCenterYPosOffset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding GantryTableInspectZPosOffset}" ErrorCounter="{Binding ErrorCounter}"/>
+                    </Grid>
+                </GroupBox>
+                <GroupBox Header="On the fly Vision Setting">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" DockPanel.Dock="Left" Text="Starting Point (um)" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" DockPanel.Dock="Left" Text="Ending Point (um)" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" DockPanel.Dock="Left" Text="Pulse Interval (um)" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" DockPanel.Dock="Left" Text="Pulse Width (ms)" />
+                        <mitctrl:IntegerTextBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding OTFStartPoint}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding OTFEndPoint}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding OTFPulseInterval}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding OTFPulseWidth}" ErrorCounter="{Binding ErrorCounter}"/>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                <GroupBox Header="Transfer Conveyor Stepper Motor" Visibility="{Binding IsConveyorStepperMotor,Converter={StaticResource BoolToVis}}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Forward Speed (rps)" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Forward Acceleration (rps/s)" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Forward Deceleration (rps/s)" />
+                        <CheckBox Grid.Row="3" Grid.Column="0" Content="With Reverse Seqeunce" IsChecked ="{Binding IsWithReverseSeqeunce}" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Backward Speed (rps)" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Backward Acceleration (rps/s)" />
+                        <TextBlock Grid.Row="6" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Backward Deceleration (rps/s)" />
+                        <TextBlock Grid.Row="7" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Slow Speed (rps)" />
+                        <TextBlock Grid.Row="8" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Slow Acceleration (rps/s)" />
+                        <TextBlock Grid.Row="9" Grid.Column="0" DockPanel.Dock="Left" Text="Stepper Motor Slow Deceleration (rps/s))" />
+                        <mitctrl:DecimalTextBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorForwardSPD}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorForwardACC}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorForwardDCC}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorBackwardSPD}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="5" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorBackwardACC}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="6" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorBackwardDCC}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="7" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorSlowSPD}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="8" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorSlowACC}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:DecimalTextBox Grid.Row="9" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding TransferConveyorStepperMotorSlowDCC}" ErrorCounter="{Binding ErrorCounter}"/>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+            <UniformGrid Grid.Column="3" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" HorizontalAlignment="Right" Columns="1" IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.isenabled}">
+                <Button Content="Undo" Command="{Binding cmdUndo}" />
+                <Button Content="Save" Command="{Binding cmdSave}" IsEnabled="{Binding IsDataValid}" />
+                <Button Content="Exit" Command="{Binding cmdExit}"
+                        Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsExitVisible, Converter={StaticResource BoolToVis}}" />
+            </UniformGrid>
+        </Grid>
+    </GroupBox>
+</UserControl>

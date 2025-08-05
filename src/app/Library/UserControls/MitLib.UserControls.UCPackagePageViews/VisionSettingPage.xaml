@@ -1,0 +1,147 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.VisionSettingPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCPackagePageViews"
+             xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+    </UserControl.Resources>
+    <Grid>
+        <GroupBox Header="{Binding GroupHeader}" Style="{StaticResource MiTScrollableGBStyle}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0" IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsRecipeModule}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Column="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <GroupBox Grid.Row="0" Header="Vision Info">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width ="*" />
+                                        <ColumnDefinition Width ="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Vision ID" />
+                                    <mitCtrl:IntegerTextBox Grid.Column="1" IsEnabled="{Binding VisionIDEnable}" Number="{Binding VisionID}" ErrorCounter="{Binding ErrorCounter}" />
+                                </Grid>
+                            </GroupBox>
+                            <GroupBox Grid.Row="1" Header="Auto Verify Pt Row/Col">
+                                <StackPanel Orientation="Horizontal">
+                                    <UniformGrid Rows="6">
+                                        <CheckBox x:Name="EnablePt1" Content="Verify Pt1" IsChecked ="{Binding IsVerifyPt1}" />
+                                        <TextBlock Text="Auto Verify Pt 1 Row" IsEnabled="{Binding ElementName=EnablePt1, Path=IsChecked}" />
+                                        <TextBlock Text="Auto Verify Pt 1 Col" IsEnabled="{Binding ElementName=EnablePt1, Path=IsChecked}" />
+                                        <CheckBox x:Name="EnablePt2" Content="Verify Pt2" IsChecked ="{Binding IsVerifyPt2}" />
+                                        <TextBlock Text="Auto Verify Pt 2 Row" IsEnabled="{Binding ElementName=EnablePt2, Path=IsChecked}" />
+                                        <TextBlock Text="Auto Verify Pt 2 Col" IsEnabled="{Binding ElementName=EnablePt2, Path=IsChecked}" />
+                                    </UniformGrid>
+                                    <UniformGrid Rows="6">
+                                        <Label Content="" />
+                                        <mitCtrl:IntegerTextBox Number="{Binding AutoVerifyPt1Row}" IsEnabled="{Binding ElementName=EnablePt1, Path=IsChecked}" ErrorCounter="{Binding ErrorCounter}" />
+                                        <mitCtrl:IntegerTextBox Number="{Binding AutoVerifyPt1Col}" IsEnabled="{Binding ElementName=EnablePt1, Path=IsChecked}" ErrorCounter="{Binding ErrorCounter}" />
+                                        <Label Content="" />
+                                        <mitCtrl:IntegerTextBox Number="{Binding AutoVerifyPt2Row}" IsEnabled="{Binding ElementName=EnablePt2, Path=IsChecked}" ErrorCounter="{Binding ErrorCounter}" />
+                                        <mitCtrl:IntegerTextBox Number="{Binding AutoVerifyPt2Col}" IsEnabled="{Binding ElementName=EnablePt2, Path=IsChecked}" ErrorCounter="{Binding ErrorCounter}" />
+                                    </UniformGrid>
+                                </StackPanel>
+                            </GroupBox>
+                        </Grid>
+                    </Grid>
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <GroupBox Header="Verify Pt1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width ="Auto" />
+                                        <ColumnDefinition Width ="Auto" />
+                                        <ColumnDefinition Width ="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <ComboBox Grid.Row="0" Grid.Column="1"
+                                                ItemsSource="{Binding VerifyPt1TopList, NotifyOnSourceUpdated=True}"
+                                                Text="{Binding SelectedVerifyPt1TopList}" />
+                                    <ComboBox Grid.Row="1" Grid.Column="0"
+                                                ItemsSource="{Binding VerifyPt1LeftList}"
+                                                Text="{Binding SelectedVerifyPt1LeftList}" />
+                                    <ComboBox Grid.Row="1" Grid.Column="1"
+                                                ItemsSource="{Binding VerifyPt1CenterList}"
+                                                Text="{Binding SelectedVerifyPt1CenterList}" />
+                                    <ComboBox Grid.Row="1" Grid.Column="2"
+                                                ItemsSource="{Binding VerifyPt1RightList}"
+                                                Text="{Binding SelectedVerifyPt1RightList}" />
+                                    <ComboBox Grid.Row="2" Grid.Column="1"
+                                                ItemsSource="{Binding VerifyPt1BottonList}"
+                                                Text="{Binding SelectedVerifyPt1BottonList}" />
+                                </Grid>
+                            </GroupBox>
+                        </Grid>
+                        <Grid Grid.Row="1">
+                            <GroupBox Header="Verify Pt2">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width ="Auto" />
+                                        <ColumnDefinition Width ="Auto" />
+                                        <ColumnDefinition Width ="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <ComboBox Grid.Row="0" Grid.Column="1"
+                                                ItemsSource="{Binding VerifyPt2TopList}"
+                                                Text="{Binding SelectedVerifyPt2TopList}" />
+                                    <ComboBox Grid.Row="1" Grid.Column="0"
+                                                ItemsSource="{Binding VerifyPt2LeftList}"
+                                                Text="{Binding SelectedVerifyPt2LeftList}" />
+                                    <ComboBox Grid.Row="1" Grid.Column="1"
+                                                ItemsSource="{Binding VerifyPt2CenterList}"
+                                                Text="{Binding SelectedVerifyPt2CenterList}" Height="25" />
+                                    <ComboBox Grid.Row="1" Grid.Column="2"
+                                                ItemsSource="{Binding VerifyPt2RightList}"
+                                                Text="{Binding SelectedVerifyPt2RightList}" />
+                                    <ComboBox Grid.Row="2" Grid.Column="1"
+                                                ItemsSource="{Binding VerifyPt2BottonList}"
+                                                Text="{Binding SelectedVerifyPt2BottonList}" />
+                                </Grid>
+                            </GroupBox>
+                        </Grid>
+                    </Grid>
+                </Grid>
+                <UniformGrid  Grid.Column="1" VerticalAlignment="Bottom" Columns="1"  Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsRecipeModule, Converter={StaticResource BoolToVis}}">
+                    <Button Content="Undo" Command="{Binding cmdUndo}" />
+                    <Button Content="Save" Command="{Binding cmdSave}" IsEnabled="{Binding IsDataValid}" />
+                    <Button Content="Exit" Command="{Binding cmdExit}" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

@@ -1,0 +1,340 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCWaferTable.WaferTableView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:clr ="clr-namespace:System;assembly=mscorlib"
+             xmlns:conv ="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCWaferTable"
+             xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             xmlns:behavior ="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:behavior1="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="1200">
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Margin" Value="0,5" />
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style TargetType="Label" BasedOn="{StaticResource MiTDynamicTxtStyle}">
+            <Setter Property="Margin" Value="8,5,0,0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="{StaticResource TxtWithBackground}" />
+        </Style>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style x:Key="IsEditionVisibleStyle" TargetType="{x:Type FrameworkElement}">
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsRuntimeOptionalFeature}" Value="True" />
+                        <Condition Binding="{Binding IsAdvancedMapping}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Visibility" Value="Visible" />
+                </MultiDataTrigger>
+                <DataTrigger Binding="{Binding IsAdvancedMapping}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsRuntimeOptionalFeature}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="AlignBtnVisbilityStyle" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsRuntimeFeature}" Value="True" />
+                        <Condition Binding="{Binding IsRuntimeOptionalFeature}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Button.Visibility" Value="Visible" />
+                </MultiDataTrigger>
+                <DataTrigger Binding="{Binding IsRuntimeOptionalFeature}" Value="False">
+                    <Setter Property="Button.Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding IsRuntimeFeature}" Value="False">
+                    <Setter Property="Button.Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <conv:EnumStringConverter x:Key="EnumConverter" />
+        <local:MapOrientationConverter x:Key="NotchOrientConverter" />
+        <sys:Double x:Key="InfoPanelWidth">440</sys:Double>
+        <Style TargetType="DataGrid" BasedOn="{StaticResource MiTTransparentDataGrid}" />
+    </UserControl.Resources>
+    <Grid Visibility="{Binding isaccessright, Converter={StaticResource BoolToVis}}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="585" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="90" />
+            </Grid.RowDefinitions>
+            <Grid x:Name="MapPanel" Grid.Row="0">
+                <behavior:ViewDataPiping.DataPipes>
+                    <behavior:DataPipeCollection>
+                        <behavior:DataPipe Source="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType={x:Type Grid}}}"
+                                   Target="{Binding MapPanelWidth, Mode=OneWayToSource}" />
+                        <behavior:DataPipe Source="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType={x:Type Grid}}}"
+                                   Target="{Binding MapPanelHeight, Mode=OneWayToSource}" />
+                    </behavior:DataPipeCollection>
+                </behavior:ViewDataPiping.DataPipes>
+                <DockPanel MinWidth="300" MinHeight="300" Width="{Binding SquareMapSize}" Height="{Binding SquareMapSize}">
+                    <ScrollViewer DockPanel.Dock="Top" VerticalAlignment="Top"
+                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                          behavior:ScrollSynchronizer.HorizontalScrollGroup="H1">
+                        <ScrollViewer.Margin>
+                            <MultiBinding>
+                                <MultiBinding.Converter>
+                                    <conv:MarginConverter />
+                                </MultiBinding.Converter>
+                                <Binding Source="{StaticResource AxisSize}" />
+                                <Binding Source="{StaticResource Margin0}" />
+                                <Binding Source="{x:Static SystemParameters.VerticalScrollBarWidth}" />
+                                <Binding Source="{StaticResource Margin0}" />
+                            </MultiBinding>
+                        </ScrollViewer.Margin>
+                        <ItemsControl Name="HoriAxis" ItemsSource="{Binding Path=HorizontalScaleNumber}"
+                              Width="{Binding ElementName=waferMapImg, Path =ActualWidth}" Height="{StaticResource AxisSize}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="1" BorderBrush="Black" Background="White">
+                                        <Viewbox Stretch="Fill">
+                                            <TextBlock Text="{Binding Number}" Background="White" TextAlignment="Center" />
+                                        </Viewbox>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                            <ItemsControl.LayoutTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleX="{Binding ImgScaleX}" />
+                                </TransformGroup>
+                            </ItemsControl.LayoutTransform>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <ScrollViewer x:Name="VertiScrollViewer" DockPanel.Dock="Left" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          VerticalScrollBarVisibility="Hidden" behavior:ScrollSynchronizer.VerticalScrollGroup="V1"
+                          Height="{Binding ElementName=MapScrollViewer, Path = ActualHeight}">
+                        <ScrollViewer.Padding>
+                            <MultiBinding>
+                                <MultiBinding.Converter>
+                                    <conv:MarginConverter />
+                                </MultiBinding.Converter>
+                                <Binding Source="{StaticResource Margin0}" />
+                                <Binding Source="{StaticResource Margin0}" />
+                                <Binding Source="{StaticResource Margin0}" />
+                                <Binding Source="{x:Static SystemParameters.VerticalScrollBarWidth}" />
+                            </MultiBinding>
+                        </ScrollViewer.Padding>
+                        <ItemsControl Name="VerticalAxis" ItemsSource="{Binding Path=VerticalScaleNumber}"
+                              Width="{StaticResource AxisSize}" Height="{Binding ElementName = waferMapImg, Path = ActualHeight}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="1" BorderBrush="Black" Background="White">
+                                        <Viewbox Stretch="Fill">
+                                            <TextBlock Text="{Binding Number}" Background="White" TextAlignment="Center" />
+                                        </Viewbox>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                            <ItemsControl.LayoutTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleY="{Binding ImgScaleY}" />
+                                </TransformGroup>
+                            </ItemsControl.LayoutTransform>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <ScrollViewer x:Name="MapScrollViewer" DockPanel.Dock="Right"
+                      HorizontalScrollBarVisibility="Visible"
+                      behavior:ScrollSynchronizer.HorizontalScrollGroup="H1"
+                      behavior:ScrollSynchronizer.VerticalScrollGroup="V1"
+                      behavior:AutoScrollBehavior.AutoScroll="{Binding IsAutoScroll}"
+                      behavior:AutoScrollBehavior.HorizontalOffset="{Binding ScrollOffsetH}"
+                      behavior:AutoScrollBehavior.VerticalOffset="{Binding ScrollOffsetV}"
+                      behavior:AutoScrollBehavior.ScrollableHeight ="{Binding ScrollableH, Mode=OneWayToSource}"
+                      behavior:AutoScrollBehavior.ScrollableWidth ="{Binding ScrollableW, Mode=OneWayToSource}"
+                      behavior:AutoScrollBehavior.ExtentHeight ="{Binding ExtentH, Mode=OneWayToSource}"
+                      behavior:AutoScrollBehavior.ExtentWidth ="{Binding ExtentW, Mode=OneWayToSource}">
+                        <behavior:ViewDataPiping.DataPipes>
+                            <behavior:DataPipeCollection>
+                                <behavior:DataPipe Source="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}"
+                                   Target="{Binding ViewportH, Mode=OneWayToSource}" />
+                                <behavior:DataPipe Source="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}"
+                                   Target="{Binding ViewportW, Mode=OneWayToSource}" />
+                            </behavior:DataPipeCollection>
+                        </behavior:ViewDataPiping.DataPipes>
+                        <StackPanel>
+                            <!--REMARK: must be wrapped within a container without auto-stretch child feature -->
+                            <Image x:Name="waferMapImg" Source="{Binding MapSource}"
+                               behavior:MouseTracker.Track="True"
+                               behavior:MouseTracker.MousePositionEx="{Binding MousePosition, Mode=OneWayToSource}"
+                               Tag="{Binding DataContext, RelativeSource={RelativeSource Self}}"
+                               ToolTipService.ShowDuration="30000" Stretch="Uniform"
+                               behavior:SizeObserver.Observe="True"
+                               behavior:SizeObserver.ObservedSize="{Binding MapSize, Mode=OneWayToSource}">
+                                <Image.LayoutTransform>
+                                    <ScaleTransform ScaleX="{Binding ImgScaleX}" ScaleY="{Binding ImgScaleY}" />
+                                </Image.LayoutTransform>
+                                <Image.ToolTip>
+                                    <ToolTip DataContext="{Binding RelativeSource={RelativeSource Self},Path=PlacementTarget.Tag}"
+                                         Content="{Binding Path=ToolTipContent}"
+                                         HorizontalOffset="{Binding Path=MousePosition[0]}"
+                                         VerticalOffset="{Binding Path=MousePosition[1]}"
+                                         Placement="Relative" />
+                                </Image.ToolTip>
+                                <Image.InputBindings>
+                                    <MouseBinding Gesture="LeftClick" Command="{Binding cmdClickMap, Mode=OneTime}" />
+                                </Image.InputBindings>
+                            </Image>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Grid>
+            <Grid x:Name="MapLegend" Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="150" />
+                </Grid.ColumnDefinitions>
+                <UniformGrid Grid.Column="0" Rows="3" Visibility="{Binding IsRuntimeFeature, Converter={StaticResource BoolToVis}}">
+                    <CheckBox IsChecked="{Binding IsAutoScroll}" Content="Auto Scroll" HorizontalAlignment="Stretch" />
+                    <CheckBox IsChecked="{Binding IsAdvancedMapping}" Content="Map Edit" Visibility="{Binding IsRuntimeOptionalFeature, Converter={StaticResource BoolToVis}}" IsEnabled="{Binding IsAbleToEditMap, Mode=OneWay}" HorizontalAlignment="Stretch" />
+                    <CheckBox Visibility="{Binding IsSetupPanelVisible, Converter={StaticResource BoolToVis}, Mode=OneWay}" IsChecked="{Binding IsSetupWafer}" Content="Setup Wafer" HorizontalAlignment="Stretch" />
+                </UniformGrid>
+                <Image Grid.Column="1" Width="80" Source="{Binding NotchOrientation, Converter={StaticResource NotchOrientConverter}}" />
+                <DockPanel Grid.Column="2" Width="120" HorizontalAlignment="Right">
+                    <UniformGrid DockPanel.Dock="Top" Columns="2" Height="50">
+                        <Button Name="ZoomInBtn" Style="{StaticResource MiTImgShapeBtnStyle}" Command="{Binding CmdZoomIn}" IsEnabled="{Binding IsEnableZoomIn}">
+                            <Image Source="{StaticResource ZoomIn}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                        </Button>
+                        <Button Name="ZoomOutBtn" Style="{StaticResource MiTImgShapeBtnStyle}" Command="{Binding CmdZoomOut}" IsEnabled="{Binding IsEnableZoomOut}">
+                            <Image Source="{StaticResource ZoomOut}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                        </Button>
+                    </UniformGrid>
+                   <Button DockPanel.Dock="Bottom"  Height="40" Margin="5,0" Command="{Binding CmdRealign}" Content="Realign" IsEnabled="{Binding IsAbleToEditMap, Mode=OneWay}" Style="{StaticResource AlignBtnVisbilityStyle}" />
+                </DockPanel>
+            </Grid>
+        </Grid>
+        <ScrollViewer Grid.Column="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <Grid VerticalAlignment="Top" HorizontalAlignment="Left">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Width="{StaticResource InfoPanelWidth}">
+                    <Label Height="50" Content="{Binding WaferTableStatus}" Visibility="{Binding IsRuntimeFeature, Converter={StaticResource BoolToVis}}" />
+                    <Label Content="{Binding WaferID, StringFormat=Wafer ID: {0}}" />
+                </StackPanel>
+                <Expander Grid.Row="2" HorizontalAlignment="Left" Header="Wafer Map Magnifier"  ExpandDirection="Down" IsExpanded="{Binding IsExpandMap}" IsEnabled="{Binding IsMCNotInitOrRun}" Template="{StaticResource MiTVertiHeaderExpander}" Visibility="{Binding IsRuntimeFeature, Converter={StaticResource BoolToVis}}">
+                    <GroupBox Padding="3">
+                        <DockPanel>
+                            <Image DockPanel.Dock="Left"
+                                               Source="{Binding SubMapSource }"
+                                               behavior:MouseTracker.Track="True"
+                                               behavior:MouseTracker.MousePositionEx="{Binding SubMousePosition, Mode=OneWayToSource}"
+                                               Tag="{Binding DataContext, RelativeSource={RelativeSource Self}}"
+                                               ToolTipService.ShowDuration="30000" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform">
+                                <Image.ToolTip>
+                                    <ToolTip DataContext="{Binding RelativeSource={RelativeSource Self},Path=PlacementTarget.Tag}"
+                                                        Content="{Binding Path=ToolTipContent}"
+                                                        HorizontalOffset="{Binding Path=SubMousePosition[0]}"
+                                                        VerticalOffset="{Binding Path=SubMousePosition[1]}"
+                                                        Placement="Relative" />
+                                </Image.ToolTip>
+                                <Image.InputBindings>
+                                    <MouseBinding Gesture="LeftClick" Command="{Binding CmdClickSubMap, Mode=OneTime}" />
+                                </Image.InputBindings>
+                            </Image>
+                            <Button DockPanel.Dock="Right" Content="Enable" IsEnabled="{Binding IsFrozen}" Command="{Binding CmdUnFreeze}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="70" />
+                        </DockPanel>
+                    </GroupBox>
+                </Expander>
+                <Grid Grid.Row="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <GroupBox Grid.Column="1" Header="Wafer Map Info">
+                        <ListView Background="{x:Null}"
+                                      ItemsSource="{Binding MapInfoGridData}" BorderBrush="#00828790">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn DisplayMemberBinding="{Binding ItemName}">
+                                        <GridViewColumnHeader Content="Items" IsHitTestVisible="False" />
+                                    </GridViewColumn>
+                                    <GridViewColumn Header="  Value  " Width="Auto" DisplayMemberBinding="{Binding ItemValue}" />
+                                </GridView>
+                            </ListView.View>
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                    <Setter Property="Height" Value="32" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                        </ListView>
+                    </GroupBox>
+                    <GroupBox x:Name="groupBox1" Grid.Column="0" Header="Bin Code Setup">
+                        <StackPanel>
+                            <DataGrid ItemsSource="{Binding BinCodeMap}" behavior1:DataGridRowSelector.SelectedRow="{Binding SelectedRow, Mode=OneWayToSource}" behavior1:DataGridRowSelector.ClickToSelect="True">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="Color">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Rectangle Fill="{Binding BinColor}" Width="20" Height="20" />
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="Code" Binding="{Binding BinCodeString}" />
+                                    <DataGridTextColumn  Header="Counter " Binding="{Binding BinCounter}" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel>
+                                <CheckBox x:Name="chbChangeBCC" IsChecked="{Binding IsChangeBinCodeColor}" Content="Edit Color" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5" Visibility="{Binding IsUserLeverAboveOperator, Converter={StaticResource BoolToVis}}" IsEnabled="{Binding IsAbleToEditMap, Mode=OneWay}" Width="Auto" />
+                                <GroupBox Header="Code Format" HorizontalAlignment="Stretch" VerticalAlignment="Top">
+                                    <UniformGrid Rows="2">
+                                        <RadioButton GroupName="BinFormat" Content = "ASCII"  IsChecked ="{Binding IsASCII}" />
+                                        <RadioButton GroupName="BinFormat" Content = "Decimal" IsChecked ="{Binding IsDecimal}" />
+                                    </UniformGrid>
+                                </GroupBox>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+        <StackPanel Grid.Column="2" Width="80" Style="{StaticResource IsEditionVisibleStyle}">
+            <StackPanel x:Name="MapOrigPanel" Visibility="{Binding IsShowMapOrientationToEdit, Converter={StaticResource BoolToVis}}">
+                <TextBlock  Text="Map Origin:" HorizontalAlignment="Left" />
+                <ComboBox IsEditable="False" Margin="5" ItemsSource="{Binding MapOriginList}" SelectedItem="{Binding SelectedMapOrigin}" HorizontalAlignment="Left" />
+            </StackPanel>
+            <UniformGrid Grid.Column="1" VerticalAlignment="Center" Rows="7" HorizontalAlignment="Center" IsEnabled="{Binding IsAbleToEditMap, Mode=OneWay}">
+                <Button Command="{Binding cmdFullMap}"  Content="Full Map" />
+                <Button Command="{Binding cmdEmptyMap}" Content="Empty All" />
+                <Button Command="{Binding cmdSingleUnitSet}" IsEnabled="{Binding EnableSingle}" Content="{Binding SingleUnitSetText, Converter={StaticResource EnumConverter}}" FontSize="{StaticResource GlobalSmallFont}" />
+                <Button Command="{Binding cmdGroupSet}" IsEnabled="{Binding EnableGroup}" Content="{Binding GroupSetText, Converter={StaticResource EnumConverter}}" FontSize="{StaticResource GlobalSmallFont}" />
+                <Button Command="{Binding cmdLastUnitSet}" IsEnabled="{Binding EnableLastUnit}" Content="{Binding LastUnitSetText, Converter={StaticResource EnumConverter}}" FontSize="{StaticResource GlobalSmallFont}" />
+                <Button Command="{Binding cmdSaveMap}" Content="Save Map" />
+                <Button Command="{Binding cmdLoadMap}" Content="Load Map" />
+            </UniformGrid>
+        </StackPanel>
+    </Grid>
+</UserControl>

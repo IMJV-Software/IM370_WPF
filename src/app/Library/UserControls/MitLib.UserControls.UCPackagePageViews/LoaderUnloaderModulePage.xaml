@@ -1,0 +1,235 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.LoaderUnloaderModulePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCPackagePageViews"
+             xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+    </UserControl.Resources>
+    <ScrollViewer Width="Auto" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto">
+        <GroupBox Header="{Binding GroupHeader}" Style="{StaticResource MiTScrollableGBStyle}" Visibility="{Binding IsLoaderUnloaderVisible, Converter={StaticResource BoolToVis}}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" VerticalAlignment="Top">
+                <GroupBox Header="Loader Setting">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Pinch Wheel Motor Off Dwell" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" DockPanel.Dock="Left" Text="Loader X Front Dwell" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" DockPanel.Dock="Left" Text="Loader X Back Dwell" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Gripper Close Dwell" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Gripper Open Dwell" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Kicker Retract Dwell" />
+                        <TextBlock Grid.Row="6" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Kicker Extend Dwell" />
+                        <TextBlock Grid.Row="7" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Top Conveyor On Dwell" />
+                        <TextBlock Grid.Row="8" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Bottom Conveyor On Dwel" />
+                        <TextBlock Grid.Row="9" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Loading 1 Pos Offset" />
+                        <TextBlock Grid.Row="10" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Loading 2 Pos Offset" />
+                        <TextBlock Grid.Row="11" Grid.Column="0" DockPanel.Dock="Left" Text="Loader Unloading Pos Offset" />
+                        <Button Grid.Row="12" Content="Full Loader Slot" Command="{Binding FullLoaderSlot}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderPinchWheelMotorOffDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderXFrontDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderXBackDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderGripperCloseDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderGripperOpenDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="5" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderKickerRetractDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="6" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderKickerExtendDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="7" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderTopConveyorOnDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="8" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderBottomConveyorOnDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:LimitedDecimalTxtBox Grid.Row="9" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderLoading1Offset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:LimitedDecimalTxtBox Grid.Row="10" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderLoading2Offset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:LimitedDecimalTxtBox Grid.Row="11" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding LoaderUnloadingOffset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        </Grid>
+                </GroupBox>
+            </StackPanel>
+            <StackPanel Grid.Column="1" VerticalAlignment="Top">
+                    <GroupBox Header="Loader-Slot Setting">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <CheckBox Grid.Row="0" IsChecked="{Binding LoaderSlot1}" Content="Loader Slot 1" />
+                            <CheckBox Grid.Row="1" IsChecked="{Binding LoaderSlot2}" Content="Loader Slot 2" />
+                            <CheckBox Grid.Row="2" IsChecked="{Binding LoaderSlot3}" Content="Loader Slot 3" />
+                            <CheckBox Grid.Row="3" IsChecked="{Binding LoaderSlot4}" Content="Loader Slot 4" />
+                            <CheckBox Grid.Row="4" IsChecked="{Binding LoaderSlot5}" Content="Loader Slot 5" />
+                            <CheckBox Grid.Row="5" IsChecked="{Binding LoaderSlot6}" Content="Loader Slot 6" />
+                            <CheckBox Grid.Row="6" IsChecked="{Binding LoaderSlot7}" Content="Loader Slot 7" />
+                            <CheckBox Grid.Row="7" IsChecked="{Binding LoaderSlot8}" Content="Loader Slot 8" />
+                            <CheckBox Grid.Row="8" IsChecked="{Binding LoaderSlot9}" Content="Loader Slot 9" />
+                            <CheckBox Grid.Row="9" IsChecked="{Binding LoaderSlot10}" Content="Loader Slot 10" />
+                            <CheckBox Grid.Row="10" IsChecked="{Binding LoaderSlot11}" Content="Loader Slot 11" />
+                            <CheckBox Grid.Row="11" IsChecked="{Binding LoaderSlot12}" Content="Loader Slot 12" />
+                            <CheckBox Grid.Row="12" IsChecked="{Binding LoaderSlot13}" Content="Loader Slot 13" />
+                            <CheckBox Grid.Row="13" IsChecked="{Binding LoaderSlot14}" Content="Loader Slot 14" />
+                            <CheckBox Grid.Row="14" IsChecked="{Binding LoaderSlot15}" Content="Loader Slot 15" />
+                            <CheckBox Grid.Row="15" IsChecked="{Binding LoaderSlot16}" Content="Loader Slot 16" />
+                            <CheckBox Grid.Row="16" IsChecked="{Binding LoaderSlot17}" Content="Loader Slot 17" />
+                            <CheckBox Grid.Row="17" IsChecked="{Binding LoaderSlot18}" Content="Loader Slot 18" />
+                            <CheckBox Grid.Row="18" IsChecked="{Binding LoaderSlot19}" Content="Loader Slot 19" />
+                            <CheckBox Grid.Row="19" IsChecked="{Binding LoaderSlot20}" Content="Loader Slot 20" />
+                        </Grid>
+                    </GroupBox>
+                </StackPanel>
+            <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                <GroupBox Header="Unloader Setting">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                           </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Pinch Wheel Motor Off Dwell" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader X Front Dwell" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader X Back Dwell" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Gripper Close Dwell" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Gripper Open Dwell" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Kicker Retract Dwell" />
+                        <TextBlock Grid.Row="6" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Kicker Extend Dwell" />
+                        <TextBlock Grid.Row="7" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Top Conveyor On Dwell" />
+                        <TextBlock Grid.Row="8" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Bottom Conveyor On Dwell" />
+                        <TextBlock Grid.Row="9" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Loading 1 Pos Offset" />
+                        <TextBlock Grid.Row="10" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Loading 2 Pos Offset" />
+                        <TextBlock Grid.Row="11" Grid.Column="0" DockPanel.Dock="Left" Text="Unloader Unloading Pos Offset" />
+                        <Button Grid.Row="12" Content="Full Unloader Slot" Command="{Binding FullUnloaderSlot}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="0" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderPinchWheelMotorOffDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderXFrontDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderXBackDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="3" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderGripperCloseDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="4" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderGripperOpenDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="5" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderKickerRetractDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="6" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderKickerExtendDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="7" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderTopConveyorOnDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="8" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderBottomConveyorOnDwell}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:LimitedDecimalTxtBox Grid.Row="9" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderLoading1Offset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:LimitedDecimalTxtBox Grid.Row="10" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderLoading2Offset}" ErrorCounter="{Binding ErrorCounter}"/>
+                        <mitCtrl:LimitedDecimalTxtBox Grid.Row="11" Grid.Column="1" HorizontalAlignment="Right" Number="{Binding UnloaderUnloadingOffset}" ErrorCounter="{Binding ErrorCounter}"/>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+            <StackPanel Grid.Column="3" VerticalAlignment="Top">
+                    <GroupBox Header="Unloader-Slot Setting">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <CheckBox Grid.Row="0" IsChecked="{Binding UnloaderSlot1}" Content="Unloader Slot 1" />
+                            <CheckBox Grid.Row="1" IsChecked="{Binding UnloaderSlot2}" Content="Unloader Slot 2" />
+                            <CheckBox Grid.Row="2" IsChecked="{Binding UnloaderSlot3}" Content="Unloader Slot 3" />
+                            <CheckBox Grid.Row="3" IsChecked="{Binding UnloaderSlot4}" Content="Unloader Slot 4" />
+                            <CheckBox Grid.Row="4" IsChecked="{Binding UnloaderSlot5}" Content="Unloader Slot 5" />
+                            <CheckBox Grid.Row="5" IsChecked="{Binding UnloaderSlot6}" Content="Unloader Slot 6" />
+                            <CheckBox Grid.Row="6" IsChecked="{Binding UnloaderSlot7}" Content="Unloader Slot 7" />
+                            <CheckBox Grid.Row="7" IsChecked="{Binding UnloaderSlot8}" Content="Unloader Slot 8" />
+                            <CheckBox Grid.Row="8" IsChecked="{Binding UnloaderSlot9}" Content="Unloader Slot 9" />
+                            <CheckBox Grid.Row="9" IsChecked="{Binding UnloaderSlot10}" Content="Unloader Slot 10" />
+                            <CheckBox Grid.Row="10" IsChecked="{Binding UnloaderSlot11}" Content="Unloader Slot 11" />
+                            <CheckBox Grid.Row="11" IsChecked="{Binding UnloaderSlot12}" Content="Unloader Slot 12" />
+                            <CheckBox Grid.Row="12" IsChecked="{Binding UnloaderSlot13}" Content="Unloader Slot 13" />
+                            <CheckBox Grid.Row="13" IsChecked="{Binding UnloaderSlot14}" Content="Unloader Slot 14" />
+                            <CheckBox Grid.Row="14" IsChecked="{Binding UnloaderSlot15}" Content="Unloader Slot 15" />
+                            <CheckBox Grid.Row="15" IsChecked="{Binding UnloaderSlot16}" Content="Unloader Slot 16" />
+                            <CheckBox Grid.Row="16" IsChecked="{Binding UnloaderSlot17}" Content="Unloader Slot 17" />
+                            <CheckBox Grid.Row="17" IsChecked="{Binding UnloaderSlot18}" Content="Unloader Slot 18" />
+                            <CheckBox Grid.Row="18" IsChecked="{Binding UnloaderSlot19}" Content="Unloader Slot 19" />
+                            <CheckBox Grid.Row="19" IsChecked="{Binding UnloaderSlot20}" Content="Unloader Slot 20" />
+                        </Grid>
+                    </GroupBox>
+                </StackPanel>
+            <UniformGrid Grid.Column="6" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" HorizontalAlignment="Right" Columns="1" IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.isenabled}">
+                <Button Content="Undo" Command="{Binding cmdUndo}" />
+                <Button Content="Save" Command="{Binding cmdSave}" IsEnabled="{Binding IsDataValid}" />
+                <Button Content="Exit" Command="{Binding cmdExit}"
+                        Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsExitVisible, Converter={StaticResource BoolToVis}}" />
+            </UniformGrid>
+        </Grid>
+    </GroupBox>
+    </ScrollViewer>
+</UserControl>

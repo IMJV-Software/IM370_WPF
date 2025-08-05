@@ -1,0 +1,635 @@
+﻿<UserControl x:Class="MitLib.Modules.Wafer.Views.ULTWaferMapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:clr ="clr-namespace:System;assembly=mscorlib"
+             xmlns:inf ="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:local="clr-namespace:MitLib.Modules.Wafer.Views"
+             xmlns:behavior ="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:behavior1="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             xmlns:conv ="clr-namespace:MitLib.Modules.Wafer.Converters"
+             xmlns:conv2 ="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:custgrpcpmnt="clr-namespace:MitLib.UserInterface.CustomGroupedComponents.Wafer.UIComponents;assembly=MitLib.UserInterface"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <UserControl.Resources>
+        <conv:MapOrientationConverter x:Key="NotchOrientConverter" />
+        <conv2:RectConverter x:Key="RectConverter" />
+        <Style TargetType="Label" BasedOn="{StaticResource MiTDynamicTxtStyle}">
+            <Setter Property="Margin" Value="2,2,0,0" />
+        </Style>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <inf:EnumStringConverter x:Key="EnumConverter" />
+        <!--<Style TargetType="DataGrid" BasedOn="{StaticResource MiTTransparentDataGrid}" />-->
+        <Style TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
+            <Setter Property="IsReadOnly" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+        </Style>
+
+        <Style x:Key="CheckBoxCenter" TargetType="{x:Type CheckBox}">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="Focusable" Value="False" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected"
+                         Value="True">
+                    <Setter Property="Background"
+                            Value="{x:Null}" />
+                    <Setter Property="BorderBrush"
+                            Value="{x:Null}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="mapBalloonToolTip" TargetType="ToolTip">
+            <Setter Property="Placement" Value="Top" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="HasDropShadow" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Grid Background="Transparent">
+                            <Path Stroke="Black" StrokeThickness="1" Fill="#d0dcf0">
+                                <Path.Data>
+                                    <CombinedGeometry GeometryCombineMode="Union">
+                                        <CombinedGeometry.Geometry1>
+                                            <RectangleGeometry RadiusX="20" RadiusY="20">
+                                                <RectangleGeometry.Rect>
+                                                    <MultiBinding Converter="{StaticResource RectConverter}">
+                                                        <Binding ElementName="TriangleLine1" Path="Point.Y" />
+                                                        <Binding ElementName="contentLabel" Path="ActualWidth" />
+                                                        <Binding ElementName="contentLabel" Path="ActualHeight" />
+                                                        <Binding Path="Placement" RelativeSource="{RelativeSource AncestorType={x:Type ToolTip}}" />
+                                                    </MultiBinding>
+                                                </RectangleGeometry.Rect>
+                                            </RectangleGeometry>
+                                        </CombinedGeometry.Geometry1>
+                                        <CombinedGeometry.Geometry2>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="170,160">
+                                                    <LineSegment  x:Name="TriangleLine1">
+                                                        <LineSegment.Point>
+                                                            <Point X="160" Y="80" />
+                                                        </LineSegment.Point>
+                                                    </LineSegment>
+                                                    <LineSegment>
+                                                        <LineSegment.Point>
+                                                            <Point X="180" Y="80" />
+                                                        </LineSegment.Point>
+                                                    </LineSegment>
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </CombinedGeometry.Geometry2>
+                                    </CombinedGeometry>
+                                </Path.Data>
+                                <Path.Effect>
+                                    <DropShadowEffect Color="Black" Opacity="0.4" Direction="-135"
+                                                   ShadowDepth="10" />
+                                </Path.Effect>
+                            </Path>
+                            <Label x:Name="contentLabel" Content="{TemplateBinding Content}" FontSize="15" Foreground="Black" Margin="10,10,0,0"
+                                        Background="Transparent" VerticalAlignment="Top" HorizontalAlignment="Left" MinWidth="160" MinHeight="80" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding ToolTipBool[0]}" Value="True">
+                    <Setter Property="Placement" Value="Bottom" />
+                    <Setter Property="OverridesDefaultStyle" Value="true" />
+                    <Setter Property="HasDropShadow" Value="True" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ToolTip">
+                                <Grid Background="Transparent">
+                                    <Path Stroke="Black" StrokeThickness="1" Fill="#d0dcf0">
+                                        <Path.Data>
+                                            <CombinedGeometry GeometryCombineMode="Union">
+                                                <CombinedGeometry.Geometry1>
+                                                    <RectangleGeometry RadiusX="20" RadiusY="20">
+                                                        <RectangleGeometry.Rect>
+                                                            <MultiBinding Converter="{StaticResource RectConverter}">
+                                                                <Binding ElementName="TriangleLine1" Path="Point.Y" />
+                                                                <Binding ElementName="contentLabel" Path="ActualWidth" />
+                                                                <Binding ElementName="contentLabel" Path="ActualHeight" />
+                                                                <Binding Path="Placement" RelativeSource="{RelativeSource AncestorType={x:Type ToolTip}}" />
+                                                            </MultiBinding>
+                                                        </RectangleGeometry.Rect>
+                                                    </RectangleGeometry>
+                                                </CombinedGeometry.Geometry1>
+                                                <CombinedGeometry.Geometry2>
+                                                    <PathGeometry>
+                                                        <PathFigure StartPoint="30,0">
+                                                            <LineSegment  x:Name="TriangleLine1">
+                                                                <LineSegment.Point>
+                                                                    <Point X="20" Y="80" />
+                                                                </LineSegment.Point>
+                                                            </LineSegment>
+                                                            <LineSegment>
+                                                                <LineSegment.Point>
+                                                                    <Point X="40" Y="80" />
+                                                                </LineSegment.Point>
+                                                            </LineSegment>
+                                                        </PathFigure>
+                                                    </PathGeometry>
+                                                </CombinedGeometry.Geometry2>
+                                            </CombinedGeometry>
+                                        </Path.Data>
+                                        <Path.Effect>
+                                            <DropShadowEffect Color="Black" Opacity="0.4" Direction="-135"
+                                                   ShadowDepth="10" />
+                                        </Path.Effect>
+                                    </Path>
+                                    <Label x:Name="contentLabel" Margin="10,90,0,0" Content="{TemplateBinding Content}" FontSize="15" Foreground="Black"
+                                   Background="Transparent" VerticalAlignment="Top" HorizontalAlignment="Left" MinWidth="160" MinHeight="80">
+                                    </Label>
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ToolTipBool[1]}" Value="True">
+                    <Setter Property="Placement" Value="Bottom" />
+                    <Setter Property="OverridesDefaultStyle" Value="true" />
+                    <Setter Property="HasDropShadow" Value="True" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ToolTip">
+                                <Grid Background="Transparent">
+                                    <Path Stroke="Black" StrokeThickness="1" Fill="#d0dcf0">
+                                        <Path.Data>
+                                            <CombinedGeometry GeometryCombineMode="Union">
+                                                <CombinedGeometry.Geometry1>
+                                                    <RectangleGeometry RadiusX="20" RadiusY="20">
+                                                        <RectangleGeometry.Rect>
+                                                            <MultiBinding Converter="{StaticResource RectConverter}">
+                                                                <Binding ElementName="TriangleLine1" Path="Point.Y" />
+                                                                <Binding ElementName="contentLabel" Path="ActualWidth" />
+                                                                <Binding ElementName="contentLabel" Path="ActualHeight" />
+                                                                <Binding Path="Placement" RelativeSource="{RelativeSource AncestorType={x:Type ToolTip}}" />
+                                                            </MultiBinding>
+                                                        </RectangleGeometry.Rect>
+                                                    </RectangleGeometry>
+                                                </CombinedGeometry.Geometry1>
+                                                <CombinedGeometry.Geometry2>
+                                                    <PathGeometry>
+                                                        <PathFigure StartPoint="170, 0">
+                                                            <LineSegment  x:Name="TriangleLine1">
+                                                                <LineSegment.Point>
+                                                                    <Point X="160" Y="80" />
+                                                                </LineSegment.Point>
+                                                            </LineSegment>
+                                                            <LineSegment>
+                                                                <LineSegment.Point>
+                                                                    <Point X="180" Y="80" />
+                                                                </LineSegment.Point>
+                                                            </LineSegment>
+                                                        </PathFigure>
+                                                    </PathGeometry>
+                                                </CombinedGeometry.Geometry2>
+                                            </CombinedGeometry>
+                                        </Path.Data>
+                                        <Path.Effect>
+                                            <DropShadowEffect Color="Black" Opacity="0.4" Direction="-135"
+                                                   ShadowDepth="10" />
+                                        </Path.Effect>
+                                    </Path>
+                                    <Label x:Name="contentLabel" Margin="10,90,0,0" Content="{TemplateBinding Content}" FontSize="15" Foreground="Black"
+                                   Background="Transparent" VerticalAlignment="Top" HorizontalAlignment="Left" MinWidth="160" MinHeight="80" />
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding ToolTipBool[2]}" Value="True">
+                    <Setter Property="Placement" Value="Top" />
+                    <Setter Property="OverridesDefaultStyle" Value="true" />
+                    <Setter Property="HasDropShadow" Value="True" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ToolTip">
+                                <Grid Background="Transparent">
+                                    <Path Stroke="Black" StrokeThickness="1" Fill="#d0dcf0">
+                                        <Path.Data>
+                                            <CombinedGeometry GeometryCombineMode="Union">
+                                                <CombinedGeometry.Geometry1>
+                                                    <RectangleGeometry RadiusX="20" RadiusY="20">
+                                                        <RectangleGeometry.Rect>
+                                                            <MultiBinding Converter="{StaticResource RectConverter}">
+                                                                <Binding ElementName="TriangleLine1" Path="Point.Y" />
+                                                                <Binding ElementName="contentLabel" Path="ActualWidth" />
+                                                                <Binding ElementName="contentLabel" Path="ActualHeight" />
+                                                                <Binding Path="Placement" RelativeSource="{RelativeSource AncestorType={x:Type ToolTip}}" />
+                                                            </MultiBinding>
+                                                        </RectangleGeometry.Rect>
+                                                    </RectangleGeometry>
+                                                </CombinedGeometry.Geometry1>
+                                                <CombinedGeometry.Geometry2>
+                                                    <PathGeometry>
+                                                        <PathFigure StartPoint="30, 160">
+                                                            <LineSegment  x:Name="TriangleLine1">
+                                                                <LineSegment.Point>
+                                                                    <Point X="20" Y="80" />
+                                                                </LineSegment.Point>
+                                                            </LineSegment>
+                                                            <LineSegment>
+                                                                <LineSegment.Point>
+                                                                    <Point X="40" Y="80" />
+                                                                </LineSegment.Point>
+                                                            </LineSegment>
+                                                        </PathFigure>
+                                                    </PathGeometry>
+                                                </CombinedGeometry.Geometry2>
+                                            </CombinedGeometry>
+                                        </Path.Data>
+                                        <Path.Effect>
+                                            <DropShadowEffect Color="Black" Opacity="0.4" Direction="-135"
+                                                   ShadowDepth="10" />
+                                        </Path.Effect>
+                                    </Path>
+                                    <Label x:Name="contentLabel"  Content="{TemplateBinding Content}" FontSize="15" Foreground="Black"
+                                   Background="Transparent" Margin="10,10,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" MinWidth="160" MinHeight="80" />
+                                </Grid>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="zoomedMapBalloonToolTip" TargetType="ToolTip">
+            <Setter Property="Placement" Value="Top" />
+            <Setter Property="OverridesDefaultStyle" Value="true" />
+            <Setter Property="HasDropShadow" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToolTip">
+                        <Grid Background="Transparent">
+                            <Path Stroke="Black" StrokeThickness="1" Fill="#d0dcf0">
+                                <Path.Data>
+                                    <CombinedGeometry GeometryCombineMode="Union">
+                                        <CombinedGeometry.Geometry1>
+                                            <RectangleGeometry RadiusX="20" RadiusY="20" Rect="0,0,200,80">
+                                            </RectangleGeometry>
+                                        </CombinedGeometry.Geometry1>
+                                        <CombinedGeometry.Geometry2>
+                                            <PathGeometry>
+                                                <PathFigure StartPoint="170,160">
+                                                    <LineSegment Point="160,80" />
+                                                    <LineSegment Point="180,80" />
+                                                </PathFigure>
+                                            </PathGeometry>
+                                        </CombinedGeometry.Geometry2>
+                                    </CombinedGeometry>
+                                </Path.Data>
+                                <Path.Effect>
+                                    <DropShadowEffect Color="Black" Opacity="0.4" Direction="-135"
+                                                   ShadowDepth="10" />
+                                </Path.Effect>
+                            </Path>
+                            <Label Content="{Binding ToolTipContent}" FontSize="15" Width="160" Height="100" VerticalAlignment="Top" Foreground="Black"
+                                   Background="Transparent" Margin="10,5,0,0" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HideColumnHeader" TargetType="{x:Type GridViewColumnHeader}">
+            <Setter Property="Visibility" Value="Collapsed" />
+        </Style>
+
+        <SolidColorBrush x:Key="SelectedNotch" Color="DarkBlue" Opacity="1" />
+        <SolidColorBrush x:Key="NonSelectedNotch" Color="Black" Opacity="0" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Polygon Points="0,0 10,10, 0,20" Stroke="{StaticResource SelectedNotch}"  VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <Polygon.Style>
+                        <Style TargetType="Polygon">
+                            <Setter Property="Fill" Value="{StaticResource NonSelectedNotch}" />
+                            <Setter Property="Visibility" Value="Hidden" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding mapRotateDegree}" Value="90">
+                                    <Setter Property="Fill" Value="{StaticResource SelectedNotch}" />
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Polygon.Style>
+                </Polygon>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Polygon Points="0,0 10,10, 20,0" Stroke="{StaticResource SelectedNotch}" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                        <Polygon.Style>
+                            <Style TargetType="Polygon">
+                                <Setter Property="Fill" Value="{StaticResource NonSelectedNotch}" />
+                                <Setter Property="Visibility" Value="Hidden" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding mapRotateDegree}" Value="180">
+                                        <Setter Property="Fill" Value="{StaticResource SelectedNotch}" />
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Polygon.Style>
+                    </Polygon>
+                </Grid>
+                <Grid x:Name="MapPanel" Grid.Row="1">
+                    <behavior:ViewDataPiping.DataPipes>
+                        <behavior:DataPipeCollection>
+                            <behavior:DataPipe Source="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType={x:Type Grid}}}"
+                                   Target="{Binding MapPanelWidth, Mode=OneWayToSource}" />
+                            <behavior:DataPipe Source="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType={x:Type Grid}}}"
+                                   Target="{Binding MapPanelHeight, Mode=OneWayToSource}" />
+                        </behavior:DataPipeCollection>
+                    </behavior:ViewDataPiping.DataPipes>
+                    <DockPanel MinWidth="300" MinHeight="300"
+                   Width="{Binding SquareMapSize}"
+                   Height="{Binding SquareMapSize}">
+                        <ScrollViewer DockPanel.Dock="Top" VerticalAlignment="Top"
+                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"
+                          behavior:ScrollSynchronizer.HorizontalScrollGroup="H1">
+                            <ScrollViewer.Margin>
+                                <MultiBinding>
+                                    <MultiBinding.Converter>
+                                        <inf:MarginConverter />
+                                    </MultiBinding.Converter>
+                                    <Binding Source="{StaticResource AxisSize}" />
+                                    <Binding Source="{StaticResource Margin0}" />
+                                    <Binding Source="{x:Static SystemParameters.VerticalScrollBarWidth}" />
+                                    <Binding Source="{StaticResource Margin0}" />
+                                </MultiBinding>
+                            </ScrollViewer.Margin>
+                            <ItemsControl Name="HoriAxis" ItemsSource="{Binding Path=HorizontalScaleNumber}"
+                              Width="{Binding ElementName=waferMapImg, Path =ActualWidth}" Height="{StaticResource AxisSize}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="1" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderThickness="1" BorderBrush="Black" Background="White">
+                                            <Viewbox Stretch="Fill">
+                                                <Label Content="{Binding Number}" Background="White" />
+                                            </Viewbox>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                                <ItemsControl.LayoutTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleX="{Binding ImgScaleX}" />
+                                    </TransformGroup>
+                                </ItemsControl.LayoutTransform>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <ScrollViewer x:Name="VertiScrollViewer" DockPanel.Dock="Left" HorizontalAlignment="Right" VerticalAlignment="Center"
+                          VerticalScrollBarVisibility="Hidden" behavior:ScrollSynchronizer.VerticalScrollGroup="V1"
+                          Height="{Binding ElementName=MapScrollViewer, Path = ActualHeight}">
+                            <ScrollViewer.Padding>
+                                <MultiBinding>
+                                    <MultiBinding.Converter>
+                                        <inf:MarginConverter />
+                                    </MultiBinding.Converter>
+                                    <Binding Source="{StaticResource Margin0}" />
+                                    <Binding Source="{StaticResource Margin0}" />
+                                    <Binding Source="{StaticResource Margin0}" />
+                                    <Binding Source="{x:Static SystemParameters.VerticalScrollBarWidth}" />
+                                </MultiBinding>
+                            </ScrollViewer.Padding>
+                            <ItemsControl Name="VerticalAxis" ItemsSource="{Binding Path=VerticalScaleNumber}"
+                              Width="{StaticResource AxisSize}" Height="{Binding ElementName = waferMapImg, Path = ActualHeight}"
+                              Margin="{Binding VerticalAxisMargin }">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="1" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderThickness="1" BorderBrush="Black" Background="White">
+                                            <Viewbox Stretch="Fill">
+                                                <Label Content="{Binding Number}" Background="White" />
+                                            </Viewbox>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                                <ItemsControl.LayoutTransform>
+                                    <TransformGroup>
+                                        <ScaleTransform ScaleY="{Binding ImgScaleY}" />
+                                    </TransformGroup>
+                                </ItemsControl.LayoutTransform>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <ScrollViewer x:Name="MapScrollViewer" DockPanel.Dock="Right" HorizontalScrollBarVisibility="Visible"
+                      behavior:ScrollSynchronizer.HorizontalScrollGroup="H1"
+                      behavior:ScrollSynchronizer.VerticalScrollGroup="V1"
+                                      behavior:AutoScrollBehavior.AutoScroll="True"
+                                  behavior:AutoScrollBehavior.ScrollableHeight ="{Binding ScrollableH, Mode=OneWayToSource}"
+                                  behavior:AutoScrollBehavior.ScrollableWidth ="{Binding ScrollableW, Mode=OneWayToSource}"
+                                  behavior:AutoScrollBehavior.HorizontalOffset="{Binding ScrollOffsetH}"
+                                  behavior:AutoScrollBehavior.VerticalOffset="{Binding ScrollOffsetV}"
+                                  behavior:AutoScrollBehavior.ExtentHeight ="{Binding ExtentH, Mode=OneWayToSource}"
+                                  behavior:AutoScrollBehavior.ExtentWidth ="{Binding ExtentW, Mode=OneWayToSource}">
+                            <behavior:ViewDataPiping.DataPipes>
+                                <behavior:DataPipeCollection>
+                                    <behavior:DataPipe Source="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}"
+                                   Target="{Binding ViewportH, Mode=OneWayToSource}" />
+                                    <behavior:DataPipe Source="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}"
+                                   Target="{Binding ViewportW, Mode=OneWayToSource}" />
+                                    <behavior:DataPipe Source="{Binding VerticalOffset, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}"
+                                   Target="{Binding ScrollPositionV, Mode=OneWayToSource}" />
+                                    <behavior:DataPipe Source="{Binding HorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}"
+                                   Target="{Binding ScrollPositionH, Mode=OneWayToSource}" />
+                                </behavior:DataPipeCollection>
+                            </behavior:ViewDataPiping.DataPipes>
+                            <DockPanel Background="{StaticResource WarmWhite}">
+                                <Image Name="waferMapImg" Source="{Binding MapSource}"
+                                   Tag="{Binding DataContext, RelativeSource={RelativeSource Self}}"
+                                   Stretch="None"
+                                   ToolTipService.ShowDuration="2147483647"
+                                   behavior:MouseTracker.Track="True"
+                                   behavior:MouseTracker.MousePositionEx="{Binding MousePosition, Mode=OneWayToSource}"
+                                   behavior:SizeObserver.Observe="True"
+                                   behavior:SizeObserver.ObservedSize="{Binding MapSize, Mode=OneWayToSource}">
+                                    <Image.LayoutTransform>
+                                        <ScaleTransform ScaleX="{Binding ImgScaleX}" ScaleY="{Binding ImgScaleY}" />
+                                    </Image.LayoutTransform>
+                                    <Image.ToolTip>
+                                        <ToolTip x:Name="WaferImgToolTip" DataContext="{Binding RelativeSource={RelativeSource Self}, Path=PlacementTarget.Tag}"
+                                             PlacementRectangle="{Binding MapImageTargetRectangle}"
+                                             HorizontalOffset="{Binding ToolTipOffset}"
+                                             Style="{StaticResource mapBalloonToolTip}"
+                                             Content="{Binding ToolTipContent}"
+                                             Visibility="{Binding IsEnabledToolTip, Converter={StaticResource BoolToVis}}">
+                                        </ToolTip>
+                                    </Image.ToolTip>
+                                    <Image.InputBindings>
+                                        <MouseBinding Gesture="LeftClick" Command="{Binding cmdClickMap, Mode=OneTime}" />
+                                    </Image.InputBindings>
+                                </Image>
+                            </DockPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Polygon Points="0,10 10,0 20,10 " Stroke="{StaticResource SelectedNotch}" HorizontalAlignment="Center">
+                        <Polygon.Style>
+                            <Style TargetType="Polygon">
+                                <Setter Property="Fill" Value="{StaticResource NonSelectedNotch}" />
+                                <Setter Property="Visibility" Value="Hidden" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding mapRotateDegree}" Value="0">
+                                        <Setter Property="Fill" Value="{StaticResource SelectedNotch}" />
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Polygon.Style>
+                    </Polygon>
+                </Grid>
+            </Grid>
+            <Grid Grid.Column="2" HorizontalAlignment="Left">
+                <Polygon Points="10,0 0,10 10,20 " Stroke="{StaticResource SelectedNotch}" VerticalAlignment="Center">
+                    <Polygon.Style>
+                        <Style TargetType="Polygon">
+                            <Setter Property="Fill" Value="{StaticResource NonSelectedNotch}" />
+                            <Setter Property="Visibility" Value="Hidden" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding mapRotateDegree}" Value="270">
+                                    <Setter Property="Fill" Value="{StaticResource SelectedNotch}" />
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Polygon.Style>
+                </Polygon>
+            </Grid>
+        </Grid>
+        <Grid x:Name="NotchGrid" Width="500" Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="7*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <UniformGrid Grid.Row="0" Rows="4" Columns="1">
+                <TextBlock Text="{Binding PackageName, StringFormat=Package: {0}}" />
+                <TextBlock Text="{Binding LotNumber, StringFormat=LotNumber: {0}}" />
+                <TextBlock Text="{Binding WaferID, StringFormat=WaferID: {0}}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Notch, StringFormat=NotchDegree:[{0}]}" Foreground="Blue"/>
+                    <TextBlock Text="{Binding PickDegree, StringFormat=PickDegree:[{0}]}" Foreground="Blue" />
+                </StackPanel>
+            </UniformGrid>
+            <GroupBox Grid.Row="1" Header="Vision Inspection Reject Map Table">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <custgrpcpmnt:ULTRejectCodesTable Grid.Row="0" DataContext="{Binding ULTRejectCodesSummaryTableData}" />
+
+                    <ListView Grid.Row="1" ItemsSource="{Binding TotalCountItems}" Background="{StaticResource WarmWhite}"
+                                            IsSynchronizedWithCurrentItem="True" Focusable="False" IsHitTestVisible="False" SelectedIndex="1">
+                        <ListView.View>
+                            <GridView ColumnHeaderContainerStyle="{StaticResource HideColumnHeader}">
+                                <GridView.Columns>
+                                    <GridViewColumn DisplayMemberBinding="{Binding Name}" Width="{Binding Path=ActualWidth, ElementName=helperField}" />
+                                    <GridViewColumn x:Name="colCount" Width="110">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Count}" TextAlignment="Center" />
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView.Columns>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                    <!--This is the hidden helper Grid which does the resizing -->
+                    <Grid Visibility="Hidden">
+                        <Grid.ColumnDefinitions>
+                            <!--Width is bound to width of the first GridViewColumn -->
+                            <ColumnDefinition Width="*" />
+                            <!--Width is set to "Fill"-->
+                            <ColumnDefinition Width="{Binding Path=ActualWidth, ElementName=colCount}" />
+                            <!--Correction Width-->
+                            <ColumnDefinition Width="10" />
+                        </Grid.ColumnDefinitions>
+                        <!--This is the hidden helper Field which is used to bind to, using the "Fill" column of the helper grid-->
+                        <Grid Grid.Column="0" x:Name="helperField" />
+                    </Grid>
+                </Grid>
+            </GroupBox>
+            <Grid Grid.Row="2">
+                <StackPanel Orientation ="Horizontal">
+                    <CheckBox IsChecked="{Binding IsPickDegree}" IsEnabled ="{Binding IsEnablePickDegree}"  Content="Display Pick Degree" Template ="{StaticResource MiTButtonlikeCheckbox}" Width="100" Height="60"/>
+                    <UniformGrid Grid.Row="3" Rows="1" Height="70" Width="200" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Button Width="{Binding Height,ElementName=ZoomInBtn}"
+                        Style="{DynamicResource MiTImgShapeBtnStyle}"
+                        Command="{Binding CmdZoomIn}" IsEnabled="{Binding IsEnableZoomIn}">
+                        <Image Source="{StaticResource ZoomIn}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                    </Button>
+                    <Button Width="{Binding Height,ElementName=ResetZoomBtn}"
+                        Style="{DynamicResource MiTImgShapeBtnStyle}"
+                        Command="{Binding CmdZoomReset}">
+                        <Image Source="{StaticResource ZoomReset}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                    </Button>
+                    <Button Width="{Binding Height,ElementName=ZoomOutBtn}"
+                        Style="{DynamicResource MiTImgShapeBtnStyle}"
+                        Command="{Binding CmdZoomOut}" IsEnabled="{Binding IsEnableZoomOut}">
+                        <Image Source="{StaticResource ZoomOut}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                    </Button>
+                    </UniformGrid>
+                    <Button Grid.Row="1" Command="{Binding cmdLoadMap}" Width="89" Content="Load Map" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    <Button Command="{Binding cmdConvertFbuToUlt}" Width="89" Content="Convert Fbu to Ult" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <Expander x:Name="MapInfoPanel" Grid.Column="2" Header="Settings" ExpandDirection="Left" IsExpanded="{Binding isExpanderExpanded}">
+            <Popup PlacementTarget="{Binding ElementName=MapInfoPanel}"
+                   Placement="Left"
+                   IsOpen="{Binding IsExpanded, ElementName=MapInfoPanel}"
+                   Width="600" Height="740">
+            <Border BorderBrush="#204E5F" BorderThickness="4">
+                <Grid Background="{StaticResource GlobalPageBackground}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <!--<RowDefinition Height="Auto" />-->
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <!--<RowDefinition Height="Auto" />-->
+                        </Grid.RowDefinitions>
+                        <GroupBox Grid.Row="0" x:Name="groupBox_Copy" Header="Vision Inspection Reject Map Settings" d:LayoutOverrides="Height" VerticalAlignment="Top">
+                            <custgrpcpmnt:ULTRejectCodesTable Height="500" Grid.Row="0" DataContext="{Binding ULTRejectCodesSettingTableData}" />
+                        </GroupBox>
+                        <Button Grid.Row="1" Command="{Binding CmdSaveSettings}" VerticalAlignment="Center" HorizontalAlignment="Right" Content="Save Settings" />
+                    </Grid>
+                </Grid>
+            </Border>
+            </Popup>
+        </Expander>
+    </Grid>
+</UserControl>

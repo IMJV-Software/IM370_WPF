@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPkgSetting.DeviceWaferInfoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}"/>
+        <Style TargetType="mitCtrl:IntegerTextBox" BasedOn="{StaticResource {x:Type mitCtrl:IntegerTextBox}}">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+    </UserControl.Resources>
+    <GroupBox x:Name="InfoGroup" Header="{Binding GroupHeader, RelativeSource={RelativeSource AncestorType=UserControl}}" VerticalAlignment="Top">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width ="Auto" />
+                <ColumnDefinition Width ="Auto"/>
+            </Grid.ColumnDefinitions>
+            <UniformGrid Grid.Column="0" Rows="11">
+                <TextBlock Text="Wafer Size"/>
+                <TextBlock Text="Wafer Edge Clearence(mm)"/>
+                <TextBlock Text="Wafer Load Orientation(deg)" Visibility="{Binding IsInput, RelativeSource={RelativeSource AncestorType=UserControl}, Converter ={StaticResource BoolToVis}}"/>
+                <TextBlock Text="Wafer Pick Orientation(deg)" Visibility="{Binding IsInput, RelativeSource={RelativeSource AncestorType=UserControl},  Converter={StaticResource BoolToVis}}"/>
+                <TextBlock Text="Num Of Wafer Row"/>
+                <TextBlock Text="Num Of Wafer Col"/>
+                <TextBlock Text="Die Size X(mm)" IsEnabled="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}}"/>
+                <TextBlock Text="Die Size Y(mm)" IsEnabled="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}}" />
+                <TextBlock Text="Die Gap X(mm)"/>
+                <TextBlock Text="Die Gap Y(mm)"/>
+                <TextBlock Text="Die Thickness(mm)"/>
+            </UniformGrid>
+            <UniformGrid Grid.Column="1" Rows="11">
+                <ComboBox ItemsSource="{Binding WaferSizeList}" Text="{Binding WaferSize}"/>
+                <mitCtrl:DecimalTextBox Number="{Binding WaferEdgeClearence}" ErrorCounter="{Binding ErrorCounter}"/>
+                <ComboBox ItemsSource="{Binding LoadOrientationList}" Text="{Binding SelectedWaferIntableOrientation}" Visibility="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}"/>
+                <ComboBox ItemsSource="{Binding WaferNotchOrientationList}" Text="{Binding SelectedWaferNotchOrientation}" Visibility="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVis}}"/>
+                <mitCtrl:IntegerTextBox Number="{Binding NumOfWaferRow}" ErrorCounter="{Binding ErrorCounter}"/>
+                <mitCtrl:IntegerTextBox Number="{Binding NumOfWaferCol}" ErrorCounter="{Binding ErrorCounter}"/>
+                <mitCtrl:DecimalTextBox IsEnabled="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}}" Number="{Binding DieSizeX}" ErrorCounter="{Binding ErrorCounter}"/>
+                <mitCtrl:DecimalTextBox IsEnabled="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}}" Number="{Binding DieSizeY}" ErrorCounter="{Binding ErrorCounter}"/>
+                <mitCtrl:DecimalTextBox Number="{Binding DieGapX}" ErrorCounter="{Binding ErrorCounter}"/>
+                <mitCtrl:DecimalTextBox Number="{Binding DieGapY}" ErrorCounter="{Binding ErrorCounter}"/>
+                <mitCtrl:DecimalTextBox IsEnabled="{Binding IsInput, RelativeSource ={RelativeSource AncestorType=UserControl}}" Number="{Binding DieThickness}" ErrorCounter="{Binding ErrorCounter}"/>
+            </UniformGrid>
+        </Grid>
+    </GroupBox>
+</UserControl>
+

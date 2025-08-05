@@ -1,0 +1,17 @@
+﻿<Window x:Class="MitLib.Infrastructure.Views.PromptInputDataWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+        Title="Retry"
+        mc:Ignorable="d"
+        d:DesignHeight="200" d:DesignWidth="400"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        Style="{StaticResource MiTPopUpWindowStyle}"
+        Loaded="Window_Loaded">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Name="TextDisplay" TextWrapping="WrapWithOverflow" IsEnabled="False" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+        <mitCtrl:ButtonWithImg DockPanel.Dock="Bottom"  Click="Retry_Click" Style="{StaticResource MitOKBtn}" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+    </DockPanel>
+</Window>

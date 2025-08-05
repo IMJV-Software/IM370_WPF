@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="MitLib.Modules.SecsGem.Views.SecsGemDatasetView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignWidth="500">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Visibility="{Binding isdatasetvisible, Converter={StaticResource BoolToVis}}">
+        <!--<Expander Header="Dataset"  ExpandDirection="Down" IsEnabled="{Binding IsPageEnabled}" IsExpanded="{Binding IsPageExpended}" Foreground="Blue" Template="{StaticResource MiTVertiHeaderExpander}">-->
+        <GroupBox Margin="0" Header="DataSet" VerticalAlignment="Top">
+            <Grid VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Grid.Row="0" Width="180" Height="60" TextWrapping="Wrap"
+                         Text="Download File Name with extension:" />
+                <TextBox Grid.Column="1"
+                         Text="{Binding DatasetFileName}" />
+                <Button Grid.Column="2" Height="50"
+                        Content="Download"
+                        IsEnabled="{Binding Path=IsConnected}"
+                        Command="{Binding DatasettDownloadCommand}" />
+                <Button Grid.Column="3"
+                        Content="Upload"
+                        IsEnabled="{Binding Path=IsConnected}" Height="50"
+                        Command="{Binding DatasetUploadCommand}" />
+                </Grid>
+        </GroupBox>
+        <!--</Expander>-->
+    </Grid>
+</UserControl>

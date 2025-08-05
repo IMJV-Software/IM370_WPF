@@ -1,0 +1,206 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{56C0BFA4-1519-4496-824A-75830A1051E2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MitLib.Modules.SecsGem</RootNamespace>
+    <AssemblyName>MitLib.Modules.SecsGem</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism.MefExtensions">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.MefExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Interactivity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\prism\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Presentation" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Data\SecsGemCommand.cs" />
+    <Compile Include="Data\SecsGemEnum.cs" />
+    <Compile Include="Events\SecsGemEvent.cs" />
+    <Compile Include="Interfaces\ISecsGemHandlerService.cs" />
+    <Compile Include="Interfaces\ISecsGemService.cs" />
+    <Compile Include="Models\SecsGemRecipeList.cs" />
+    <Compile Include="Models\SecsGemReplyMessage.cs" />
+    <Compile Include="SecsGemSubRegionModule.cs" />
+    <Compile Include="SecsGemSubRegionNames.cs" />
+    <Compile Include="SecsGemSubViewModule.cs" />
+    <Compile Include="Services\SecsGemHandlerService.cs" />
+    <Compile Include="Services\SecsGemServiceExtensions.cs" />
+    <Compile Include="Models\SecsGemWaferMap.cs" />
+    <Compile Include="Models\SecsGemServerMessage.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="SecsGemModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SecsGemRegionNames.cs" />
+    <Compile Include="Services\SecsGemService.cs" />
+    <Compile Include="ViewModels\SecsGemDatasetViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemControlButtonViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemMainModeViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemRecipeViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemStateViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemStatusBarViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemStripMapViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemViewModel.cs" />
+    <Compile Include="ViewModels\SecsGemWaferMapViewModel.cs" />
+    <Compile Include="ViewModels\SescGemNavigationViewModel.cs" />
+    <Compile Include="Views\SecsGemDatasetView.xaml.cs">
+      <DependentUpon>SecsGemDatasetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemControlButtonView.xaml.cs">
+      <DependentUpon>SecsGemControlButtonView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemNavigationItemView.xaml.cs">
+      <DependentUpon>SecsGemNavigationItemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemMainModeView.xaml.cs">
+      <DependentUpon>SecsGemMainModeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemStateView.xaml.cs">
+      <DependentUpon>SecsGemStateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemRecipeView.xaml.cs">
+      <DependentUpon>SecsGemRecipeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemStatusBarView.xaml.cs">
+      <DependentUpon>SecsGemStatusBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemStripMapView.xaml.cs">
+      <DependentUpon>SecsGemStripMapView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemView.xaml.cs">
+      <DependentUpon>SecsGemView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SecsGemWaferMapView.xaml.cs">
+      <DependentUpon>SecsGemWaferMapView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\SecsGemDatasetView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\SecsGemControlButtonView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemNavigationItemView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemMainModeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemStateView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemRecipeView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemStatusBarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\SecsGemStripMapView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SecsGemWaferMapView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Library\MItLib.Components\MitLib.Components.csproj">
+      <Project>{93d97857-218b-4933-aee6-021b34340eb1}</Project>
+      <Name>MitLib.Components</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.InfrastructureModules\MitLib.InfrastructureModules.csproj">
+      <Project>{3564ad68-3aa4-4a63-b22e-71707b5487ce}</Project>
+      <Name>MitLib.InfrastructureModules</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Infrastructure\MitLib.Infrastructure.csproj">
+      <Project>{a4cd2755-5840-4446-b0a0-04093603481e}</Project>
+      <Name>MitLib.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.UserInterface\MitLib.UserInterface.csproj">
+      <Project>{7180da66-65c3-436b-ab9f-8614c69e21e5}</Project>
+      <Name>MitLib.UserInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Utility\MitLib.Utility.csproj">
+      <Project>{df1e3c11-4a6c-4fdc-916c-e7ba59bbe835}</Project>
+      <Name>MitLib.Utility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

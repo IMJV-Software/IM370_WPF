@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.MotorPositionPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCPackagePageViews"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <GroupBox Header="{Binding GroupHeader}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <DataGrid Grid.Column="0" ItemsSource="{Binding MotorPositionList}"
+                              AreRowDetailsFrozen="True"
+                              FrozenColumnCount="1">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Position Name" Width="*" Binding="{Binding Path=PositionName}" />
+                        <DataGridTextColumn Header="Calculated Value" Width="*" Binding="{Binding Path=CalculatedValue}" />
+                        <DataGridTextColumn Header="Offset Value" Width="*" Binding="{Binding Path=OffsetValue}" />
+                        <DataGridTextColumn Header="Actual Value" Width="*" Binding="{Binding Path=ActualValue}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <UniformGrid  Grid.Column="1" VerticalAlignment="Bottom" Columns="1">
+                    <Button Content="PageSetup" Command="{Binding cmdPageSetup}" />
+                    <Button Content="Print" Command="{Binding cmdPrint}" />
+                    <Button Content="Print to File" Command="{Binding cmdPrintToFile}" />
+                    <Button Content="Exit" Command="{Binding cmdExit}" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

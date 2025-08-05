@@ -1,0 +1,30 @@
+﻿<Window x:Class="MitLib.Modules.PackagePage.Views.WaferOrientationWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             Title="Wafer Orientation"
+            FontWeight="Bold"
+            mc:Ignorable="d"
+            d:DesignHeight="300" d:DesignWidth="1200"
+            WindowStyle="ToolWindow"
+          Style="{StaticResource MiTPopUpWindowStyle}"
+        SizeToContent="Manual"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}" Height="700" Width="1000" HorizontalAlignment="Center" VerticalAlignment="Center">
+<Window.Resources>
+</Window.Resources>
+   <GroupBox>
+    <StackPanel Orientation="Horizontal">
+            <Expander Grid.Row="0" Header="Wafer Pick Orientation" FontWeight="Bold" ExpandDirection="Right" Template="{StaticResource MiTVertiHeaderExpander}" IsExpanded="True">
+                <Grid >
+                    <Image Width="1000" Height="400" VerticalAlignment="Top" HorizontalAlignment="Left" Source="{StaticResource WaferPickOrientationImage}" />
+                </Grid>
+            </Expander>
+            <Expander Grid.Row="1" Header="Wafer Load Orientation" FontWeight="Bold" ExpandDirection="Right" Template="{StaticResource MiTVertiHeaderExpander}">
+              <Grid >
+                <Image  Width="1000" Height="600" VerticalAlignment="Top" HorizontalAlignment="Left" Source="{StaticResource WaferLoadOrientationImage}" />
+            </Grid>
+            </Expander>
+        </StackPanel>
+    </GroupBox>
+</Window>

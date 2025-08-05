@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="MitLib.Modules.Help.Views.HelpCategoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MitLib.Modules.Help.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300" Width="200" HorizontalAlignment="Left">
+    <Grid>
+        <StackPanel>
+            <Button x:Name="button" 
+                    Command="{Binding ShowPowerUpCommand}"
+                    Content="Sample swf 1" />
+            <Button x:Name="button1" 
+                    d:LayoutOverrides="TopMargin, BottomMargin" 
+                    Content="Sample swf 2"
+                    Command="{Binding ShowChangeKitTnRCommand}"/>
+            <Button x:Name="buttonSWF" 
+                    d:LayoutOverrides="TopMargin, BottomMargin" 
+                    Content="Sample swf 3"
+                    Command="{Binding ShowSampleSwf2}"/>
+            <Button x:Name="button2" Content="Power Up"
+                    Command="{Binding ShowPDFsample1}"/>
+            <Button x:Name="button3" Content="Safety"
+                    Command="{Binding ShowPDFsample2}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

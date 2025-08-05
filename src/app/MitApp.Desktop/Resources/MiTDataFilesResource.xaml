@@ -1,0 +1,112 @@
+﻿<!--This Resource Dictionary is mainly to contain all application data file sources' store path, i.e. all image, vedio, audio files needed by application.-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--#region System Icons-->
+    <BitmapImage x:Key="OnIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/IO_On.png" />
+    <BitmapImage x:Key="OffIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/IO_Off.png" />
+    <BitmapImage x:Key="SelectedItem" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/SelectedItem.png" />
+    <BitmapImage x:Key="YesIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/yes.ico" />
+    <BitmapImage x:Key="NoIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/no.ico" />
+    <BitmapImage x:Key="MsgOff" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/msg_offl.ico" />
+    <BitmapImage x:Key="JogIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/Jog.ico" />
+    <BitmapImage x:Key="NoJogIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/NoJog.ico" />
+    <BitmapImage x:Key="AccountIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/accounttype.ico" />
+    <BitmapImage x:Key="AdvanceIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/Advance.ico" />
+    <BitmapImage x:Key="ChangeNameIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/changename.ico" />
+    <BitmapImage x:Key="DeleteIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/delete.ico" />
+    <BitmapImage x:Key="ExitIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/exit.ico" />
+    <BitmapImage x:Key="PasswordIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/password.ico" />
+    <BitmapImage x:Key="ProfilePic1" UriSource="/MitLib.Infrastructure;component/Resources/Icon/ProfilePhoto.jpg" />
+    <BitmapImage x:Key="ProfilePic2" UriSource="/MitLib.Infrastructure;component/Resources/Icon/new_user.ico" />
+    <BitmapImage x:Key="MapOrient0" UriSource="/MitLib.Infrastructure;component/Resources/Icon/Orient0.png" />
+    <BitmapImage x:Key="MapOrient90" UriSource="/MitLib.Infrastructure;component/Resources/Icon/Orient90.png" />
+    <BitmapImage x:Key="MapOrient180" UriSource="/MitLib.Infrastructure;component/Resources/Icon/Orient180.png" />
+    <BitmapImage x:Key="MapOrient270" UriSource="/MitLib.Infrastructure;component/Resources/Icon/Orient270.png" />
+    <!--#endregion-->
+
+    <!--#region System Images-->
+    <BitmapImage x:Key="ShellOp" UriSource="/MitLib.Infrastructure;component/Resources/Shell/BG_Operator.png" />
+    <BitmapImage x:Key="ShellEng" UriSource="/MitLib.Infrastructure;component/Resources/Shell/BG_Engineer.png" />
+    <BitmapImage x:Key="ShellTec" UriSource="/MitLib.Infrastructure;component/Resources/Shell/BG_Technician.png" />
+    <BitmapImage x:Key="ShellSU" UriSource="/MitLib.Infrastructure;component/Resources/Shell/BG_SuperUser.png" />
+    <BitmapImage x:Key="Machine" UriSource="/MitLib.Infrastructure;component/Resources/Shell/Machine.bmp" />
+    <BitmapImage x:Key="FlipperRotateImg" UriSource="/MitLib.Infrastructure;component/Resources/Shell/Flipper.png" />
+    <BitmapImage x:Key="PNPTurretRoateImg" UriSource="/MitLib.Infrastructure;component/Resources/Shell/PNP.png" />
+    <BitmapImage x:Key="MachineTrackImg" UriSource="/MitLib.Infrastructure;component/Resources/Shell/MachineTrack.png" />
+    <BitmapImage x:Key="MITLogo" UriSource="/MitLib.Infrastructure;component/Resources/Shell/logo.png" />   
+    <!--#endregion-->
+
+    <!--#region Alarm Icons-->
+    <BitmapImage x:Key="AlarmCat1" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/msg_cat1.png" />
+    <BitmapImage x:Key="AlarmCat2" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/msg_cat2.png" />
+    <BitmapImage x:Key="AlarmCat3" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/msg_cat3.png" />
+    <BitmapImage x:Key="AlarmJamIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/msg_jam.ico" />
+    <BitmapImage x:Key="AlarmWarningIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/msg_warn.ico" />
+    <!--#endregion-->
+
+    <!--#region Motor Item Imgs-->
+    <BitmapImage x:Key="MotorCT" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/motor_ct.bmp" />
+    <BitmapImage x:Key="MotorCS" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/motor_cs.bmp" />
+    <BitmapImage x:Key="MotorPO" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/motor_po.bmp" />
+    <BitmapImage x:Key="MotorPS" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/motor_ps.bmp" />
+    <!--#endregion-->
+
+    <!--#region Lamp Imgs-->
+    <BitmapImage x:Key="LampOff" UriSource="/MitLib.Infrastructure;component/Resources/IconLamp/lamp_grey.bmp" />
+    <BitmapImage x:Key="LampRed" UriSource="/MitLib.Infrastructure;component/Resources/IconLamp/lamp_red.bmp" />
+    <BitmapImage x:Key="LampGreen" UriSource="/MitLib.Infrastructure;component/Resources/IconLamp/lamp_gre.bmp" />
+    <BitmapImage x:Key="LampAmber" UriSource="/MitLib.Infrastructure;component/Resources/IconLamp/lamp_amb.bmp" />
+    <!--#endregion-->
+
+    <!--#region Image Shaped Button Imgs-->
+    <BitmapImage x:Key="ZoomIn" UriSource="/MitLib.Infrastructure;component/Resources/BtnShaped/ZoomIn.png" />
+    <BitmapImage x:Key="ZoomOut" UriSource="/MitLib.Infrastructure;component/Resources/BtnShaped/ZoomOut.png" />
+    <BitmapImage x:Key="ZoomReset" UriSource="/MitLib.Infrastructure;component/Resources/BtnShaped/ZoomReset.png" />
+    <BitmapImage x:Key="Next" UriSource="/MitLib.Infrastructure;component/Resources/BtnShaped/Next.png" />
+    <!--#endregion-->
+
+    <!--#region System Control Buttons Imgs-->
+    <BitmapImage x:Key="BtnAqua" UriSource="/MitLib.Infrastructure;component/Resources/BtnControl/BtnBgAqua.png" />
+    <BitmapImage x:Key="BtnBrown" UriSource="/MitLib.Infrastructure;component/Resources/BtnControl/BtnBgBrown.png" />
+    <BitmapImage x:Key="BtnGreen" UriSource="/MitLib.Infrastructure;component/Resources/BtnControl/BtnBgGreen.png" />
+    <BitmapImage x:Key="BtnOrange" UriSource="/MitLib.Infrastructure;component/Resources/BtnControl/BtnBgOrange.png" />
+    <BitmapImage x:Key="BtnRed" UriSource="/MitLib.Infrastructure;component/Resources/BtnControl/BtnBgRed.png" />
+    <BitmapImage x:Key="BtnWhite" UriSource="/MitLib.Infrastructure;component/Resources/BtnControl/BtnBgWhite.png" />
+    <!--#endregion-->
+
+    <!--#region Navigation Button Imgs-->
+    <BitmapImage x:Key="MenuHelpImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_help.png" />
+    <BitmapImage x:Key="MenuJobsImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Jobs.png" />
+    <BitmapImage x:Key="MenuMaintainImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Maintain.png" />
+    <BitmapImage x:Key="MenuSetupImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Setup.png" />
+    <BitmapImage x:Key="MenuDatalogImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Datalog.png" />
+    <BitmapImage x:Key="MenuRecipeImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Recipe.png" />
+    <BitmapImage x:Key="MenuAlarmImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Alarm.png" />
+    <BitmapImage x:Key="MenuSescGemImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_SecsGem.png" />
+    <BitmapImage x:Key="MenuHomeImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Home.png" />
+    <BitmapImage x:Key="ExitImage" UriSource="/MitLib.Infrastructure;component/Resources/BtnNavigation/mainMenuBtn_Exit.png" />
+    <!--#endregion-->
+    
+<!--#region Display Imgs-->
+    <BitmapImage x:Key="ArrowImage" UriSource="/MitLib.Infrastructure;component/Resources/Image/Arrow.png" />
+    <BitmapImage x:Key="ArrowRightImage" UriSource="/MitLib.Infrastructure;component/Resources/Image/ArrowRight.png" />
+    <BitmapImage x:Key="ArrowLeftImage" UriSource="/MitLib.Infrastructure;component/Resources/Image/ArrowLeft.png" />
+    <!--#endregion-->
+    
+    <!--#region Comm Test Button Icons-->
+    <BitmapImage x:Key="TCPConnectIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/nw_connect.ico" />
+    <BitmapImage x:Key="TCPDisconnectIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/nw_disconnect.ico" />
+    <BitmapImage x:Key="COMConnectIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/comm_connect.ico" />
+    <BitmapImage x:Key="COMDisconnectIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/comm_disconnect.ico" />
+    <BitmapImage x:Key="SendDataIcon" UriSource="/MitLib.Infrastructure;component/Resources/Icon/SendData.png" />
+    <!--#endregion-->
+
+    <!--#region Wafer Orientation-->
+    <BitmapImage x:Key="WaferLoadOrientationImage" UriSource="/MitLib.Infrastructure;component/Resources/Image/WaferLoadOrientation.jpg" />
+    <BitmapImage x:Key="WaferPickOrientationImage" UriSource="/MitLib.Infrastructure;component/Resources/Image/WaferPickOrientation.jpg" />
+    <!--#endregion-->
+    
+    <!--<BitmapImage x:Key="AlarmOnIcon" UriSource="/MitLib.Infrastructure;component/Resources/IconIndicator/Alarm_On.png" /> -->
+    <!--??-->
+</ResourceDictionary>

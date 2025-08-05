@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7180DA66-65C3-436B-AB9F-8614C69E21E5}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <RootNamespace>MitLib.UserInterface</RootNamespace>
+    <AssemblyName>MitLib.UserInterface</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CustomComponents\GlossyButton\GlossyButton.xaml.cs">
+      <DependentUpon>GlossyButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomComponents\GlossyButton\GlossyButtonData.cs" />
+    <Compile Include="CustomComponents\GlossyButton\GlossyToggleButton.xaml.cs">
+      <DependentUpon>GlossyToggleButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomComponents\GlossyButton\GlossyToggleButtonData.cs" />
+    <Compile Include="CustomComponents\LedButton\Converters\BackgroundToStyleConverter.cs" />
+    <Compile Include="CustomComponents\LedButton\LedButton.xaml.cs">
+      <DependentUpon>LedButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomComponents\LedButton\LedButtonData.cs" />
+    <Compile Include="CustomComponents\LedButton\LedToggleButton.xaml.cs">
+      <DependentUpon>LedToggleButton.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomComponents\LedButton\LedToggleButtonData.cs" />
+    <Compile Include="CustomComponents\LedCheckBox\Converters\IntToStyleConverter.cs" />
+    <Compile Include="CustomComponents\LedCheckBox\LedCheckBox.xaml.cs">
+      <DependentUpon>LedCheckBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomComponents\LedCheckBox\LedCheckBoxData.cs" />
+    <Compile Include="CustomComponents\TreeList\TreeList.xaml.cs">
+      <DependentUpon>TreeList.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomComponents\TreeList\TreeListData.cs" />
+    <Compile Include="CustomControls\ButtonControl.cs" />
+    <Compile Include="CustomControls\DynamicGrid.cs" />
+    <Compile Include="CustomControls\LedControl.cs" />
+    <Compile Include="CustomControls\ToggleButtonControl.cs" />
+    <Compile Include="CustomGroupedComponents\Core\MainControlButtons.xaml.cs">
+      <DependentUpon>MainControlButtons.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomGroupedComponents\Core\MainControlButtonsData.cs" />
+    <Compile Include="CustomGroupedComponents\Datalog\OperatorMonitorProcessWizardWindow.xaml.cs">
+      <DependentUpon>OperatorMonitorProcessWizardWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomGroupedComponents\Datalog\OperatorMonitorProcessWizardWindowData.cs" />
+    <Compile Include="CustomGroupedComponents\SecsGem\MainStatusBar\MainStatusBar.xaml.cs">
+      <DependentUpon>MainStatusBar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomGroupedComponents\SecsGem\MainStatusBar\MainStatusBarData.cs" />
+    <Compile Include="CustomGroupedComponents\ShellStatusBar\ShellStatusBar.xaml.cs">
+      <DependentUpon>ShellStatusBar.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomGroupedComponents\ShellStatusBar\ShellStatusBarData.cs" />
+    <Compile Include="CustomGroupedComponents\Wafer\ULTRejectCodesTable.xaml.cs">
+      <DependentUpon>ULTRejectCodesTable.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomGroupedComponents\Wafer\ULTRejectCodesTableData.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="CustomComponents\GlossyButton\GlossyButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\GlossyButton\GlossyButtonResourceDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\GlossyButton\GlossyToggleButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\LedButton\LedButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\LedButton\LedButtonResourceDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\LedButton\LedToggleButton.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\LedCheckBox\LedCheckBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="CustomComponents\LedCheckBox\LedCheckBoxResourceLibrary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\TreeList\TreeList.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomComponents\TreeList\TreeListResourceLibrary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomGroupedComponents\Core\MainControlButtons.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomGroupedComponents\Datalog\OperatorMonitorProcessWizardWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomGroupedComponents\SecsGem\MainStatusBar\MainStatusBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomGroupedComponents\SecsGem\MainStatusBar\MainStatusBarResourceDictionary.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomGroupedComponents\ShellStatusBar\ShellStatusBar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CustomGroupedComponents\Wafer\ULTRejectCodesTable.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MitLib.Infrastructure\MitLib.Infrastructure.csproj">
+      <Project>{a4cd2755-5840-4446-b0a0-04093603481e}</Project>
+      <Name>MitLib.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MitLib.Utility\MitLib.Utility.csproj">
+      <Project>{df1e3c11-4a6c-4fdc-916c-e7ba59bbe835}</Project>
+      <Name>MitLib.Utility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

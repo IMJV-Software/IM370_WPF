@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="MitLib.Modules.Core.Views.ControlButtonView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:prism="http://www.codeplex.com/prism"
+    xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+    xmlns:custgrpcpmnt="clr-namespace:MitLib.UserInterface.CustomGroupedComponents.Core.UIComponents;assembly=MitLib.UserInterface"
+    mc:Ignorable="d"
+    d:DesignHeight="400" d:DesignWidth="150">
+    <UserControl.Resources>
+        <Style TargetType="Button" BasedOn="{StaticResource MiTControlBtnNoImgStyle}" />
+        <Style TargetType="ToggleButton" BasedOn="{StaticResource MiTControlBtnImgStyle}" />
+    </UserControl.Resources>
+    <Grid  Background="{StaticResource MainFrameBackground}">
+        <Grid Visibility="{Binding isvisiblebutton, Converter={StaticResource BoolToVis}}">
+            <custgrpcpmnt:MainControlButtons DataContext="{Binding MainControlButtonsData}"/>
+        </Grid>     
+    </Grid>
+</UserControl>

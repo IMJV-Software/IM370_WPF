@@ -1,0 +1,41 @@
+﻿<Window x:Class="MitLib.Modules.RecipePage.Views.RecipePageView3"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        Title="Recipe Wizard"
+        Style="{StaticResource MiTRecipeWizardWndStyle}"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        mc:Ignorable="d"
+        d:DesignHeight="400" d:DesignWidth="472" SizeToContent="WidthAndHeight">
+    <Window.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinWidth" Value="280" />
+            <Setter Property="Margin" Value="30,0,30,0" />
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <UniformGrid DockPanel.Dock="Top" Rows="4">
+            <TextBlock Text ="Input Material Handling:" />
+            <ComboBox IsEditable="False"
+                ItemsSource="{Binding InputMaterialHandlingList, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedIndex="{Binding Path=InputMaterialHandlingeListIndex, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedItem="{Binding Path=InputMaterialHandling, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}">
+            </ComboBox>
+        </UniformGrid>
+        <UniformGrid DockPanel.Dock="Top" Rows="3">
+            <TextBlock Text ="Report Handling:" />
+            <ComboBox IsEditable="False"
+                ItemsSource="{Binding ReportHandlingList, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedIndex="{Binding Path=ReportHandlingeListIndex, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedItem="{Binding Path=ReportHandling, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}">
+            </ComboBox>
+        </UniformGrid>
+        <UniformGrid Grid.Row="1" Columns="3" FlowDirection="RightToLeft" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Button Content="Finish" Click="OK_Click" />
+            <Button Content="Cancel" Click="Cancel_Click" />
+            <Button Content="Back" Click="Back_Click" />
+        </UniformGrid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="MitLib.Modules.SetupComm.Views.SetupCommSocketView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="500">
+    <Grid>
+        <GroupBox Margin="1" Header="Socket Test" Style="{StaticResource MiTScrollableGBStyle}">
+            <StackPanel>
+                <GroupBox Margin="1" Header="Socket Settings">
+                    <UniformGrid Columns="4">
+                        <Label Grid.Row="0" Grid.Column="0" Content="IP Address:" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Path=IPAddress}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Width="Auto"/>
+                        <Label Grid.Row="0" Grid.Column="2" Content="Port Number:" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding Path=PortNumber}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Width="110"/>
+                    </UniformGrid>
+                </GroupBox>
+                <GroupBox Grid.Row="1" Margin="1" Header="Message" >
+                    <StackPanel>
+                        <Label Grid.Row="0" Content="Message To Send:" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Text="{Binding Path= SendMessage}" HorizontalAlignment="Stretch" VerticalAlignment="Center" Panel.ZIndex="1" Width="Auto" />
+                        <Button  Grid.Row="2" Content="Send" Command="{Binding CmdSend}" HorizontalAlignment="Left" IsEnabled="{Binding IsConnected}"/>
+                        <Label Grid.Row="3" Content="Received Message:" VerticalAlignment="Center" />
+                        <TextBox Style="{StaticResource MiTMessageTxtBoxStyle}" Text ="{Binding MessageString}"/>
+                    </StackPanel>
+                </GroupBox>
+                <StackPanel Orientation="Horizontal">
+                    <GroupBox Grid.Column="0" Margin="1" Header="Socket Status" >
+                        <TextBlock Text ="{Binding SocketStatus}" Background="{StaticResource TxtWithBackground}" Height="25" HorizontalAlignment="Stretch" Foreground="Blue"/>
+                    </GroupBox>
+                    <UniformGrid Grid.Column="1" Columns="2" FlowDirection="LeftToRight" HorizontalAlignment="Right">
+                        <Button Content="Connect" Command="{Binding CmdConnect}" IsEnabled="{Binding Isenabled}"/>
+                        <Button Content="DisConnect" Command="{Binding CmdDisconnect}" IsEnabled="{Binding IsConnected}"/>
+                     </UniformGrid>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</UserControl>

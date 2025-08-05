@@ -1,0 +1,151 @@
+﻿<UserControl x:Class="MitLib.Modules.SetupModule.Views.LoaderUnloaderSetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d"
+            d:DesignWidth="950">
+    <UserControl.Resources>
+        <Style TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="Width" Value="100" />
+        </Style>
+        <Style x:Key="CheckBox2ColumnsStyle" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Grid.ColumnSpan" Value="2" />
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+        </Style>
+    </UserControl.Resources>
+    <GroupBox Header="Loader and Unloader Setup" Style="{StaticResource MiTScrollableGBStyle}" Visibility="{Binding IsLoaderUnloaderVisible, Converter={StaticResource BoolToVis}}">
+        <Grid VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <GroupBox Grid.Row="0" Header="Loader / Unloader Setup" Grid.ColumnSpan="2">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" BorderBrush="White" BorderThickness="2">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Content="Type of Load:" HorizontalAlignment="Right"/>
+                            <ComboBox Grid.Column="8" Grid.Row="0" Grid.ColumnSpan="2"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding LoadTypeList}"
+                                Text="{Binding strLoaderType}" IsEditable="False" 
+                                DropDownClosed="LoadType_DropDownClosed"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </GroupBox>
+            <GroupBox Grid.Row="1" Grid.Column="0" Header="{Binding strLoadTypeName}" VerticalAlignment="Top">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" BorderBrush="White" BorderThickness="2">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Grid.Column="0" Content="Jog Distance (mm):" HorizontalAlignment="Right"/>
+                            <ComboBox Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="2"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left"
+                                ItemsSource="{Binding JogDistanceList}"
+                                Text="{Binding LoaderJogDistance}" IsEditable="False" 
+                                DropDownClosed="Jog_DropDownClosed"/>
+                            <Label Grid.Row="3" Grid.Column="0"  Content="X-Axis (+) Front" HorizontalAlignment="Center" />
+                            <Label Grid.Row="2" Grid.Column="0"  Content="X-Axis (-) Back" HorizontalAlignment="Center" />
+                            <Button Grid.Row="1" Grid.Column="0" Content="Jog X" HorizontalAlignment="Center"
+                                    IsEnabled="{Binding IsBtnEnable}" Height="50" Width="70"  
+                                    Command="{Binding CmdJogX}" CommandParameter="{Binding iLoadTypeNumber}"
+                                    />
+                                    <!--MouseDown="JogXButton_MouseDown" MouseUp="JogXButton_MouseUp" 
+                                    ToolTip="Right Click"--> 
+                            <Label Grid.Row="2" Grid.Column="1"  Content="Z-Axis (+) Up" HorizontalAlignment="Center" />
+                            <Label Grid.Row="3" Grid.Column="1"  Content="Z-Axis (-) Down" HorizontalAlignment="Center" />
+                            <Button Grid.Row="1" Grid.Column="1"  Content="Jog Z" HorizontalAlignment="Center" 
+                                    IsEnabled="{Binding IsBtnEnable}" Height="50" Width="70" 
+                                    Command="{Binding CmdJogZ}" CommandParameter="{Binding iLoadTypeNumber}"
+                                    />
+                                    <!--MouseDown="JogZButton_MouseDown" MouseUp="JogZButton_MouseUp" 
+                                    ToolTip="Right Click"-->
+                            <Label Grid.Row="0" Grid.Column="2"  Content="Parameter Setting" HorizontalAlignment="Center" />
+                            <ComboBox Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="1" Grid.RowSpan="3" Width="Auto"
+                                HorizontalAlignment="Center" 
+                                VerticalAlignment="Top" 
+                                ItemsSource="{Binding PLCParameterList}"
+                                Text="{Binding PLCParameterType}" IsEditable="False"
+                                SelectedIndex="{Binding iPLCParameter}"
+                                DropDownClosed="PLCParameter_DropDownClosed"/>
+                            <Label Grid.Row="2" Grid.Column="2"  Content="Alarm Checking" HorizontalAlignment="Center" />
+                            <ComboBox Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="1" Grid.RowSpan="3" Width="Auto"
+                                HorizontalAlignment="Center" 
+                                VerticalAlignment="Top" 
+                                ItemsSource="{Binding PLCAlarmList}"
+                                Text="{Binding PLCAlarmType}" IsEditable="False"
+                                SelectedIndex="{Binding iPLCAlarm}"
+                                DropDownClosed="PLCAlarm_DropDownClosed"/>
+                            <Label Grid.Row="0" Grid.Column="3"  Content="Value Get/Set" HorizontalAlignment="Center" />
+                            <Button Grid.Row="1" Grid.Column="3"  Content="Get" HorizontalAlignment="Center" Command="{Binding CmdPLCParameterGet}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" Height="50" Width="70" />
+                            <Border Grid.Row="2" Grid.Column="3" BorderBrush="White" BorderThickness="1" Width="{StaticResource GlobalTxtCtrlWidth}">
+                                <TextBox IsEnabled="True" Text ="{Binding PLCParameterValue}" Width="{StaticResource GlobalTxtCtrlWidth}" Background="Snow" Height="{StaticResource GlobalTxtCtrlHeight}" TextAlignment="Center" />
+                            </Border>
+                            <Button Grid.Row="3" Grid.Column="3"  Content="Save" HorizontalAlignment="Center" Command="{Binding CmdPLCParameterSave}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" Height="50" Width="70" />
+                        </Grid>
+                    </Border>
+                    <UniformGrid Grid.Row="1" Rows="3" Columns="8" FlowDirection="LeftToRight" VerticalAlignment="Bottom" Height="Auto">
+                        <Button  Content="Connect" Command="{Binding CmdConnect}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsConnectEnable}" />
+                        <Button  Content="Disconnect" Command="{Binding CmdDisconnect}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsDisconnectEnable}" />
+                        <Button  Content="Home X" Command="{Binding CmdHomeX}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Home Z" Command="{Binding CmdHomeZ}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Home XZ" Command="{Binding CmdHomeXZ}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Z-Axis Brake Release" Command="{Binding CmdZBrakeRelease}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Move X To Pick" Command="{Binding CmdMoveXToPickPos}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Move X To Load" Command="{Binding CmdMoveXToLoadPos}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Move Z To Pick" Command="{Binding CmdMoveZToPickPos}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Move Z To Place" Command="{Binding CmdMoveZToPlacePos}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Move Z To 1st Slot" Command="{Binding CmdMoveZTo1stSlotPos}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Move Z To Next Slot" Command="{Binding CmdMoveZToNextSlotPos}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="{Binding LGGripper}" Command="{Binding CmdGripper}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="{Binding LGKicker}" Command="{Binding CmdKicker}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="{Binding LGTopMotor}" Command="{Binding CmdTopMotor}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="{Binding LGBtmMotor}" Command="{Binding CmdBottomMotor}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="{Binding LGPWMotor}" Command="{Binding CmdPinchWheelMotor}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="{Binding LGPW}" Command="{Binding CmdPinchWheel}" CommandParameter="{Binding iLoadTypeNumber}" IsEnabled="{Binding IsBtnEnable}" />
+                        <Button  Content="Alarm Clear" Command="{Binding CmdAlarmClear}" CommandParameter="{Binding iLoadTypeNumber}" />
+                    </UniformGrid>
+                </Grid>
+            </GroupBox>
+            <GroupBox Grid.Row="2" Header="Message" Grid.ColumnSpan="2">
+                <TextBox Style="{StaticResource MiTMessageTxtBoxStyle}" Text ="{Binding MessageString}" />
+            </GroupBox>
+        </Grid>
+    </GroupBox>
+</UserControl>

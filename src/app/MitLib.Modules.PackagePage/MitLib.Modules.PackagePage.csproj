@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{7E793F75-DE13-40CE-8B6E-D0CD48AA48B9}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MitLib.Modules.PackagePage</RootNamespace>
+    <AssemblyName>MitLib.Modules.PackagePage</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Accessibility">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism.MefExtensions">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.MefExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DataLogViews\DataLogCassetteInfoView.xaml.cs">
+      <DependentUpon>DataLogCassetteInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DataLogViews\DataLogLoaderUnloaderModuleView.xaml.cs">
+      <DependentUpon>DataLogLoaderUnloaderModuleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DataLogViews\DataLogWaferTableModuleView.xaml.cs">
+      <DependentUpon>DataLogWaferTableModuleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DataLogViews\DataLogWaferInfoView.xaml.cs">
+      <DependentUpon>DataLogWaferInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PackagePageModule.cs" />
+    <Compile Include="PackagePageRegionNames.cs" />
+    <Compile Include="PackagePageSubRegionModule.cs" />
+    <Compile Include="PackagePageSubViewModule.cs" />
+    <Compile Include="PackagePageSubRegionNames.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\CassetteInfoService.cs" />
+    <Compile Include="ViewModels\CassetteInfoMgmtViewModel.cs" />
+    <Compile Include="ViewModels\CassetteInfoViewModel.cs" />
+    <Compile Include="ViewModels\LoaderUnloaderModuleViewModel.cs" />
+    <Compile Include="ViewModels\WaferInfoViewModel.cs" />
+    <Compile Include="ViewModels\WaferTableModuleViewModel.cs" />
+    <Compile Include="ViewModels\MotorPositionViewModel.cs" />
+    <Compile Include="ViewModels\DeviceInfoViewModel.cs" />
+    <Compile Include="ViewModels\ProcessInfoViewModel.cs" />
+    <Compile Include="Views\CassetteInfoMgmtView.xaml.cs">
+      <DependentUpon>CassetteInfoMgmtView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CassetteInfoView.xaml.cs">
+      <DependentUpon>CassetteInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CopyPackagePageView.xaml.cs">
+      <DependentUpon>CopyPackagePageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\LoaderUnloaderModuleView.xaml.cs">
+      <DependentUpon>LoaderUnloaderModuleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\WaferInfoView.xaml.cs">
+      <DependentUpon>WaferInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\WaferOrientationWindow.xaml.cs">
+      <DependentUpon>WaferOrientationWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\WaferTableModuleView.xaml.cs">
+      <DependentUpon>WaferTableModuleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MotorPositionView.xaml.cs">
+      <DependentUpon>MotorPositionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DeviceInfoView.xaml.cs">
+      <DependentUpon>DeviceInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PackagePageView.xaml.cs">
+      <DependentUpon>PackagePageView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProcessInfoView.xaml.cs">
+      <DependentUpon>ProcessInfoView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Data\" />
+    <Folder Include="Events\" />
+    <Folder Include="Interfaces\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="DataLogViews\DataLogCassetteInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DataLogViews\DataLogLoaderUnloaderModuleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DataLogViews\DataLogWaferTableModuleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DataLogViews\DataLogWaferInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\CassetteInfoMgmtView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\CassetteInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\CopyPackagePageView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\LoaderUnloaderModuleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\WaferInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\WaferOrientationWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\WaferTableModuleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\MotorPositionView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\DeviceInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PackagePageView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProcessInfoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Library\MItLib.Components\MitLib.Components.csproj">
+      <Project>{93d97857-218b-4933-aee6-021b34340eb1}</Project>
+      <Name>MitLib.Components</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.InfrastructureModules\MitLib.InfrastructureModules.csproj">
+      <Project>{3564ad68-3aa4-4a63-b22e-71707b5487ce}</Project>
+      <Name>MitLib.InfrastructureModules</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Infrastructure\MitLib.Infrastructure.csproj">
+      <Project>{a4cd2755-5840-4446-b0a0-04093603481e}</Project>
+      <Name>MitLib.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Utility\MitLib.Utility.csproj">
+      <Project>{df1e3c11-4a6c-4fdc-916c-e7ba59bbe835}</Project>
+      <Name>MitLib.Utility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\UserControls\MitLib.UserControls.UCPackagePageViews\MitLib.UserControls.UCPackagePageViews.csproj">
+      <Project>{d0c78952-5b49-40ee-97a4-504920ba4b83}</Project>
+      <Name>MitLib.UserControls.UCPackagePageViews</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MitLib.Modules.SecsGem\MitLib.Modules.SecsGem.csproj">
+      <Project>{56C0BFA4-1519-4496-824A-75830A1051E2}</Project>
+      <Name>MitLib.Modules.SecsGem</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

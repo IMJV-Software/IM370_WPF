@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="MitLib.Modules.Wafer.Views.ULTMapBatchConversionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:e="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:behaviors="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:System="clr-namespace:System;assembly=mscorlib"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding cmdLoadedCommand}"
+             behavior:ElementLoadUnloadBehavior.UnLoadedCommand="{Binding cmdUnLoadedCommand}"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <Grid Background="{StaticResource GlobalPageBackground}">
+        <GroupBox Header="{Binding LGULTMapBatchConversion}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="*"></RowDefinition>
+                </Grid.RowDefinitions>
+                <GroupBox Grid.Row="0" Header="File Directory Setting" Width="Auto">
+                    <UniformGrid Rows="2">
+                        <DockPanel>
+                            <Label Content="Source File" Width="150"></Label>
+                            <TextBox Text="{Binding SourceDirectoryName}" IsReadOnly="True" MinWidth="300"></TextBox>
+                            <Button Command="{Binding cmdSetSourceDir}" Width="100" Height="30" Content="Choose File"></Button>
+                        </DockPanel>
+                        <DockPanel>
+                            <Label Content="Destination File" Width="150"></Label>
+                            <TextBox Text="{Binding DestiDirectoryName}" IsReadOnly="True" MinWidth="300"></TextBox>
+                            <Button Command="{Binding cmdSetDestiDir}" Content="Choose File" Width="100" Height="30"></Button>
+                        </DockPanel>
+                    </UniformGrid>
+                </GroupBox>
+                <GroupBox Header="{Binding LGConvertData}" Grid.Row="1">
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding LotBatchList}" FrozenColumnCount="1" CanUserSortColumns="True" SelectionMode="Extended"
+                         HorizontalScrollBarVisibility="Auto" Width="Auto" MaxHeight="580" MinHeight="0" AutoGenerateColumns="False">
+                        <DataGrid.Resources>
+                            <behaviors:BindingProxy x:Key="DataContextProxy" Data="{Binding}"/>
+                        </DataGrid.Resources>
+                        <e:Interaction.Behaviors>
+                            <behaviors:MultiSelectBehavior SelectedItems="{Binding SelectedLotItems, Mode=TwoWay}"/>
+                        </e:Interaction.Behaviors>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="Auto">
+                                <DataGridTemplateColumn.Header>
+                                    <CheckBox Margin="-2,0" IsChecked="{Binding Data.IsSelectAll, Source={StaticResource DataContextProxy}}"
+                                          Command="{Binding Data.cmdBatchSet, Source={StaticResource DataContextProxy}}" Width="25"
+                                          HorizontalAlignment="Left"/>
+                                </DataGridTemplateColumn.Header>
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding Path=IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Lot Number" Binding="{Binding LotNumber}" Width="525" CanUserSort="False"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </GroupBox>
+                <UniformGrid Grid.Column="2" Grid.Row="1" VerticalAlignment="Bottom" HorizontalAlignment="Right" Rows="2">
+                    <Button Command="{Binding cmdConvert}" Content="{Binding LGConvert}"/>
+                    <Button Command="{Binding cmdExit}" Content="{Binding LGExit}"/>
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

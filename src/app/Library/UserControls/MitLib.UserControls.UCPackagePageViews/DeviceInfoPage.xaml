@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.DeviceInfoPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCPackagePageViews"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:cpnt="clr-namespace:MitLib.Components.CustomTabControl;assembly=MitLib.Components"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             mc:Ignorable="d" d:DesignHeight="400" d:DesignWidth="800">
+<Grid>
+    <cpnt:CustomVisibilityTabControl prism:RegionManager.RegionName="{x:Static inf:RegionNames.DeviceInfoRegion}"
+                                         Style="{StaticResource ShellSideTabControlStyle}">
+        <TabControl.ItemContainerStyle>
+            <Style BasedOn="{StaticResource ShellSideTabItemStyle}" TargetType="{x:Type TabItem}">
+                <Setter Property="Visibility" Value="{Binding Content.DataContext.isaccessright, RelativeSource={RelativeSource Self}, Converter={StaticResource BoolToVis},  FallbackValue=Visible}" />
+            </Style>
+        </TabControl.ItemContainerStyle>
+    </cpnt:CustomVisibilityTabControl>
+</Grid>
+</UserControl>

@@ -1,0 +1,115 @@
+﻿<UserControl x:Class="MitLib.Modules.DataLog.Views.LotSpcOverallView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.Modules.DataLog.Views"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding cmdLoadPage}"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="Width" Value="Auto" />
+        </Style>
+        <DataTemplate x:Key="ItemTemplate">
+            <UniformGrid Columns="2">
+                <Border>
+                    <TextBlock Height ="30" TextAlignment="Left" Text="{Binding ShiftName}" Foreground="Black"/>
+                </Border>
+                <Border>
+                    <TextBox Height ="30" TextAlignment="Left" Text="{Binding ShiftValue}" Background="{Binding ShiftBackgroundColor}" Foreground="Black"/>
+                </Border>
+            </UniformGrid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <GroupBox Header="Overall Statistics" Style="{StaticResource MiTScrollableGBStyle}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid ScrollViewer.CanContentScroll="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <GroupBox x:Name="JobInfoGroupBox" Header="Job Info">
+                    <UniformGrid Rows="7" Columns="2" ScrollViewer.CanContentScroll="True" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="label" Text="Recipe Name" />
+                        <TextBox  Text="{Binding RecipeName}" />
+                        <TextBlock x:Name="label1" Text="Package Name" />
+                        <TextBox Text="{Binding PackageName}" />
+                        <TextBlock x:Name="label2" Text="Lot Start Time" />
+                        <TextBox Text="{Binding LotStartTime}" />
+                        <TextBlock x:Name="label3" Text="Lot Number" />
+                        <TextBox Text="{Binding LotNumber}" />
+                        <TextBlock x:Name="label4" Text="Lot Quantity" />
+                        <TextBox Text="{Binding LotQuantity}" />
+                        <TextBlock x:Name="label5" Text="Operator" />
+                        <TextBox Text="{Binding Operator}" />
+                        <TextBlock x:Name="label6" Text="Shift" />
+                        <TextBox Text="{Binding Shift}" />
+                    </UniformGrid>
+                </GroupBox>
+                <GroupBox x:Name="UphInfoGroupBox" Header="UPH Info" Grid.Row="1" VerticalAlignment="Top">
+                    <UniformGrid Rows="3" Columns="2">
+                        <TextBlock x:Name="label8" Text="Process Time" />
+                        <TextBox Text="{Binding ProcessTime}" />
+                        <TextBlock x:Name="label9" Text="Strip UPH" />
+                        <TextBox Text="{Binding UPH}" />
+                        <TextBlock x:Name="label10" Text="Strip Sprint UPH/Cycle Time" />
+                        <TextBox Text="{Binding SprintUPH}" />
+                    </UniformGrid>
+                </GroupBox>
+                <GroupBox x:Name="WaferSamplingGB" Grid.Row="2" Header="Total Strip Processed">
+                    <UniformGrid Rows="1" Columns="2">
+                        <TextBlock Text="Processed Strip Count" />
+                        <TextBox Text="{Binding ProcessedWaferCount}" />
+                    </UniformGrid>
+                </GroupBox>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                    <RowDefinition Height="Auto"></RowDefinition>
+                </Grid.RowDefinitions>
+                <GroupBox x:Name="MachinePerformGroupBox" Header=" Machine Performance" Grid.Column="1" VerticalAlignment="Top">
+                    <UniformGrid Columns="2" Rows="12">
+                        <TextBlock x:Name="label12" Text="Total Time" />
+                        <TextBox Text="{Binding TotalTime}" />
+                        <TextBlock x:Name="label13" Text="Regular Production" />
+                        <TextBox Text="{Binding RegularProduction}" />
+                        <TextBlock x:Name="label14" Text="No Material" />
+                        <TextBox Text="{Binding NoMaterial}" />
+                        <TextBlock x:Name="label15" Text="Stop Machine" />
+                        <TextBox Text="{Binding StopMachine}" />
+                        <TextBlock x:Name="label16" Text="Manufacturing Time" />
+                        <TextBox Text="{Binding ManufacturingTime}" />
+                        <TextBlock x:Name="label17" Text="MTBA" />
+                        <TextBox Text="{Binding MTBA}" />
+                        <TextBlock x:Name="label18" Text="Jam Count" />
+                        <TextBox Text="{Binding JamCount}" />
+                        <TextBlock x:Name="label19" Text="Assist Count" />
+                        <TextBox Text="{Binding AssistCount}" />
+                        <TextBlock x:Name="label20" Text="Failure Count" />
+                        <TextBox Text="{Binding FailureCount}" />
+                        <TextBlock x:Name="label21" Text="Jam Time" />
+                        <TextBox Text="{Binding JamTime}" />
+                        <TextBlock x:Name="label22" Text="Assist Time" />
+                        <TextBox Text="{Binding AssistTime}" />
+                        <TextBlock x:Name="label23" Text="Failure Time" />
+                        <TextBox Text="{Binding FailureTime}" />
+                    </UniformGrid>
+                </GroupBox>
+                <GroupBox Grid.Row="1" Header="Shift Qty Processed" Style="{StaticResource MiTScrollableGBStyle}" Visibility="{Binding IsVisibleShiftMonitor,Converter={StaticResource BoolToVis}}">
+                    <StackPanel Orientation="Vertical">
+                        <ItemsControl ItemTemplate="{StaticResource ItemTemplate}" ItemsSource="{Binding ShiftMonitorList}"/>
+                    </StackPanel>
+                </GroupBox>
+            </Grid>
+        </Grid>
+    </GroupBox>
+</UserControl>

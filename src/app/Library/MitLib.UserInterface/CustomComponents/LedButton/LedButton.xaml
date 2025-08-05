@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="MitLib.UserInterface.CustomComponents.UIComponents.LedButton"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserInterface.CustomComponents.UIComponents"
+             xmlns:custctrl="clr-namespace:MitLib.UserInterface.CustomControls"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <ResourceDictionary Source="LedButtonResourceDictionary.xaml" />
+    </UserControl.Resources>
+    <Grid>
+        <!---->
+        <custctrl:ButtonControl Background="{Binding Path=LedButtonBackground, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                Style="{Binding Path=LedButtonBackground, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}, Converter={StaticResource BackgroundToStyleConverter}, ConverterParameter=Button}"
+                                Content="{Binding Path=LedButtonContent, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                                Command="{Binding Path=LedButtonCommand, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003"
+         ToolsVersion="4.0"
+         DefaultTargets="RunTests">
+
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <ExtensionTasksPath>.\thirdparty\tools\MSBuildExtensionPack\</ExtensionTasksPath>
+    <BuildArtifactsDir>.\buildartifacts\</BuildArtifactsDir>
+    <ThirdPartyToolsDir>.\thirdparty\tools\</ThirdPartyToolsDir>
+    <ThirdPartyLibsDir>.\thirdparty\libs\</ThirdPartyLibsDir>
+    <SrcBasePath>.\src\</SrcBasePath>
+    <DotCoverPath>"c:\Program Files (x86)\JetBrains\dotCover\v2.6\Bin\dotCover.exe"</DotCoverPath>
+    <mstest>"C:\Program Files (x86)\Microsoft Visual Studio 10.0\Common7\IDE\MSTest.exe"</mstest>
+  </PropertyGroup>
+
+  <UsingTask AssemblyFile="$(ExtensionTasksPath)MSBuild.ExtensionPack.dll" TaskName="MSBuild.ExtensionPack.CodeQuality.FxCop"/>
+  <!-- Copy the MSBuild.ExtensionPack.StyleCop.dll to the StyleCop folder so it can find the StyleCop.dll -->
+  <UsingTask AssemblyFile="$(ExtensionTasksPath)..\stylecop\MSBuild.ExtensionPack.StyleCop.dll" TaskName="MSBuild.ExtensionPack.CodeQuality.StyleCop"/>
+
+  <ItemGroup>
+    <SolutionRoot Include="." />
+    <BuildArtifacts Include="$(BuildArtifactsDir)\" />
+    <DebugDirs Include="$(SrcBasePath)*\*\bin\*" />
+    <TestDLLs Include="$(BuildArtifactsDir)\*.Test.dll"  />
+    <SolutionFile Include=".\MitApp.Desktop.sln" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FxCopPath Include="$(ThirdPartyToolsDir)FxCop\FxCopCmd.exe"/>
+    <Cover2EmmaPath Include="$(ThirdPartyToolsDir)cover2emma\cover2emma.exe"/>
+    <FxCopDictionarypath Include="$(ThirdPartyToolsDir)FxCop\CustomDictionary.xml"/>
+    <DotCoverExe Include="$(DotCoverPath)"/>
+
+    <AssembliesToAnalyze Include="$(BuildArtifactsDir)\Mit*.dll" Exclude="$(BuildArtifactsDir)\*.Test.dll"/>
+    <ReferencedAssemblies Include="$(ThirdPartyLibsDir)\**\*.dll"/>
+    <DependencyDirectories Include="$(FrameworkDir)$(FrameworkVersion);$(FrameworkDir)$(FrameworkVersion)\WPF" />
+    <AnalysisReport Include="$(BuildArtifactsDir)\FxCopAnalysis.xml"/>
+  </ItemGroup>
+
+  <Target Name="Clean">
+    <RemoveDir Directories="@(BuildArtifacts)" />
+    <RemoveDir Directories="@(DebugDirs)" />
+    <MSBuild Projects="@(SolutionFile)" Targets="Clean" />
+  </Target>
+
+  <Target Name="Init">
+    <MakeDir Directories="@(BuildArtifacts)" />
+  </Target>
+
+  <Target Name="Rebuild" DependsOnTargets="Clean;Build">
+  </Target>
+
+  <Target Name="Build" DependsOnTargets="Init">
+    <MSBuild Projects="@(SolutionFile)" Targets="Rebuild" Properties="OutputPath=%(BuildArtifacts.FullPath);Configuration=$(Configuration)" />
+  </Target>
+
+  <Target Name="RunTests">
+    <Exec Command="MSTest.exe @(TestDLLs->'/testcontainer:%(FullPath)', ' ')"
+          IgnoreExitCode="false"
+          WorkingDirectory="%(BuildArtifacts.FullPath)" />
+  </Target>
+
+  <Target Name="RunCoverage">
+    <Exec Command="$(DotCoverPath) cover /TargetExecutable=$(mstest) /TargetArguments=&quot;@(TestDLLs->'/testcontainer:%(FullPath)', ' ')&quot; /TargetWorkingDir=%(BuildArtifacts.FullPath) /Output=%(BuildArtifacts.FullPath)coverage.dcrv"
+          WorkingDirectory="%(BuildArtifacts.FullPath)"/>
+  </Target>
+
+  <Target Name="CoverageReport">
+    <MakeDir Directories="%(BuildArtifacts.FullPath)\dotcoverage" />
+    <Exec Command="$(DotCoverPath) r /TargetWorkingDir=%(BuildArtifacts.FullPath) /Source=%(BuildArtifacts.FullPath)coverage.dcrv /ReportType=HTML /Output=%(BuildArtifacts.FullPath)\dotcoverage\coverage.html"/>
+    <Exec Command="$(DotCoverPath) r /TargetWorkingDir=%(BuildArtifacts.FullPath) /Source=%(BuildArtifacts.FullPath)coverage.dcrv /ReportType=XML /Output=%(BuildArtifacts.FullPath)coverage.xml"/>
+  </Target>
+
+  <Target Name="Cover2Emma">
+    <Exec Command="@(Cover2EmmaPath) -dotcover  %(BuildArtifacts.FullPath)coverage.xml %(BuildArtifacts.FullPath)emma.xml"/>
+  </Target>
+
+  <Target Name="FxCop">
+    <MSBuild.ExtensionPack.CodeQuality.FxCop
+        TaskAction="Analyse"
+        Files="@(AssembliesToAnalyze)"
+        OutputFile="@(AnalysisReport)"
+        FxCopPath="@(FxCopPath)"
+        Dictionary="@(FxCopDictionarypath)"
+        DependencyDirectories="@(DependencyDirectories)" >
+      <Output TaskParameter="AnalysisFailed" PropertyName="Result"/>
+    </MSBuild.ExtensionPack.CodeQuality.FxCop>
+  </Target>
+
+  <ItemGroup>
+    <StyleCopFiles Include="$(SrcBasePath)**\*.cs" Exclude="$(SrcBasePath)**\*.?.cs"/>
+    <StleCopReport Include="$(BuildArtifactsDir)\StyleCopAnalysis.txt"/>
+    <StleCopSettings Include="./Settings.StyleCop"/>
+  </ItemGroup>
+
+  <Target Name="StyleCop" DependsOnTargets="Init">
+    <MSBuild.ExtensionPack.CodeQuality.StyleCop
+        TaskAction="Scan"
+        SourceFiles="@(StyleCopFiles)"
+        ShowOutput="true"
+        ForceFullAnalysis="true"
+        CacheResults="false"
+        logFile="@(StleCopReport)"
+        SettingsFile="@(StleCopSettings)"
+  >
+      <Output TaskParameter="Succeeded" PropertyName="AllPassed"/>
+      <Output TaskParameter="ViolationCount" PropertyName="Violations"/>
+      <Output TaskParameter="FailedFiles" ItemName="Failures"/>
+    </MSBuild.ExtensionPack.CodeQuality.StyleCop>
+  </Target>
+
+</Project>

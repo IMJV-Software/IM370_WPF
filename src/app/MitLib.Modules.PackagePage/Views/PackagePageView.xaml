@@ -1,0 +1,50 @@
+﻿<Window x:Class="MitLib.Modules.PackagePage.Views.PackagePageView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+        Title="Create New Package"
+        Width="650"
+        Height="220"
+        mc:Ignorable="d"
+        d:DesignHeight="400" d:DesignWidth="500"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        Style="{StaticResource MiTPopUpWindowStyle}">
+    <Window.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style TargetType="TextBox">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Width" Value="400"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="18"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="50" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!--<Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4">
+            <UCPackagePage:PackagePage PackageName="{Binding PackageName}" />
+        </Grid>-->
+        <Image HorizontalAlignment="Left" Grid.RowSpan="1" Source="{StaticResource AccountIcon}" />
+        <TextBlock Grid.Row ="0" Grid.Column="1" Text ="Package Name" />
+        <TextBox  Grid.Row ="0" Grid.Column="2" VerticalAlignment="Center" 
+                  ScrollViewer.HorizontalScrollBarVisibility="Auto" 
+                  IsEnabled ="true" 
+                  Text="{Binding PackageName, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                  PreviewKeyDown="TextBox_PreviewKeyDown"
+                  PreviewTextInput="TextBox_PreviewTextInput"/>
+        <UniformGrid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"  Columns="2" DockPanel.Dock="Bottom" VerticalAlignment="Center">
+            <mitCtrl:ButtonWithImg Click="OK_Click" Style="{StaticResource MitOKBtn}" HorizontalAlignment="Right"/>
+            <mitCtrl:ButtonWithImg Click="Cancel_Click" Style="{StaticResource MitCancelBtn}" HorizontalAlignment="Left"/>
+        </UniformGrid>
+    </Grid>
+</Window>

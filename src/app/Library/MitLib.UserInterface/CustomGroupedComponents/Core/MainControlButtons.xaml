@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="MitLib.UserInterface.CustomGroupedComponents.Core.UIComponents.MainControlButtons"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserInterface.CustomGroupedComponents.Core.UIComponents"
+             xmlns:custcmpnt="clr-namespace:MitLib.UserInterface.CustomComponents.UIComponents"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="150">
+    <Grid>
+        <UniformGrid Rows="6" Columns="1">
+            <custcmpnt:LedButton DataContext="{Binding StartButton}"
+                                    LedButtonBackground="LimeGreen" LedButtonContent="START"
+                                    LedButtonCommand="{Binding Command}" IsEnabled="{Binding IsEnabled}" />
+            <custcmpnt:LedButton DataContext="{Binding StopButton}"
+                                    LedButtonBackground="Red" LedButtonContent="STOP"
+                                    LedButtonCommand="{Binding Command}" />
+
+            <custcmpnt:LedButton DataContext="{Binding ResetButton}"
+                                    LedButtonBackground="Orange" LedButtonContent="RESET"
+                                    LedButtonCommand="{Binding Command}" />
+            <custcmpnt:LedButton DataContext="{Binding RestartButton}"
+                                    LedButtonBackground="IndianRed" LedButtonContent="RESTART"
+                                    LedButtonCommand="{Binding Command}" IsEnabled="{Binding IsEnabled}" />
+            <custcmpnt:LedButton DataContext="{Binding RejectInputButton}"
+                                    LedButtonBackground="Purple" LedButtonContent="ACTION"
+                                    LedButtonCommand="{Binding Command}" IsEnabled="{Binding IsEnabled}" />
+            <custcmpnt:LedToggleButton DataContext="{Binding JogButton}"
+                                    LedToggleButtonBackground="Cyan" LedToggleButtonContent="Run Mode" LedToggleButtonIsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                    LedToggleButtonToggleText="Step By Step Mode" IsEnabled="{Binding IsEnabled}" />
+        </UniformGrid>
+    </Grid>
+</UserControl>

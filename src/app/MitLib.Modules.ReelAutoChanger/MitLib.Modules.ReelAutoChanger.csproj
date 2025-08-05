@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{2A74FD69-75C5-441F-8A46-AE1C4618EFEE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MitLib.Modules.ReelAutoChanger</RootNamespace>
+    <AssemblyName>MitLib.Modules.ReelAutoChanger</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Expression.Interactions">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism.MefExtensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.MefExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Interactivity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\prism\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Components\ReelAutoChangerDeviceInfoPage.xaml.cs">
+      <DependentUpon>ReelAutoChangerDeviceInfoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Components\ReelAutoChangerProcessInfoPage.xaml.cs">
+      <DependentUpon>ReelAutoChangerProcessInfoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Data\ReelAutoChangerContantsName.cs" />
+    <Compile Include="ReelAutoChangerModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReelAutoChangerRegionNames.cs" />
+    <Compile Include="ReelAutoChangerSubRegionModule.cs" />
+    <Compile Include="ReelAutoChangerSubRegionNames.cs" />
+    <Compile Include="ReelAutoChangerSubViewModule.cs" />
+    <Compile Include="ViewModels\DatalogReelAutoChangerOperatorViewModel.cs" />
+    <Compile Include="ViewModels\ReelAutoChangerDeviceInfoPageModel.cs" />
+    <Compile Include="ViewModels\ReelAutoChangerProcessInfoPageModel.cs" />
+    <Compile Include="ViewModels\ReelAutoChangerSetupViewModel.cs" />
+    <Compile Include="Views\DataLogReelAutoChangerDeviceInfoView.xaml.cs">
+      <DependentUpon>DataLogReelAutoChangerDeviceInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DatalogReelAutoChangerOperatorView.xaml.cs">
+      <DependentUpon>DatalogReelAutoChangerOperatorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DataLogReelAutoChangerProcessInfoView.xaml.cs">
+      <DependentUpon>DataLogReelAutoChangerProcessInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReelAutoChangerDeviceInfoView.xaml.cs">
+      <DependentUpon>ReelAutoChangerDeviceInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReelAutoChangerProcessInfoView.xaml.cs">
+      <DependentUpon>ReelAutoChangerProcessInfoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReelAutoChangerSetupView.xaml.cs">
+      <DependentUpon>ReelAutoChangerSetupView.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Library\MItLib.Components\MitLib.Components.csproj">
+      <Project>{93D97857-218B-4933-AEE6-021B34340EB1}</Project>
+      <Name>MitLib.Components</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.InfrastructureModules\MitLib.InfrastructureModules.csproj">
+      <Project>{3564AD68-3AA4-4A63-B22E-71707B5487CE}</Project>
+      <Name>MitLib.InfrastructureModules</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Infrastructure\MitLib.Infrastructure.csproj">
+      <Project>{A4CD2755-5840-4446-B0A0-04093603481E}</Project>
+      <Name>MitLib.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Utility\MitLib.Utility.csproj">
+      <Project>{DF1E3C11-4A6C-4FDC-916C-E7BA59BBE835}</Project>
+      <Name>MitLib.Utility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Components\ReelAutoChangerDeviceInfoPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Components\ReelAutoChangerProcessInfoPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DataLogReelAutoChangerDeviceInfoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DatalogReelAutoChangerOperatorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DataLogReelAutoChangerProcessInfoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReelAutoChangerDeviceInfoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReelAutoChangerProcessInfoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReelAutoChangerSetupView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

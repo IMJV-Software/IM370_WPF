@@ -1,0 +1,170 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.TapeAndReelModulePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="1300">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTMultiLineStaticTxtStyle}"/>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="Grid.ColumnSpan" Value="2"/>
+        </Style>
+    </UserControl.Resources>
+    <GroupBox Header="{Binding GroupHeader}" Style="{StaticResource MiTScrollableGBStyle}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" VerticalAlignment="Top">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <GroupBox Header="TnR Reject Suction Setting" Grid.Row="0"  >
+                    <Grid >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Reject Suction Time(ms)"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="0"  Grid.Column="1" Number="{Binding RejectSuctionTime}" />
+                    </Grid>
+                </GroupBox>
+                <GroupBox Header="Sealer Setting" Grid.Row="1">
+                    <Grid >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Norminal Seal Time(ms)"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="Seal Time Range(ms)" />
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="Final Seal Time(ms)" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="Leader Trailer Seal Time(mm)"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="0"  Grid.Column="2" Number="{Binding NorminalSealTime}" />
+                        <mitCtrl:IntegerTextBox Grid.Row="1"  Grid.Column="2" Number="{Binding SealTimeRange}" />
+                        <mitCtrl:IntegerTextBox Grid.Row="2"  Grid.Column="2" Number="{Binding FinalSealTime}" />
+                        <mitCtrl:IntegerTextBox Grid.Row="3"  Grid.Column="2" Number="{Binding LeaderTrailerSealTime}" />
+                        <TextBlock Grid.Row ="4" Grid.Column="1" Text = "Seal Type"/>
+                        <TextBlock Grid.Row="5" Grid.Column="1" Text="Norminal Seal Temperature(Deg C)" IsEnabled="{Binding IsHotSeal}"/>
+                        <TextBlock Grid.Row="6" Grid.Column="1" Text="SealTemperatureRange(Deg C)" IsEnabled="{Binding IsHotSeal}"/>
+                        <TextBlock Grid.Row="7" Grid.Column="1" Text="Final Seal Temperature(mDeg Cs)" IsEnabled="{Binding IsHotSeal}"/>
+                        <ComboBox Grid.Row="4"  Grid.Column="2" ItemsSource="{Binding SealTypeList}" SelectedItem="{Binding SelectSealType}" />
+                        <mitCtrl:IntegerTextBox Grid.Row="5"  Grid.Column="2" Number="{Binding NorminalSealTemperature}" IsEnabled="{Binding IsHotSeal}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="6"  Grid.Column="2" Number="{Binding SealTemperatureRange}" IsEnabled="{Binding IsHotSeal}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="7"  Grid.Column="2" Number="{Binding FinalSealTemperature}" IsEnabled="{Binding IsHotSeal}"/>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+            <Grid Grid.Column="1" VerticalAlignment="Top">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <GroupBox Header="Post Seal Inspection Setting" Grid.Row="0"  >
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Consecutive Fail"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="0"  Grid.Column="2" Number="{Binding PostSealConsecutiveFail}" />
+                        <CheckBox x:Name="chb" Grid.Column="1" Grid.Row="1" Content = "Inspection Retry" IsChecked ="{Binding IsPostSealInspectionRetry}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="Retry Count" IsEnabled="{Binding IsPostSealInspectionRetry}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="Pause Btw Retry(ms)" IsEnabled="{Binding IsPostSealInspectionRetry}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="2"  Grid.Column="2" Number="{Binding PostSealRetryCount}" IsEnabled="{Binding IsPostSealInspectionRetry}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="3"  Grid.Column="2" Number="{Binding PostSealPauseBtwRetry}" IsEnabled="{Binding IsPostSealInspectionRetry}"/>
+                    </Grid>
+                </GroupBox>
+                <GroupBox Header="Inpocket Inspection Setting" Grid.Row="1"  >
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width ="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="Consecutive Fail"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="0"  Grid.Column="2" Number="{Binding PocketConsecutiveFail}" />
+                        <CheckBox x:Name="chb1" Grid.Column="1" Grid.Row="1" Content = "Inspection Retry" IsChecked ="{Binding IsPocketInspectionRetry}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" Text="Retry Count" IsEnabled="{Binding IsPocketInspectionRetry}" />
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="Pause Btw Retry(ms)" IsEnabled="{Binding IsPocketInspectionRetry}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="2"  Grid.Column="2" Number="{Binding PocketRetryCount}" IsEnabled="{Binding IsPocketInspectionRetry}"/>
+                        <mitCtrl:IntegerTextBox Grid.Row="3"  Grid.Column="2" Number="{Binding PocketPauseBtwRetry}" IsEnabled="{Binding IsPocketInspectionRetry}"/>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+            <DockPanel Grid.Column="2" VerticalAlignment="Stretch">
+                <StackPanel DockPanel.Dock="Top" HorizontalAlignment="Left">
+                    <GroupBox Header="Tape Cutter Setting " Grid.Row="0"  >
+                        <CheckBox x:Name="chb2" Content = "Auto Cut Tape" IsChecked ="{Binding IsAutoCutTape}"/>
+                    </GroupBox>
+                    <GroupBox Header="Empty Pocket Setting">
+                        <DockPanel>
+                            <TextBlock Text="No. of Allowable Empty Pockets"/>
+                            <mitCtrl:IntegerTextBox Number="{Binding NoOfEmptyPocket}"/>
+                        </DockPanel>
+                    </GroupBox>
+                    <GroupBox Header="Monitoring Setting" Grid.Row="1"  >
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width ="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <CheckBox x:Name="chb3" Grid.Column="1" Grid.Row="0" Content = "Monitor Supply Reel Length" IsChecked ="{Binding IsMonitorSupplyReelLength}"/>
+                            <TextBlock Grid.Column="1" Grid.Row="1" Text="Supply Reel Length(m)" IsEnabled="{Binding IsMonitorSupplyReelLength}"/>
+                            <mitCtrl:IntegerTextBox Grid.Row="1"  Grid.Column="2" Number="{Binding SupplyReelLength}" IsEnabled="{Binding IsMonitorSupplyReelLength}"/>
+                            <CheckBox x:Name="chb4" Grid.Column="1" Grid.Row="2" Content = "Monitor Cover Reel Length" IsChecked ="{Binding IsMonitorCoverReelLength}"/>
+                            <TextBlock Grid.Column="1" Grid.Row="3" Text="Cover Tape Length(m)" IsEnabled="{Binding IsMonitorCoverReelLength}"/>
+                            <mitCtrl:IntegerTextBox Grid.Row="3"  Grid.Column="2" Number="{Binding CoverTapeLength}" IsEnabled="{Binding IsMonitorCoverReelLength}"/>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Track Vacuum Setting" Grid.Row="2"  >
+                        <CheckBox x:Name="chb5" Content = "Vacuum On" IsChecked ="{Binding IsVacuumOn}"/>
+                    </GroupBox>
+                </StackPanel>
+                <UniformGrid  DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Columns="1" HorizontalAlignment="Right">
+                    <Button Content="Undo" Command="{Binding cmdUndo}"/>
+                    <Button Content="Save" Command="{Binding cmdSave}"/>
+                    <Button Content="Exit" Command="{Binding cmdExit}"
+                            Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsExitVisible, Converter={StaticResource BoolToVis}}"/>
+                </UniformGrid>
+            </DockPanel>
+        </Grid>
+    </GroupBox>
+</UserControl>
+

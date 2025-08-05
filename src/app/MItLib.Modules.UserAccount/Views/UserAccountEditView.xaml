@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="MitLib.Modules.UserAccount.Views.UserAccountEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d"
+             d:DesignHeight="400" d:DesignWidth="600">
+    <UserControl.Resources>
+        <Style TargetType="{x:Type mitCtrl:ButtonWithImg}" BasedOn="{StaticResource {x:Type mitCtrl:ButtonWithImg}}"/>
+        <Style TargetType="GroupBox" BasedOn="{StaticResource MiTScrollableGBStyle}"/>
+    </UserControl.Resources>
+    <Grid>
+        <GroupBox Header="{Binding LGMITUserAccount}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <DataGrid Grid.Column="0"
+                          ItemsSource="{Binding UpdateUserList}"
+                          SelectedItem="{Binding CurrentUserItem}"
+                          AreRowDetailsFrozen="True"
+                          FrozenColumnCount="2"
+                          VerticalAlignment="Top">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Width="45" Binding="{Binding Path=ID}"/>
+                        <DataGridTextColumn Header="User Name" Width="*" Binding="{Binding Path=UserName}"/>
+                        <DataGridTextColumn Header="User Type" Width="*" Binding="{Binding Path=UserType}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <UniformGrid Grid.Column="1" Rows="8">
+                    <mitCtrl:ButtonWithImg Content="{Binding LGNew}" Command="{Binding NewCommand}" ImageSource="{StaticResource ProfilePic2}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGChangeName}" Command="{Binding ChangeNameCommand}" ImageSource="{StaticResource ChangeNameIcon}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGChangePassword}" Command="{Binding ChangePasswordCommand}" ImageSource="{StaticResource PasswordIcon}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGChangeAccount}" Command="{Binding ChangeAccountCommand}" ImageSource="{StaticResource AccountIcon}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGDelete}" Command="{Binding DeleteCommand}" ImageSource="{StaticResource DeleteIcon}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGExit}" Command="{Binding ExitCommand}" ImageSource="{StaticResource ExitIcon}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGImport}" Command="{Binding ImportCommand}" ImageSource="{StaticResource AdvanceIcon}"/>
+                    <mitCtrl:ButtonWithImg Content="{Binding LGExport}" Command="{Binding ExportCommand}" ImageSource="{StaticResource AdvanceIcon}"/>
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

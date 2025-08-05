@@ -1,0 +1,76 @@
+﻿<UserControl x:Class="MitLib.UserInterface.CustomGroupedComponents.SecsGem.UIComponents.MainStatusBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserInterface.CustomGroupedComponents.SecsGem.UIComponents"
+             xmlns:custcmpnt="clr-namespace:MitLib.UserInterface.CustomComponents.UIComponents"
+             mc:Ignorable="d"
+             d:DesignHeight="25" d:DesignWidth="1000">
+    <UserControl.Resources>
+        <ResourceDictionary Source="MainStatusBarResourceDictionary.xaml" />
+    </UserControl.Resources>
+    <Grid Margin="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <custcmpnt:LedCheckBox DataContext="{Binding ControlLedCheckBoxData}"
+                                   CheckBoxContent="{Binding DisplayName}"
+                                   CheckBoxLedHeight="15" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                   CheckBoxBackGround="{Binding LedColor}"
+                                   CheckBoxStyle="1"
+                                   CheckBoxToolTipContent="{Binding ToolTipContent}" />
+        </Grid>
+        <Separator Grid.Column="1" />
+        <Grid Grid.Column="2">
+            <custcmpnt:LedCheckBox DataContext="{Binding LinkLedCheckBoxData}"
+                                   CheckBoxContent="{Binding DisplayName}"
+                                   CheckBoxLedHeight="15" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                   CheckBoxBackGround="{Binding LedColor}"
+                                   CheckBoxStyle="1"
+                                   CheckBoxToolTipContent="{Binding ToolTipContent}" />
+        </Grid>
+        <Separator Grid.Column="3" />
+        <Grid Grid.Column="4">
+            <custcmpnt:LedCheckBox DataContext="{Binding SpoolLedCheckBoxData}"
+                                   CheckBoxContent="{Binding DisplayName}"
+                                   CheckBoxLedHeight="15" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                   CheckBoxBackGround="{Binding LedColor}"
+                                   CheckBoxStyle="1"
+                                   CheckBoxToolTipContent="{Binding ToolTipContent}" />
+        </Grid>
+        <Separator Grid.Column="5" />
+        <Grid Grid.Column="6">
+            <custcmpnt:LedCheckBox DataContext="{Binding HandlerLedCheckBoxData}"
+                                   CheckBoxContent="{Binding DisplayName}"
+                                   CheckBoxLedHeight="15" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                   CheckBoxBackGround="{Binding LedColor}"
+                                   CheckBoxStyle="1"
+                                   CheckBoxToolTipContent="{Binding ToolTipContent}" />
+        </Grid>
+        <Separator Grid.Column="7" />
+        <Grid Grid.Column="8">
+            <custcmpnt:LedCheckBox DataContext="{Binding E10LedCheckBoxData}"
+                                   CheckBoxContent="{Binding DisplayName}"
+                                   CheckBoxLedHeight="15" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                                   CheckBoxBackGround="{Binding LedColor}"
+                                   CheckBoxStyle="1"
+                                   CheckBoxToolTipContent="{Binding ToolTipContent}" />
+        </Grid>
+        <Separator Grid.Column="9" />
+        <Grid Grid.Column="10">
+            <TextBlock Text="{Binding Mode}" Margin="2" VerticalAlignment="Bottom" HorizontalAlignment="Left" />
+        </Grid>
+    </Grid>
+</UserControl>

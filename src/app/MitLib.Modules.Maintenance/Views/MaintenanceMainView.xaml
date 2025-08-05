@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="MitLib.Modules.Maintenance.Views.MaintenanceMainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:viewModels="clr-namespace:MitLib.Modules.Maintenance.ViewModels"
+             xmlns:converters="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d"
+             d:DesignHeight="400" d:DesignWidth="300">
+    <UserControl.Resources>
+        <converters:IOStatusConverter x:Key="IOStatusConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Expander ExpandDirection="Right" Header="{Binding LGModules}" IsExpanded="{Binding IsPageExpanded}" Template="{StaticResource MiTVertiHeaderExpander}">
+            <GroupBox Header="{Binding LGModules}">
+                <DataGrid ItemsSource="{Binding UpdateModuleList}"
+                          SelectedItem="{Binding ModuleSelected}"
+                          IsEnabled="{Binding IsEnableData}"
+                          FrozenColumnCount="1">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding ModuleStatus, Converter={StaticResource IOStatusConverter}}" Margin="{DynamicResource GlobalMargin}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Module Name" Width="Auto" Binding="{Binding Path=ModuleName}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+        </Expander>
+    </Grid>
+</UserControl>

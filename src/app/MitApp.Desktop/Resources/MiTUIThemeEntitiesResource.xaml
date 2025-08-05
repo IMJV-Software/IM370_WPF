@@ -1,0 +1,46 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!--#region Font Related-->
+    <sys:Double x:Key="GlobalSmallFont">18</sys:Double>
+    <sys:Double x:Key="GlobalFontSize">20</sys:Double>
+    <sys:Double x:Key="GlobalBigFontSize">24</sys:Double>
+    <FontFamily x:Key="GlobalFontFamily">Calibri</FontFamily>
+    <TextWrapping x:Key="GlobalTxtWrapping">WrapWithOverflow</TextWrapping>
+
+    <!--#endregion-->
+    <SolidColorBrush x:Key="MainFrameBackground" Color="#33608b" />
+    <!--#region Color&Brush Related-->
+    <!--SolidColorBrush x:Key="GlobalPageBackground" Color="#CCE0E0E0"/-->
+    <!--<SolidColorBrush x:Key="GlobalPageBackground" Color="#CCD0DCF0" />-->
+    <SolidColorBrush x:Key="GlobalPageBackground" Color="#4f95d7" />
+    <!--<SolidColorBrush x:Key="NavigationBtnBackground" Color="#B25A87C3" />-->
+    <SolidColorBrush x:Key="NavigationBtnBackground" Color="#A1f7c78d" />
+    <SolidColorBrush x:Key="GlobalHighlightedTxtColor" Color="Blue" />
+    <SolidColorBrush x:Key="TxtWithBackground" Color="#7FFFFFFF" />
+    <SolidColorBrush x:Key="AboveTreasholdBackground" Color="#FFFFDDAB" />
+    <SolidColorBrush x:Key="BelowTreasholdBackground" Color="#FFC7F5C2" />
+    <SolidColorBrush x:Key="GlobalBorderBrush" Color="#FFD5DFE5" />
+    <SolidColorBrush x:Key="WarmWhite" Color="#F9F9F5" />
+    <!--#endregion-->
+
+    <RadialGradientBrush  x:Key="NavigationCheckedBackground" GradientOrigin="0.5,0.5" Center="0.5,0.5"
+      RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#FFF7C78D" Offset="1" />
+        <GradientStop Color="White" Offset="0.205" />
+        <GradientStop Color="#FFECD5B8" Offset="0.623" />
+    </RadialGradientBrush>
+
+    <!--#region Alignment Related-->
+    <HorizontalAlignment x:Key="GlobalTxtHoriAlignment">left</HorizontalAlignment>
+    <HorizontalAlignment x:Key="GlobalCtrlHoriAlignment">left</HorizontalAlignment>
+    <VerticalAlignment x:Key="GlobalTxtVertiAlignment">center</VerticalAlignment>
+    <!--#endregion-->
+
+    <!--#region Size Related-->
+    <Thickness x:Key="GlobalMargin">3</Thickness>
+    <sys:Double x:Key="GlobalTxtCtrlHeight">30</sys:Double>
+    <sys:Double x:Key="GlobalTxtCtrlWidth">80</sys:Double>
+    <!--#endregion-->
+</ResourceDictionary>

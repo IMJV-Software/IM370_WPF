@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="MitLib.Modules.Setup.Views.SecurityLevelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:data="clr-namespace:MitLib.Infrastructure.Data;assembly=MitLib.Infrastructure"
+             xmlns:viewModels="clr-namespace:MitLib.Modules.Setup.ViewModels"
+             mc:Ignorable="d"
+            d:DesignHeight="500"  d:DesignWidth="850">
+    <UserControl.Resources>
+        <local:EnumDisplayer Type="{x:Type data:SecurityLevelMode}" x:Key="MyEnumDisplayer" />
+    </UserControl.Resources>
+    <Grid Visibility="{Binding isaccessright, Converter={StaticResource BoolToVis}}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <GroupBox Header="Security Level" Grid.Column="0" VerticalAlignment="Stretch">
+            <Grid d:DataContext="{d:DesignInstance Type=viewModels:MockSecurityLevelViewModel, IsDesignTimeCreatable=True}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DataGrid Grid.Row="0" ItemsSource="{Binding UpdateSecurityList}"
+                          SelectedItem="{Binding SelectSecurityLevel}"
+                          FrozenColumnCount="2" IsReadOnly="False" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" IsReadOnly="True" Width="Auto" Binding="{Binding Path=Id}" />
+                        <DataGridTextColumn Header="Page Name" IsReadOnly="True" Width="*" Binding="{Binding Path=PageName}" />
+                        <DataGridTextColumn Header="Page Item" IsReadOnly="True" Width="Auto" Binding="{Binding Path=PageItem}" />
+                        <DataGridComboBoxColumn Header="Security Level"
+                                        Width="Auto"
+                                        ItemsSource="{Binding Source={StaticResource MyEnumDisplayer}, Path=DisplayNames}"
+                                        SelectedItemBinding="{Binding SecurityLevel, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource MyEnumDisplayer}}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <UniformGrid Grid.Row="1" Columns="2" FlowDirection="RightToLeft" HorizontalAlignment="Center" IsEnabled="{Binding Path=IsDirty}">
+                    <Button x:Name="button" Content="Save" Command="{Binding CmdSave}" />
+                    <Button x:Name="button1" Content="Undo" Command="{Binding CmdUndo}" />
+                 </UniformGrid>
+            </Grid>
+        </GroupBox>
+        <GroupBox Header="Sub Security Level" Grid.Column="1" VerticalAlignment="Stretch">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <DataGrid ItemsSource="{Binding UpdateSubSecurityList}"
+                          FrozenColumnCount="2" IsReadOnly="False" CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" IsReadOnly="True" Width="Auto" Binding="{Binding Path=Id}" />
+                        <DataGridTextColumn Header="Page name"  IsReadOnly="True" Width="2*" Binding="{Binding Path=PageName}" />
+                        <DataGridTextColumn Header="Sub Page Name" IsReadOnly="True" Width="Auto" Binding="{Binding Path=SubPageName}" />
+                        <DataGridComboBoxColumn Header=" Sub Security Level"
+                                        Width="Auto"
+                                        ItemsSource="{Binding Source={StaticResource MyEnumDisplayer}, Path=DisplayNames}"
+                                        SelectedItemBinding="{Binding SecurityLevel, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource MyEnumDisplayer}}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <UniformGrid Grid.Row="1" Columns="2" FlowDirection="RightToLeft" HorizontalAlignment="Center">
+                    <Button x:Name="button2" Content="Save" IsEnabled="{Binding Path=IsSubDirty}" Command="{Binding CmdSubSave}" CommandParameter="{Binding SubSecurityList}" />
+                    <Button x:Name="button3" Content="Undo"  IsEnabled="{Binding Path=IsSubDirty}" Command="{Binding CmdSubUndo}" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

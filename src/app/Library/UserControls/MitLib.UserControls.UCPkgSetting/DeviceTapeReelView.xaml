@@ -1,0 +1,151 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPkgSetting.DeviceTapeReelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:mitctrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             mc:Ignorable="d" >
+    <UserControl.Resources>
+        <sys:Double x:Key="TxtBoxWidth">100</sys:Double>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}"/>
+        <Style TargetType="mitctrl:DecimalTextBox" BasedOn="{StaticResource {x:Type mitctrl:DecimalTextBox}}">
+            <Setter Property="Width" Value="{StaticResource TxtBoxWidth}"/>
+        </Style>
+        <Style TargetType="mitctrl:IntegerTextBox" BasedOn="{StaticResource {x:Type mitctrl:IntegerTextBox}}">
+            <Setter Property="Width" Value="{StaticResource TxtBoxWidth}"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="{StaticResource TxtBoxWidth}"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <GroupBox Header="{Binding GroupHeader}" Style="{StaticResource MiTScrollableGBStyle}" HorizontalAlignment="Stretch">
+            <DockPanel >
+                <StackPanel>
+                    <GroupBox Header="Output Reel Selection"  Grid.Row="1" Visibility="{Binding IsOutputReelSelectionEnable, Converter={StaticResource BoolToVis}}">
+                        <StackPanel Orientation="Vertical" HorizontalAlignment="Left">
+                            <RadioButton GroupName="OutputReel" Content = "Single Reel (Output 1)"  IsChecked ="{Binding IsSingleReel}"  />
+                            <RadioButton GroupName="OutputReel" Content = "Multi Reel Changer (Output 2)" />
+                        </StackPanel>
+                    </GroupBox>
+                    <GroupBox Header="Tape Setting" Grid.Row="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width ="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0"  Text="Tape Width(mm)"/>
+                            <ComboBox  Grid.Column="1"
+                                    ItemsSource="{Binding TapeWidthList}"
+                                    Text="{Binding SelectedTapeWidth}"/>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Grid.Row="2" Header="Indexer Setting">
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock Text="Pocket Pitch(mm)"/>
+                                <ComboBox ItemsSource="{Binding PocketPitchList}" Text="{Binding SelectedPocketPitch}"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock Text="Index Per Seal(pocket)"/>
+                                <mitctrl:IntegerTextBox  Number="{Binding IndexPerSeal}" ErrorCounter="{Binding ErrorCounter}"/>
+                            </DockPanel>
+                            <DockPanel>
+                                <TextBlock Text="Leader/Trailer Index Per Seal"/>
+                                <mitctrl:IntegerTextBox Number="{Binding NoOfIndexPerSeal}" ErrorCounter="{Binding ErrorCounter}"/>
+                            </DockPanel>
+                            <DockPanel >
+                                <TextBlock Text="Tension Torque"/>
+                                <ComboBox ItemsSource="{Binding TNRTensionTorque}" Text="{Binding SelectedTNRTensionTorque}"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+                <StackPanel>
+                    <GroupBox Header="{Binding TnRReelSetting}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width ="*"/>
+                                <ColumnDefinition Width ="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="1"  Text="(mm)" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2"  Text="(Units)" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0"  Text="Reel Quantity"/>
+                            <TextBox Grid.Row="1"  Grid.Column="1" Text="{Binding ReelQuantitymm}" IsEnabled="False" />
+                            <mitctrl:IntegerTextBox Grid.Row="1"  Grid.Column="2" Number="{Binding ReelQuantityUnit}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="2"  Grid.Column="0" Text="Trailer Length"/>
+                            <mitctrl:IntegerTextBox Grid.Row="2"  Grid.Column="1" Number="{Binding TrailerLengthmm}" IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="2"  Grid.Column="2" Number="{Binding TrailerLengtUnit}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="3"  Grid.Column="0" Text="Leader Length"/>
+                            <mitctrl:IntegerTextBox Grid.Row="3"  Grid.Column="1" Number="{Binding LeaderLengthmm}"  IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="3"  Grid.Column="2" Number="{Binding LeaderLengthUnit}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="4"  Grid.Column="0" Text="Wind Up Length"/>
+                            <mitctrl:IntegerTextBox  Grid.Row="4"  Grid.Column="1" Number="{Binding WindUpLengthmm}" IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="4"  Grid.Column="2" Number="{Binding WindUpLengthUnit}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="5"  Grid.Column="0" Text="Adv Wind Up Length"/>
+                            <mitctrl:IntegerTextBox  Grid.Row="5"  Grid.Column="1" Number="{Binding AdvWindUpLengthmm}" IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="5"  Grid.Column="2" Number="{Binding AdvWindUpLengthUnit}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                        </Grid>
+                    </GroupBox>
+                    <GroupBox Header="Reel Setting TnR2" Visibility="{Binding IsTwoTnR, Converter={StaticResource BoolToVis}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width ="*"/>
+                                <ColumnDefinition Width ="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="1"  Text="(mm)" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2"  Text="(Units)" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0"  Text="Reel Quantity"/>
+                            <TextBox Grid.Row="1"  Grid.Column="1" Text="{Binding ReelQuantitymm}" IsEnabled="False" />
+                            <mitctrl:IntegerTextBox Grid.Row="1"  Grid.Column="2" Number="{Binding ReelQuantityUnit}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="2"  Grid.Column="0" Text="Trailer Length"/>
+                            <mitctrl:IntegerTextBox Grid.Row="2"  Grid.Column="1" Number="{Binding TrailerLengthmmTwo}" IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="2"  Grid.Column="2" Number="{Binding TrailerLengtUnitTwo}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="3"  Grid.Column="0" Text="Leader Length"/>
+                            <mitctrl:IntegerTextBox Grid.Row="3"  Grid.Column="1" Number="{Binding LeaderLengthmmTwo}"  IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="3"  Grid.Column="2" Number="{Binding LeaderLengthUnitTwo}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="4"  Grid.Column="0" Text="Wind Up Length"/>
+                            <mitctrl:IntegerTextBox  Grid.Row="4"  Grid.Column="1" Number="{Binding WindUpLengthmmTwo}" IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="4"  Grid.Column="2" Number="{Binding WindUpLengthUnitTwo}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <TextBlock Grid.Row="5"  Grid.Column="0" Text="Adv Wind Up Length"/>
+                            <mitctrl:IntegerTextBox  Grid.Row="5"  Grid.Column="1" Number="{Binding AdvWindUpLengthmmTwo}" IsEnabled="{Binding IsInNoOfPocketmm}" ErrorCounter="{Binding ErrorCounter}"/>
+                            <mitctrl:IntegerTextBox Grid.Row="5"  Grid.Column="2" Number="{Binding AdvWindUpLengthUnitTwo}" IsEnabled="{Binding IsInNoOfPocket}" ErrorCounter="{Binding ErrorCounter}"/>
+                        </Grid>
+                    </GroupBox>
+                </StackPanel>
+                <UniformGrid DockPanel.Dock="Right"  VerticalAlignment="Bottom" HorizontalAlignment="Right" Columns="1"
+                              Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsDeviceInfoEditable, Converter={StaticResource BoolToVis}}">
+                    <Button Content="Undo" Command="{Binding cmdUndo}"/>
+                    <Button Content="Save" Command="{Binding cmdSave}" IsEnabled="{Binding IsDataValid}"/>
+                    <Button Content="Exit" Command="{Binding cmdExit}"/>
+                </UniformGrid>
+            </DockPanel>
+        </GroupBox>
+    </Grid>
+</UserControl>

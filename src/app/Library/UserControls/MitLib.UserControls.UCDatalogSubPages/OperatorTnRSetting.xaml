@@ -1,0 +1,225 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCDatalogSubPages.OperatorTnRSetting"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCDatalogSubPages"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             xmlns:conv="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding cmdLoadPage}"
+             behavior:ElementLoadUnloadBehavior.UnLoadedCommand="{Binding cmdUnLoadPage}"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="1000">
+    <UserControl.Resources>
+        <Style TargetType="ItemsControl">
+            <Setter Property="ItemsPanel">
+                <Setter.Value>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Height" Value="30" />
+        </Style>
+        <sys:Double x:Key="TxtBoxWidth">120</sys:Double>
+        <conv:EnumStringConverter x:Key="EnumStringConverter" />
+        <Style TargetType="mitCtrl:IntegerTextBox" BasedOn="{StaticResource {x:Type mitCtrl:IntegerTextBox}}">
+            <Setter Property="Width" Value="{StaticResource TxtBoxWidth}" />
+            <Setter Property="IsLimited" Value="False" />
+        </Style>
+        <Style TargetType="mitCtrl:LimitedIntTextBox" BasedOn="{StaticResource {x:Type mitCtrl:LimitedIntTextBox}}">
+            <Setter Property="Width" Value="{StaticResource TxtBoxWidth}" />
+            <Setter Property="IsLimited" Value="False" />
+        </Style>
+        <Style TargetType="UniformGrid">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+    </UserControl.Resources>
+    <GroupBox IsEnabled="{Binding IsEnablePage}" VerticalAlignment="Stretch" Style="{StaticResource MiTScrollableGBStyle}" Header="{Binding HeaderInfo}">
+        <StackPanel Orientation="Horizontal" Visibility="{Binding isaccessright, Converter={StaticResource BoolToVis}}" VerticalAlignment="Top">
+            <Grid HorizontalAlignment="Left">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" HorizontalAlignment="Left">
+                    <StackPanel Grid.Column="0" VerticalAlignment="Top" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding Path=TnRState, Converter={StaticResource EnumStringConverter}}" Margin="10,10,0,0"
+                                   Background="Silver" HorizontalAlignment="Left" VerticalAlignment="Center" MinWidth="300"
+                                   TextAlignment="Center" />
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" FlowDirection="LeftToRight" HorizontalAlignment="Left">
+                            <Button  Content="Abort Reel" Command="{Binding CmdAbortReel}" IsEnabled="{Binding IsAbortPurgeReelEnable}" />
+                            <Button  Content="Purge Reel" Command="{Binding CmdPurgeReel}" IsEnabled="{Binding IsAbortPurgeReelEnable}" />
+                            <Button  Content="New Reel" Command="{Binding CmdNewReel}" IsEnabled="{Binding IsNewReelEnable}" />
+                            <CheckBox Command="{Binding CmdAutoStartReel}" Content = "Auto Start Reel" IsEnabled="{Binding IsEnableAutoStartReel}" IsChecked ="{Binding IsAutoStartReelChecked}" Template ="{StaticResource MiTButtonlikeCheckbox}" Width="100" Height="60" />
+                        </StackPanel>
+                        <UniformGrid Grid.Row="1" Rows="1" Columns="4" HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Button  Content="Wind Up" Command="{Binding CmdWindUp}" IsEnabled="{Binding IsWindUpEnable}" Visibility="{Binding RelativeSource={RelativeSource Self}}" />
+                            <Button  Content="Cut Tape" Command="{Binding CmdCutTape}" IsEnabled="{Binding IsNewReelEnable}" />
+                            <Button  Content="On Index Motor" Command="{Binding CmdOnIndexMotor}" IsEnabled="{Binding IsNewReelEnable}" />
+                            <Button  Content="Off Index Motor" Command="{Binding CmdOffIndexMotor}" IsEnabled="{Binding IsNewReelEnable}" />
+                        </UniformGrid>
+                        <UniformGrid Grid.Row="1" Rows="1" Columns="1" HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <Button  Content="Load Input Stacker" Command="{Binding CmdLoadInputStacker}" IsEnabled="{Binding IsRaCEnable}" Visibility="{Binding IsRaCInstall, Converter={StaticResource BoolToVis}}"/>
+                        </UniformGrid>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <UniformGrid Grid.Column="0" Rows="2" HorizontalAlignment="Left">
+                                <GroupBox Header="Supply Reel (m)">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                        <Button x:Name="ResetReelLength" Content="Reset" Grid.Column="0" Command="{Binding CmdResetSupplyReel}" />
+                                        <StackPanel Orientation="Horizontal">
+                                            <UniformGrid Rows="2">
+                                                <Label Content="Preset Length" />
+                                                <Label Content="Remaining Length" />
+                                            </UniformGrid>
+                                            <UniformGrid Rows="2" HorizontalAlignment="Stretch">
+                                                <mitCtrl:LimitedIntTextBox DataCombo="{Binding SupplyReelPresetLength}" IsDataValid="{Binding ElementName=ResetReelLength, Path=IsEnabled}" />
+                                                <mitCtrl:IntegerTextBox Number="{Binding SupplyReelRemainingLength}" IsEnabled="False" />
+                                            </UniformGrid>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </GroupBox>
+                                <GroupBox Header="Cover Tape (m)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="ResetTapeLength" Content="Reset" Grid.Column="0" Command="{Binding CmdResetCoverTape}" />
+                                        <StackPanel Orientation="Horizontal">
+                                            <UniformGrid Rows="2">
+                                                <Label Content="Preset Length" />
+                                                <Label Content="Remaining Length" />
+                                            </UniformGrid>
+                                            <UniformGrid Rows="2">
+                                                <mitCtrl:LimitedIntTextBox DataCombo="{Binding CoverTapePresetLength}" IsDataValid="{Binding ElementName=ResetTapeLength, Path=IsEnabled}" />
+                                                <mitCtrl:IntegerTextBox Number="{Binding CoverTapeRemainingLength}" IsEnabled="False" />
+                                            </UniformGrid>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </GroupBox>
+                            </UniformGrid>
+                            <!--<GroupBox Grid.Column="1" Header="Reel Control" VerticalAlignment="Stretch">
+                                <StackPanel VerticalAlignment="Center">
+                                    <Label Content="Added Units" HorizontalAlignment="Center" />
+                                    <mitCtrl:IntegerTextBox Number="{Binding ReelControlAddedUnits}" HorizontalAlignment="Center"  IsDataValid="{Binding ElementName=SaveUnit, Path=IsEnabled}" />
+                                    <Button x:Name="SaveUnit"  Content="Save" Grid.Column="0" Command="{Binding CmdSaveReelControl}" VerticalAlignment="Top" />
+                                </StackPanel>
+                            </GroupBox>-->
+                        </Grid>
+                        <GroupBox Grid.Row="3" Header="Seal Time" HorizontalAlignment="Left">
+                            <Grid HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="SaveSealTime" Content="Save" Grid.Column="0" Command="{Binding CmdSaveSealTime}" IsEnabled="{Binding IsDataValid}"/>
+                                <UniformGrid Grid.Column="1" Rows="2" Columns="3">
+                                    <Label Content="New Seal Time" />
+                                    <Label Content="Preset Seal Time" />
+                                    <Label Content="Tolerance" />
+                                    <mitCtrl:LimitedIntTextBox DataCombo="{Binding NewSealTime}" UndoLimit="106" IsDataValid="{Binding ElementName=SaveSealTime, Path=IsEnabled}" />
+                                    <mitCtrl:IntegerTextBox Number="{Binding PresetSealTime}" IsEnabled="False" />
+                                    <mitCtrl:IntegerTextBox Number="{Binding SealTimeTolerance}" IsEnabled="False" />
+                                </UniformGrid>
+                            </Grid>
+                        </GroupBox>
+                    </StackPanel>
+                </Grid>
+                <GroupBox Header="Temperature Control" Grid.Row="1" HorizontalAlignment="Left">
+                    <Grid HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SaveTemp" Content="Save" Grid.Column="0" Command="{Binding CmdSaveTemperatureControl}" IsEnabled="{Binding IsDataValid}" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <UniformGrid Rows="4">
+                                <Label Content="New Temperature" />
+                                <Label Content="Current Temperature" />
+                                <Label Content="Tolerance" />
+                                <Label Content="Preset Temperature" />
+                            </UniformGrid>
+                            <UniformGrid Rows="4">
+                                <mitCtrl:LimitedIntTextBox DataCombo="{Binding NewTemperature}" UndoLimit="106" IsDataValid="{Binding ElementName=SaveTemp, Path=IsEnabled}" />
+                                <mitCtrl:IntegerTextBox Number="{Binding CurrentTemperature}" IsEnabled="False" />
+                                <mitCtrl:IntegerTextBox Number="{Binding TemperatureTolerance}" IsEnabled="False" />
+                                <mitCtrl:IntegerTextBox Number="{Binding PresetTemperature}" IsEnabled="False" />
+                            </UniformGrid>
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+            <Grid HorizontalAlignment="Left">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <GroupBox Header="Peel Sample" Grid.Row="0" Width="Auto"  IsEnabled="{Binding IsNewReelEnable}">
+                    <StackPanel Orientation="Horizontal">
+                        <UniformGrid Rows="2" Columns="1">
+                            <Label Content="Length (mm)" />
+                            <mitCtrl:IntegerTextBox Number="{Binding PeelSampleLength}" />
+                        </UniformGrid>
+                        <CheckBox Grid.Row ="0" Command="{Binding CmdAutoCutPeelSample}" Content = "Auto Cut" Visibility="{Binding IsAutoCutEnable, Converter={StaticResource BoolToVis}}" IsChecked ="{Binding IsAutoCut}" />
+                        <Button  Content="Start" Command="{Binding CmdPeelSampleStart}" />
+                        <Button Content="Abort" Command="{Binding CmdPeelSampleAbort}" />
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="Sample Reel" Grid.Row="1" IsEnabled="{Binding IsEnableSampleReel}">
+                    <Grid Grid.Column="1" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Height ="Auto" Orientation="Horizontal">
+                            <CheckBox Content = "Enable Sample Reel" IsChecked ="{Binding IsSampleReelChecked}" Command="{Binding CmdEnableSampleReel}"  Template ="{StaticResource MiTButtonlikeCheckbox}" Height ="60" Width ="100" />
+                            <mitCtrl:IntegerTextBox Number="{Binding ReelSampleLength}" />
+                            <Label  Content="Units" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <GroupBox Header="Sample Reel Pick Die" Grid.Row="1" Width="Auto" IsEnabled="{Binding IsSamplePickBinEditable}">
+                            <WrapPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" UseLayoutRounding="True" Width="400">
+                                <ItemsControl ItemsSource="{Binding MapBinCodeList}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <CheckBox 
+                                                    Width="23"
+                                                    IsChecked ="{Binding Path =IsBinCode}"
+                                                    Content=""/>
+                                                <Button Style="{StaticResource GoogleGreyButton}" Width="Auto" Height ="Auto" Margin="5" Foreground="Black"
+                                                    Content="{Binding Path = BinCodeString}"
+                                                    Background="{Binding Path = BinBackground}"
+                                                    BorderThickness="2"
+                                                    BorderBrush="DarkBlue" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </WrapPanel>
+                                <!--<CheckBox Content = "Bin 0" Width="Auto" IsChecked ="{Binding IsBinCode0}" />
+                                <CheckBox Content = "Bin 1" IsChecked ="{Binding IsBinCode1}" />
+                                <CheckBox Content = "Bin 2" IsChecked ="{Binding IsBinCode2}" />
+                                <CheckBox Content = "Bin 3" IsChecked ="{Binding IsBinCode3}" />
+                                <CheckBox Content = "Bin 4" IsChecked ="{Binding IsBinCode4}" />
+                                <CheckBox Content = "Bin 5" IsChecked ="{Binding IsBinCode5}" />
+                                <CheckBox Content = "Bin 6" IsChecked ="{Binding IsBinCode6}" />
+                                <CheckBox Content = "Bin 7" IsChecked ="{Binding IsBinCode7}" />
+                                <CheckBox Content = "Bin 8" IsChecked ="{Binding IsBinCode8}" />
+                                <CheckBox Content = "Bin 9" IsChecked ="{Binding IsBinCode9}" />-->
+                            <!--</WrapPanel>-->
+                        </GroupBox>
+                    </Grid>
+                </GroupBox>
+            </Grid>
+        </StackPanel>
+    </GroupBox>
+</UserControl>

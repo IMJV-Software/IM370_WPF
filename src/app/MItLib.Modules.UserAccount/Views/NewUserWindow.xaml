@@ -1,0 +1,60 @@
+﻿<Window x:Class="MitLib.Modules.UserAccount.Views.NewUserView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+        Title="New User"
+        Width="475"
+        Height="370"
+        mc:Ignorable="d"
+        d:DesignHeight="350" d:DesignWidth="300"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        Style="{StaticResource MiTPopUpWindowStyle}">
+    <Window.Resources>
+        <Style TargetType="Label" BasedOn="{StaticResource MiTDynamicTxtStyle}">
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}"/>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="150"/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Width" Value="150"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel HorizontalAlignment="Stretch">
+        <StackPanel DockPanel.Dock="Top" VerticalAlignment="Top">
+            <DockPanel>
+                <Image DockPanel.Dock="Left" Width="50" VerticalAlignment="Top" HorizontalAlignment="Center" Source="{StaticResource ProfilePic2}"/>
+                <Label Content="{Binding UserInfo, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" HorizontalContentAlignment="Stretch"/>
+            </DockPanel>
+            <Grid HorizontalAlignment="Center" VerticalAlignment="Top">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding LGUserName, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Focusable="True" Text="{Binding UserName, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding LGUserType, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                <ComboBox Grid.Row="1" Grid.Column="1"
+                ItemsSource="{Binding UserTypeList}"
+                SelectedItem="{Binding Path=UserType, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding LGPassword, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                <PasswordBox Grid.Row="2" Grid.Column="1" x:Name="CurrentPw"/>
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="{Binding LGConfirmPassword, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"/>
+                <PasswordBox Grid.Row="3" Grid.Column="1" x:Name="ConfirmPw"/>
+            </Grid>
+        </StackPanel>
+        <UniformGrid Columns="2" DockPanel.Dock="Bottom" VerticalAlignment="Bottom">
+            <mitCtrl:ButtonWithImg Grid.Row="5" Grid.Column="1" Content="{Binding LGOK, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" Click="OK_Click" Style="{StaticResource MitOKBtn}"/>
+            <mitCtrl:ButtonWithImg Grid.Row="5" Grid.Column="2" Content="{Binding LGCancel, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" Click="Cancel_Click" Style="{StaticResource MitCancelBtn}"/>
+        </UniformGrid>
+    </DockPanel>
+</Window>

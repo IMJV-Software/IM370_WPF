@@ -1,0 +1,34 @@
+﻿<Window x:Class="MitLib.Utility.Views.ASCIIDataWindow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             Title="Conversion Chart"
+            FontWeight="Bold"
+            mc:Ignorable="d"
+            d:DesignHeight="500" d:DesignWidth="300"
+            WindowStyle="ToolWindow"
+          Style="{StaticResource MiTPopUpWindowStyle}"
+        SizeToContent="Manual"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}" Height="600" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+    <GroupBox Header="Conversion Chart" FontWeight="Bold"
+                  Height="Auto" Width="Auto">
+            <Grid>
+                <DataGrid Name ="asciigrid"
+                          AreRowDetailsFrozen="True"
+                          FrozenColumnCount="1"
+                          Width="Auto"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Decimal" Width="Auto" Binding="{Binding Path=Decimal}" />
+                        <!--<DataGridTextColumn Header="Binary" Width="Auto" Binding="{Binding Path=Binary}" />
+                        <DataGridTextColumn Header="Octal" Width="Auto" Binding="{Binding Path=Octal}" />-->
+                        <DataGridTextColumn Header="Hex" Width="Auto" Binding="{Binding Path=Hex}" />
+                        <DataGridTextColumn Header="ASCII" Width="Auto" Binding="{Binding Path=ASCII}" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+</Window>

@@ -1,0 +1,257 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:MitLib.UserInterface.CustomComponents.GlossyButton">
+
+    <ControlTemplate x:Key="RoundedGlossyShape" TargetType="{x:Type Button}">
+        <Viewbox>
+            <Grid>
+                <Grid>
+                    <!--Shadow-->
+                    <Path Data="M719.62394,419.06475C719.62394,235.93575 571.16894,87.480753 388.03997,87.480753 204.91197,87.480753 56.456973,235.93575 56.456973,419.06475 56.456973,602.19275 204.91197,750.64774 388.03997,750.64774 571.16894,750.64774 719.62394,602.19275 719.62394,419.06475z" Fill="#BC000000" Stroke="#00000000" StrokeThickness="1.25" StrokeMiterLimit="4" Opacity="0.73615633" />
+                    <Grid.RenderTransform>
+                        <MatrixTransform Matrix="1,0,0,1,-24.4034004211426,-43.9986114501953" />
+                    </Grid.RenderTransform>
+                </Grid>
+                <Grid>
+                    <!--Main Body-->
+                    <Path Data="M688.1954,376.20761C688.1954,193.07861 539.7404,44.623613 356.6114,44.623613 173.4834,44.623613 25.028401,193.07861 25.028401,376.20761 25.028401,559.33561 173.4834,707.79061 356.6114,707.79061 539.7404,707.79061 688.1954,559.33561 688.1954,376.20761z" Fill="{TemplateBinding Background}" Stroke="#00000000" StrokeThickness="1.25" StrokeMiterLimit="4" />
+                    <Grid.RenderTransform>
+                        <MatrixTransform Matrix="1,0,0,1,-24.4034004211426,-43.9986114501953" />
+                    </Grid.RenderTransform>
+                </Grid>
+                <!--<Grid> -->
+                <!--Shadow Effect Inside Body-->
+                <!--
+                    <Path Data="M688.1954,376.20761C688.1954,193.07861 539.7404,44.623613 356.6114,44.623613 173.4834,44.623613 25.028401,193.07861 25.028401,376.20761 25.028401,559.33561 173.4834,707.79061 356.6114,707.79061 539.7404,707.79061 688.1954,559.33561 688.1954,376.20761z" Stroke="#00000000" StrokeThickness="1.25" StrokeMiterLimit="4">
+                        <Path.Fill>
+                            <RadialGradientBrush Center="551.54602,303.80801" RadiusX="284.711" RadiusY="284.711" GradientOrigin="551.54602,303.80801" MappingMode="Absolute">
+                                <RadialGradientBrush.GradientStops>
+                                    <GradientStop Color="#59000000" Offset="0" />
+                                    <GradientStop Color="#00FFFFFF" Offset="1" />
+                                </RadialGradientBrush.GradientStops>
+                                <RadialGradientBrush.Transform>
+                                    <MatrixTransform Matrix="1,0,0,-1,-92.7546005249023,846.0576171875" />
+                                </RadialGradientBrush.Transform>
+                            </RadialGradientBrush>
+                        </Path.Fill>
+                    </Path>
+                    <Grid.RenderTransform>
+                        <MatrixTransform Matrix="1,0,0,1,-24.4034004211426,-43.9986114501953" />
+                    </Grid.RenderTransform>
+                </Grid>-->
+                <!--<Grid> -->
+                <!--Shadow Effect Around Body perimeter-->
+                <!--
+                    <Path Data="M688.1954,376.20761C688.1954,193.07861 539.7404,44.623613 356.6114,44.623613 173.4834,44.623613 25.028401,193.07861 25.028401,376.20761 25.028401,559.33561 173.4834,707.79061 356.6114,707.79061 539.7404,707.79061 688.1954,559.33561 688.1954,376.20761z" Stroke="#00000000" StrokeThickness="1.25" StrokeMiterLimit="4">
+                        <Path.Fill>
+                            <RadialGradientBrush Center="449.366,480.228" RadiusX="337.54999" RadiusY="337.54999" GradientOrigin="449.366,480.228" MappingMode="Absolute">
+                                <RadialGradientBrush.GradientStops>
+                                    <GradientStop Color="#0034281A" Offset="0" />
+                                    <GradientStop Color="#3D312311" Offset="0.79826092720031738" />
+                                    <GradientStop Color="#BE2F210E" Offset="0.94785797595977783" />
+                                    <GradientStop Color="#FF2D1F0B" Offset="1" />
+                                </RadialGradientBrush.GradientStops>
+                                <RadialGradientBrush.Transform>
+                                    <MatrixTransform Matrix="1,0,0,-1,-92.7546005249023,846.0576171875" />
+                                </RadialGradientBrush.Transform>
+                            </RadialGradientBrush>
+                        </Path.Fill>
+                    </Path>
+                    <Grid.RenderTransform>
+                        <MatrixTransform Matrix="1,0,0,1,-24.4034004211426,-43.9986114501953" />
+                    </Grid.RenderTransform>
+                </Grid>-->
+                <Grid>
+                    <!--Glossy Effect-->
+                    <Path Data="M460.3114,74.069613C412.1694,56.881613 320.2514,50.337613 238.8294,80.470613 185.8684,100.38361 128.5614,145.18061 94.161399,196.97261 65.246399,239.43161 36.156399,317.87861 39.110399,369.80661 41.581399,414.29061 78.989399,388.41561 103.1234,355.72361 127.0004,324.64561 155.0584,285.16361 191.4604,249.46261 228.2714,212.08061 261.4324,190.25661 306.6824,163.68661 352.6374,138.00161 402.7184,139.74561 444.9484,121.43861 491.2714,102.76161 498.6554,87.301613 460.3114,74.069613z" Stroke="#00000000" StrokeThickness="1.25" StrokeMiterLimit="4">
+                        <Path.Fill>
+                            <LinearGradientBrush StartPoint="148.836399475098,161.0346071875" EndPoint="259.321389475098,252.2726471875" MappingMode="Absolute" SpreadMethod="Pad">
+                                <LinearGradientBrush.GradientStops>
+                                    <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                    <GradientStop Color="#00FFFFFF" Offset="1" />
+                                </LinearGradientBrush.GradientStops>
+                            </LinearGradientBrush>
+                        </Path.Fill>
+                    </Path>
+                    <Grid.RenderTransform>
+                        <MatrixTransform Matrix="1,0,0,1,-24.4034004211426,-43.9986114501953" />
+                    </Grid.RenderTransform>
+                </Grid>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="{TemplateBinding Content}" FontSize="100" />
+                    <Grid.RenderTransform>
+                        <MatrixTransform Matrix="1,0,0,1,-24.4034004211426,-43.9986114501953" />
+                    </Grid.RenderTransform>
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="RoundedGlossyShapeWithRing" TargetType="{x:Type Button}">
+        <Viewbox>
+            <Grid>
+                <Ellipse x:Name="RingEllipse" Width="401" Height="401" Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000">
+                    <Ellipse.Fill>
+                        <!--<LinearGradientBrush StartPoint="0.508316,1.00063" EndPoint="0.508316,0.00063446">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="#FF3A3E41" Offset="0" />
+                                <GradientStop Color="#FF818384" Offset="0.0904977" />
+                                <GradientStop Color="#FFC8C8C8" Offset="0.190045" />
+                                <GradientStop Color="#FF808081" Offset="0.551788" />
+                                <GradientStop Color="#FF39383B" Offset="0.552036" />
+                                <GradientStop Color="#FF919292" Offset="0.800905" />
+                                <GradientStop Color="#FFE9ECEA" Offset="1" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>-->
+                        <LinearGradientBrush StartPoint="0.23125,0.075625" EndPoint="0.68625,0.959375">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                <GradientStop Color="#FFE8E9EA" Offset="0.081182" />
+                                <GradientStop Color="#FFD2D4D6" Offset="0.15918" />
+                                <GradientStop Color="#FFBDBDC1" Offset="0.367032" />
+                                <GradientStop Color="#FFA8A7AC" Offset="0.464844" />
+                                <GradientStop Color="#FF767578" Offset="0.64664" />
+                                <GradientStop Color="#FF444444" Offset="0.814453" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse x:Name="ButtonBody" Width="350.667" Height="370.667" Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000" Fill="{TemplateBinding Background}" />
+                    <Ellipse x:Name="CornerLight" Stretch="Uniform" Margin="2" Visibility="Visible">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush GradientOrigin="0.45 0.45" Center="0.15 0.15" RadiusX="0.5" RadiusY="0.5">
+                                <GradientStop Color="White" Offset="0" />
+                                <GradientStop Color="Transparent" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock TextAlignment="Center" MaxWidth="300" TextWrapping="Wrap" Text="{TemplateBinding Content}" FontSize="75" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+        <!--<ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ButtonBody" Property="Fill" Value="{Binding Path=MouseOverColor, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="CornerLight" Property="Visibility" Value="Visible" />
+            </Trigger>
+        </ControlTemplate.Triggers>-->
+        <ControlTemplate.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="RingEllipse" Property="Fill">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0.23125,0.075625" EndPoint="0.68625,0.959375">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="#FFF9FFEB" Offset="0" />
+                                <GradientStop Color="#FFDFF0C4" Offset="0.081182" />
+                                <GradientStop Color="#FFC6E19D" Offset="0.15918" />
+                                <GradientStop Color="#FFB9E05E" Offset="0.367032" />
+                                <GradientStop Color="#FFADE01F" Offset="0.464844" />
+                                <GradientStop Color="#FF84B21C" Offset="0.64664" />
+                                <GradientStop Color="#FF5C8519" Offset="0.814453" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </MultiDataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="RoundedGlossyShapeWithRing_TB" TargetType="{x:Type ToggleButton}">
+        <Viewbox>
+            <Grid>
+                <Ellipse x:Name="RingEllipse" Width="401" Height="401" Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000">
+                    <Ellipse.Fill>
+                        <!--<LinearGradientBrush StartPoint="0.508316,1.00063" EndPoint="0.508316,0.00063446">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="#FF3A3E41" Offset="0" />
+                                <GradientStop Color="#FF818384" Offset="0.0904977" />
+                                <GradientStop Color="#FFC8C8C8" Offset="0.190045" />
+                                <GradientStop Color="#FF808081" Offset="0.551788" />
+                                <GradientStop Color="#FF39383B" Offset="0.552036" />
+                                <GradientStop Color="#FF919292" Offset="0.800905" />
+                                <GradientStop Color="#FFE9ECEA" Offset="1" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>-->
+                        <LinearGradientBrush StartPoint="0.23125,0.075625" EndPoint="0.68625,0.959375">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="#FFFFFFFF" Offset="0" />
+                                <GradientStop Color="#FFE8E9EA" Offset="0.081182" />
+                                <GradientStop Color="#FFD2D4D6" Offset="0.15918" />
+                                <GradientStop Color="#FFBDBDC1" Offset="0.367032" />
+                                <GradientStop Color="#FFA8A7AC" Offset="0.464844" />
+                                <GradientStop Color="#FF767578" Offset="0.64664" />
+                                <GradientStop Color="#FF444444" Offset="0.814453" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Ellipse x:Name="ButtonBody" Width="350.667" Height="370.667" Stretch="Fill" StrokeLineJoin="Round" Stroke="#FF000000" Fill="{TemplateBinding Background}" />
+                    <Ellipse x:Name="CornerLight" Stretch="Uniform" Margin="2" Visibility="Visible">
+                        <Ellipse.Fill>
+                            <RadialGradientBrush GradientOrigin="0.45 0.45" Center="0.15 0.15" RadiusX="0.5" RadiusY="0.5">
+                                <GradientStop Color="White" Offset="0" />
+                                <GradientStop Color="Transparent" Offset="1" />
+                            </RadialGradientBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+                </Grid>
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock x:Name="ButtonDisplay" TextAlignment="Center" MaxWidth="300" TextWrapping="Wrap" Text="{TemplateBinding Content}" FontSize="75" />
+                </Grid>
+            </Grid>
+        </Viewbox>
+        <!--<ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="ButtonBody" Property="Fill" Value="{Binding Path=MouseOverColor, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="CornerLight" Property="Visibility" Value="Visible" />
+            </Trigger>
+        </ControlTemplate.Triggers>-->
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="ButtonBody" Property="Fill" Value="LightBlue" />
+                <Setter TargetName="ButtonDisplay" Property="Text" Value="{Binding Path=ToggleText, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Trigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Path=IsEnabled, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Path=IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="RingEllipse" Property="Fill">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0.23125,0.075625" EndPoint="0.68625,0.959375">
+                            <LinearGradientBrush.GradientStops>
+                                <GradientStop Color="#FFF9FFEB" Offset="0" />
+                                <GradientStop Color="#FFDFF0C4" Offset="0.081182" />
+                                <GradientStop Color="#FFC6E19D" Offset="0.15918" />
+                                <GradientStop Color="#FFB9E05E" Offset="0.367032" />
+                                <GradientStop Color="#FFADE01F" Offset="0.464844" />
+                                <GradientStop Color="#FF84B21C" Offset="0.64664" />
+                                <GradientStop Color="#FF5C8519" Offset="0.814453" />
+                            </LinearGradientBrush.GradientStops>
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </MultiDataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="RoundedGlossyButton" TargetType="{x:Type Button}">
+        <Setter Property="Template" Value="{StaticResource RoundedGlossyShape}" />
+    </Style>
+
+    <Style x:Key="RoundedGlossyWithRingButton" TargetType="{x:Type Button}">
+        <Setter Property="Template" Value="{StaticResource RoundedGlossyShapeWithRing}" />
+    </Style>
+
+    <Style x:Key="RoundedGlossyWithRingToggleButton" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Template" Value="{StaticResource RoundedGlossyShapeWithRing_TB}" />
+    </Style>
+</ResourceDictionary>

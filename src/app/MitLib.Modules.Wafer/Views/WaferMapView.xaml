@@ -1,0 +1,139 @@
+﻿<UserControl x:Class="MitLib.Modules.Wafer.Views.WaferMapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:clr ="clr-namespace:System;assembly=mscorlib"
+             xmlns:inf ="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:local="clr-namespace:MitLib.Modules.Wafer.Views"
+             xmlns:behavior ="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:behavior1="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             xmlns:conv ="clr-namespace:MitLib.Modules.Wafer.Converters"
+              xmlns:ctrl="clr-namespace:MitLib.UserControls.UCWaferTable;assembly=MitLib.UserControls.UCWaferTable"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <UserControl.Resources>
+        <Style TargetType="Label" BasedOn="{StaticResource MiTDynamicTxtStyle}">
+            <Setter Property="Margin" Value="2,2,0,0" />
+        </Style>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <inf:EnumStringConverter x:Key="EnumConverter" />
+        <Style TargetType="DataGrid" BasedOn="{StaticResource MiTTransparentDataGrid}" />
+        <conv:MapOrientationConverter x:Key="NotchOrientConverter" />
+    </UserControl.Resources>
+    <Grid Background="{StaticResource GlobalPageBackground}">
+       <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <ctrl:UCWaferTableView Grid.Column="0"/>
+        <!--<Expander x:Name="MapInfoPanel" Grid.Column="1" Header="" ExpandDirection="Right">-->
+        <Grid d:LayoutOverrides="TopPosition, BottomPosition" Grid.Column="1" Background="{StaticResource GlobalPageBackground}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <UniformGrid Grid.Column="1" VerticalAlignment="Bottom" Rows="7" HorizontalAlignment="Center">
+                        <Button Command="{Binding cmdShowASCIIChart}" Content="ASCII Chart" />
+                        <Button Command="{Binding cmdEmptyMap}" Content="Empty Map" Visibility="Collapsed" />
+                        <Button Command="{Binding cmdLoadMap}" Content="Load Map" />
+                        <Button Command="{Binding cmdExit}" Content="Exit" HorizontalAlignment="Right" />
+                        <Button Command="{Binding cmdPrintToFbm}" Content="Print To Fbm" />
+                        <Button Command="{Binding cmdPrintToMap}" Content="Print To Map" />
+                        <Button Command="{Binding cmbConvertToCust}" Content="Convert To Customer Map" />
+                    </UniformGrid>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Orientation="Horizontal">
+                            <TextBlock x:Name="label" Text="Wafer ID:" VerticalAlignment="Top"/>
+                            <TextBlock  Text="{Binding WaferID}" MaxWidth="350" Height="Auto" VerticalAlignment="Top" HorizontalAlignment="Left" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <GroupBox Grid.Row="1" Header="Bin Code Format" Visibility="Collapsed">
+                            <UniformGrid Rows="1" Columns="2">
+                                <RadioButton GroupName="BinFormat" Content = "ASCII"  IsChecked ="{Binding IsASCII}" Width="150" />
+                                <RadioButton GroupName="BinFormat" Content = "Decimal" IsChecked ="{Binding IsDecimal}" Width="150" />
+                              </UniformGrid>
+                        </GroupBox>
+                        <Grid Grid.Row="2" VerticalAlignment="Top">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="3*" />
+                            </Grid.ColumnDefinitions>
+                            <GroupBox Grid.Column="1" x:Name="groupBox_Copy" Header="Map Info" d:LayoutOverrides="Height" VerticalAlignment="Top">
+                                <ListView Background="{x:Null}"
+                                  ItemsSource="{Binding MapInfoGridData}">
+                                    <ListView.BorderBrush>
+                                        <SolidColorBrush Color="#FF828790" Opacity="0" />
+                                    </ListView.BorderBrush>
+                                    <ListView.View>
+                                        <GridView>
+                                            <GridViewColumn DisplayMemberBinding="{Binding ItemName}">
+                                                <GridViewColumnHeader Content="Items" IsHitTestVisible="False" />
+                                            </GridViewColumn>
+                                            <GridViewColumn Header="  Value  " DisplayMemberBinding="{Binding ItemValue}" />
+                                        </GridView>
+                                    </ListView.View>
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+                                </ListView>
+                            </GroupBox>
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="5*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <GroupBox  d:LayoutOverrides="Height" Grid.Column="0" Header="Bin Code Color Map" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                    <DataGrid ItemsSource="{Binding BinCodeDataGridList}"
+                                              behavior1:DataGridRowSelector.ClickToSelect ="True"
+                                              behavior1:DataGridRowSelector.SelectedRow="{Binding SelectedRow, Mode=OneWayToSource}">
+                                        <DataGrid.Columns>
+                                            <DataGridTemplateColumn Header="Color">
+                                                <DataGridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <Rectangle x:Name="MapViewColorRect" Fill="{Binding BinColor}" Width="20" Height="20" />
+                                                    </DataTemplate>
+                                                </DataGridTemplateColumn.CellTemplate>
+                                            </DataGridTemplateColumn>
+                                            <DataGridTextColumn Header="Code" Binding="{Binding BinCode}" />
+                                            <DataGridTextColumn  Header="Counter " Binding="{Binding BinCounter}" />
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </GroupBox>
+                                <Grid Grid.Row="1">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="2*" />
+                                    </Grid.RowDefinitions>
+                                    <CheckBox Visibility="Hidden" Grid.Row="0" IsChecked="True" IsEnabled="False" Content="Auto Scroll" HorizontalAlignment="Center" FontSize="14" />
+                                    <UniformGrid Grid.Row="1" Columns="2">
+                                        <Button Name="ZoomInBtn"
+                                        Width="{Binding Height,ElementName=ZoomInBtn}"
+                                        Style="{DynamicResource MiTImgShapeBtnStyle}"
+                                        Command="{Binding CmdZoomIn}" IsEnabled="{Binding IsEnableZoomIn}">
+                                            <Image Source="{StaticResource ZoomIn}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                                        </Button>
+                                        <Button Name="ZoomOutBtn"
+                                        Width="{Binding Height,ElementName=ZoomOutBtn}"
+                                        Style="{DynamicResource MiTImgShapeBtnStyle}"
+                                        Command="{Binding CmdZoomOut}" IsEnabled="{Binding IsEnableZoomOut}">
+                                            <Image Source="{StaticResource ZoomOut}" Style="{StaticResource MiTImgShapeBtnDisableStyle}" />
+                                        </Button>
+                                    </UniformGrid>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Grid>
+            </Grid>
+        <!--</Expander>-->
+    </Grid>
+</UserControl>

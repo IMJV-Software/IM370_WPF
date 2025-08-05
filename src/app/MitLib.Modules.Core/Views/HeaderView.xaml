@@ -1,0 +1,101 @@
+﻿<UserControl x:Class="MitLib.Modules.Core.Views.HeaderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:ViewModels="clr-namespace:MitLib.Modules.Core.ViewModels"
+             xmlns:local="clr-namespace:MitLib.Modules.Core"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:prism="http://www.codeplex.com/prism"
+             mc:Ignorable="d"
+             d:DesignHeight="100" d:DesignWidth="1024">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}"/>
+        <Style TargetType="Label" BasedOn="{StaticResource HeaderLabelStyle}"/>
+    </UserControl.Resources>
+    <Grid  d:DataContext="{d:DesignInstance Type=ViewModels:MockHeaderViewModel, IsDesignTimeCreatable=True}"
+           Background="{StaticResource MainFrameBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="208*"/>
+            <ColumnDefinition Width="90"/>
+            <ColumnDefinition Width="170"/>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="64"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Column="0" Grid.Row="0" Grid.RowSpan="2">
+            <Border Margin="2,2,2,2" BorderBrush="#6a859e" BorderThickness="2">
+                <Image Source="{StaticResource MITLogo}" Stretch="Fill"/>
+            </Border>
+        </Grid>
+        <Border Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="3" Background="#90b4d7" CornerRadius="8,8,8,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.16*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="0.1*"/>
+                    <ColumnDefinition Width="0.37*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Label x:Name="MainMessageLabel" Grid.Row="0" Grid.Column="1"
+                       Content="{Binding MainMessageDisplay}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="Red" Background="{StaticResource TxtWithBackground}">
+                    <Label.Style>
+                        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource HeaderLabelStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ElementName=MainMessageLabel, Path=Content}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Hidden" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding ElementName=MainMessageLabel, Path=Content}" Value="">
+                                    <Setter Property="Visibility" Value="Hidden"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Label.Style>
+                </Label>
+                <Label Grid.Row="1" Grid.Column="0" Content="{Binding LGRecipe}" VerticalAlignment="Center"/>
+                <Label Grid.Row="1" Grid.Column="2" Content="{Binding LGLot}" VerticalAlignment="Center"/>
+                <Label Grid.Row="2" Grid.Column="0" Content="{Binding LGPackage}" VerticalAlignment="Center"/>
+                <Label Grid.Row="2" Grid.Column="2" Content="{Binding LGDate}" VerticalAlignment="Center"/>
+                <Label Grid.Row="1" Grid.Column="1" Content="{Binding CurrentRecipeName}" VerticalAlignment="Center" Background="{StaticResource TxtWithBackground}"/>
+                <Label Grid.Row="1" Grid.Column="3" Content="{Binding CurrentLotName}" Margin="0,0,5,0" VerticalAlignment="Center" Background="{StaticResource TxtWithBackground}"/>
+                <Label Grid.Row="2" Grid.Column="1" Content="{Binding CurrentPackageName}" VerticalAlignment="Center" Background="{StaticResource TxtWithBackground}"/>
+                <Label Grid.Row="2" Grid.Column="3" Content="{Binding CurrentDateTime}" Margin="0,0,5,0" VerticalAlignment="Center" Background="{StaticResource TxtWithBackground}"/>
+            </Grid>
+        </Border>
+        <ContentControl Grid.Column="3" Grid.Row="0" Grid.RowSpan="3"
+                        prism:RegionManager.RegionName="{x:Static inf:RegionNames.HeaderLogInRegion}"/>
+        <Label Grid.Row ="0"
+                Grid.Column="4"
+                Content="{Binding MachineName}"
+                HorizontalAlignment="Stretch"
+                VerticalContentAlignment="Center"
+                Height="28" Background="{StaticResource TxtWithBackground}"/>
+        <Label Grid.Row ="1"
+                Grid.Column="4"
+                Content="{Binding LGRunMode}"
+                Height="28" Background="{StaticResource TxtWithBackground}"/>
+        <Label Grid.Row ="2"
+                Grid.Column="4"
+                Content ="{Binding RunMode}"
+                Height="28"
+                Foreground="{StaticResource GlobalHighlightedTxtColor}"
+               Background="{StaticResource TxtWithBackground}"/>
+        <ContentControl Grid.Column="5" Grid.RowSpan="3" VerticalContentAlignment="Center" HorizontalAlignment="Left" Width="30" prism:RegionManager.RegionName="{x:Static local:CoreRegionNames.HeaderLampRegion}"/>
+        <Label Grid.Row ="3"
+                Grid.Column="0"
+                Content ="{Binding SWVersion}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="{StaticResource TxtWithBackground}" />
+    </Grid>
+</UserControl>

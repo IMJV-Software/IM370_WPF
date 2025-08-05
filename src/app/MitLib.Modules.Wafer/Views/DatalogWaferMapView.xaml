@@ -1,0 +1,18 @@
+﻿<UserControl x:Class="MitLib.Modules.Wafer.Views.DataLogWaferMapView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:ctrl="clr-namespace:MitLib.UserControls.UCWaferTable;assembly=MitLib.UserControls.UCWaferTable"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="1200">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ctrl:WaferTableView_v3 x:Name="DataLogView" Grid.Column="1" Height="465"/>
+    </Grid>
+</UserControl>

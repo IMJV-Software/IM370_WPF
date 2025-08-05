@@ -1,0 +1,37 @@
+﻿<Window x:Class="MitLib.Modules.RecipePage.Views.RecipePageView2"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        Title="Recipe Wizard"
+        Style="{StaticResource MiTRecipeWizardWndStyle}"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        mc:Ignorable="d"
+        d:DesignHeight="450" d:DesignWidth="200">
+    <Window.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="MinWidth" Value="280" />
+            <Setter Property="Margin" Value="30,0,0,0" />
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <UniformGrid Rows="2" DockPanel.Dock="Top">
+            <TextBlock Text ="Operation Mode:" />
+            <ComboBox ItemsSource="{Binding OperationModeList, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedIndex="{Binding Path=OperationModeIndex, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedItem="{Binding Path=OperationMode, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" HorizontalAlignment="Left" />
+        </UniformGrid>
+        <UniformGrid Rows="2" DockPanel.Dock="Top">
+            <TextBlock Text ="Inspection Type:" />
+            <ComboBox ItemsSource="{Binding InspectionTypeList, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedIndex="{Binding Path=InspectionTypeIndex, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                SelectedItem="{Binding Path=InspectionType, Mode=TwoWay, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" HorizontalAlignment="Left" />
+        </UniformGrid>
+        <UniformGrid DockPanel.Dock="Bottom" Columns="2" FlowDirection="RightToLeft" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Button Content="Next" Click="OK_Click" />
+            <Button Content="Back" Click="Cancel_Click" />
+        </UniformGrid>
+    </DockPanel>
+  
+</Window>

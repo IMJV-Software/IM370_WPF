@@ -1,0 +1,93 @@
+﻿<UserControl x:Class="MitLib.UserControls.UCPackagePageViews.CassetteInfoPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserControls.UCPackagePageViews"
+             xmlns:mitctrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding CmdOnPageLoad}"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style TargetType="mitctrl:DecimalTextBox" BasedOn="{StaticResource {x:Type mitctrl:DecimalTextBox}}">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style TargetType="mitctrl:IntegerTextBox" BasedOn="{StaticResource {x:Type mitctrl:IntegerTextBox}}">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <GroupBox Header="{Binding GroupHeader}" Style="{StaticResource MiTScrollableGBStyle}" Visibility="{Binding IsLoaderUnloaderVisible, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <GroupBox Header="Cassette Setting" Grid.Column="0" Grid.Row="0" IsEnabled="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsDeviceInfoEditable}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Column="0" Grid.Row="0" Text="Loader/Unloader Cassette Name" />
+                            <TextBlock Grid.Column="0" Grid.Row="1" Text="No Of Loader Slots" />
+                            <TextBlock Grid.Column="0" Grid.Row="2" Text="Loader Slot Pitch(mm)" />
+                            <TextBlock Grid.Column="0" Grid.Row="3" Text="Loader Start From Top" />
+                            <TextBlock Grid.Column="0" Grid.Row="4" Text="No Of Unloader Slots" />
+                            <TextBlock Grid.Column="0" Grid.Row="5" Text="Unloader Slot Pitch(mm)" />
+                            <TextBlock Grid.Column="0" Grid.Row="6" Text="Unloader Start From Top" />
+                            <ComboBox Grid.Column="2" ItemsSource="{Binding CassetteNameList}" SelectedItem="{Binding SelectedCassetteName}" />
+                            <TextBox Grid.Row="1"  Grid.Column="1" Text="{Binding NoOfLoaderSlots}" IsEnabled="{Binding IsEnableData}" />
+                            <mitctrl:DecimalTextBox Grid.Row="2"  Grid.Column="1" Number="{Binding LoaderSlotPitch}" IsEnabled="{Binding IsEnableData}" />
+                            <ComboBox Grid.Row="3" Grid.Column="1" IsEnabled="{Binding IsEnableData}" Width="Auto" ItemsSource="{Binding LoaderStartFromTopList}" Text="{Binding SelectedLoaderOrientation}" behavior:ComboboxWidthToMaxItemBehavior.ComboboxWidthToMaxItem="False" />
+                            <TextBox Grid.Row="4"  Grid.Column="1" Text="{Binding NoOfUnloaderSlots}" IsEnabled="{Binding IsEnableData}" />
+                            <mitctrl:DecimalTextBox Grid.Row="5"  Grid.Column="1" Number="{Binding UnloaderSlotPitch}" IsEnabled="{Binding IsEnableData}" />
+                            <ComboBox Grid.Row="6" Grid.Column="1" IsEnabled="{Binding IsEnableData}" Width="Auto" ItemsSource="{Binding UnloaderStartFromTopList}" Text="{Binding SelectedUnloaderOrientation}" behavior:ComboboxWidthToMaxItemBehavior.ComboboxWidthToMaxItem="False" />
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+                <Grid Grid.Column="1" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                </Grid>
+                <UniformGrid  Grid.Column="3" VerticalAlignment="Bottom" Columns="1">
+                    <Button Content="Undo" Command="{Binding cmdUndo}" Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsDeviceInfoEditable, Converter={StaticResource BoolToVis}}" />
+                    <Button Content="Save" Command="{Binding cmdSave}" Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsDeviceInfoEditable, Converter={StaticResource BoolToVis}}" />
+                    <Button Content="Exit" Command="{Binding cmdExit}" Visibility="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.IsRecipeModule, Converter={StaticResource BoolToVis}}" />
+                </UniformGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

@@ -1,0 +1,104 @@
+﻿<UserControl x:Class="MitLib.Modules.SetupComm.Views.SetupCommView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:ViewModels="clr-namespace:MitLib.Modules.SetupComm.ViewModels"
+             xmlns:inf="clr-namespace:MitLib.Modules.SetupComm"
+             xmlns:mitCtrl="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+             xmlns:converter="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding CmdLoad}"
+             behavior:ElementLoadUnloadBehavior.UnLoadedCommand="{Binding CmdUnload}"
+             mc:Ignorable="d"
+             d:DesignHeight="400" d:DesignWidth="1300">
+    <UserControl.Resources>
+        <converter:NotConverter x:Key="InvertBooleanConverter" />
+        <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+            <Setter Property="Width" Value="105" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Visibility="{Binding isaccessright, Converter={StaticResource BoolToVis}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel x:Name="SettingPanel" Grid.Row="0" Orientation="Horizontal"  HorizontalAlignment="Left">
+            <GroupBox Header="Comm Port Setting">
+                <StackPanel>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition />
+                            <RowDefinition />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Comm Port:" />
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="Baud Rate:" />
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="Data Bits:" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Parity:" />
+                        <TextBlock Grid.Row="1" Grid.Column="2" Text="Stop Bits:" />
+                        <TextBlock Grid.Row="1" Grid.Column="4" Text="Flow Control:" />
+                        <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding CommPortCollection}" SelectedItem="{Binding SelectedCommPort}" />
+                        <ComboBox Grid.Row="0" Grid.Column="3" ItemsSource="{Binding BaudRateCollection}" SelectedItem="{Binding SelectedBaudRate}" />
+                        <ComboBox Grid.Row="0" Grid.Column="5" ItemsSource="{Binding DataBitsCollection}" SelectedItem="{Binding SelectedDataBits}" />
+                        <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding ParityCollection}" SelectedItem="{Binding SelectedParity}" />
+                        <ComboBox Grid.Row="1" Grid.Column="3" ItemsSource="{Binding StopBitsCollection}" SelectedItem="{Binding SelectedStopBits}" HorizontalAlignment="Stretch" />
+                        <ComboBox Grid.Row="1" Grid.Column="5" ItemsSource="{Binding FlowControlCollection}" SelectedItem="{Binding SelectedFlowControl}" />
+                    </Grid>
+                    <UniformGrid Columns="3" HorizontalAlignment="Left">
+                        <!--<mitCtrl:ButtonWithImg Content="Open Com" Command="{Binding CmdOpenCom}" IsEnabled="{Binding IsOpen, Converter={StaticResource InvertBooleanConverter}}" ImageSource="{StaticResource COMConnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Close Com" Command="{Binding CmdCloseCom}" IsEnabled="{Binding IsOpen}" ImageSource="{StaticResource COMDisconnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Com Send" Command="{Binding CmdComSend}" IsEnabled="{Binding IsOpen}" ImageSource="{StaticResource SendDataIcon}" />-->
+                        <mitCtrl:ButtonWithImg Content="Open Com" Command="{Binding CmdOpenCom}" ImageSource="{StaticResource COMConnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Close Com" Command="{Binding CmdCloseCom}" ImageSource="{StaticResource COMDisconnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Com Send" Command="{Binding CmdComSend}" ImageSource="{StaticResource SendDataIcon}" />
+                    </UniformGrid>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Header="Socket Setting">
+                <StackPanel VerticalAlignment="Stretch">
+                    <StackPanel Orientation="Horizontal">
+                        <UniformGrid Rows="2">
+                            <TextBlock Text="IP Address:" />
+                            <TextBlock Text="Port Number:" />
+                        </UniformGrid>
+                        <UniformGrid Rows="2">
+                            <TextBox Text="{Binding IPAddress}" />
+                            <TextBox Text="{Binding PortNumber}" />
+                        </UniformGrid>
+                    </StackPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" VerticalAlignment="Bottom">
+                        <!--<mitCtrl:ButtonWithImg Content="Connect Port" Command="{Binding CmdConnectTCP}" IsEnabled="{Binding IsConnected, Converter={StaticResource InvertBooleanConverter}}" ImageSource="{StaticResource TCPConnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Disconnect Port" Command="{Binding CmdDisconnectTCP}" IsEnabled="{Binding IsConnected}" ImageSource="{StaticResource TCPDisconnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Send Packet" Command="{Binding CmdSendPacket}" IsEnabled="{Binding IsConnected}" ImageSource="{StaticResource SendDataIcon}" />-->
+                        <mitCtrl:ButtonWithImg Content="Connect Port" Command="{Binding CmdConnectTCP}" ImageSource="{StaticResource TCPConnectIcon}" />
+                        <mitCtrl:ButtonWithImg Width="135" Content="Disconnect Port" Command="{Binding CmdDisconnectTCP}" ImageSource="{StaticResource TCPDisconnectIcon}" />
+                        <mitCtrl:ButtonWithImg Content="Send Packet" Command="{Binding CmdSendPacket}" ImageSource="{StaticResource SendDataIcon}" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+        <GroupBox Grid.Row="1" Header="Message" Width="{Binding ElementName=SettingPanel, Path=ActualWidth}"  HorizontalAlignment="Left">
+            <StackPanel>
+                <DockPanel HorizontalAlignment="Stretch">
+                    <TextBlock Text="Send:" />
+                    <TextBox Text="{Binding SendMessage}" HorizontalAlignment="Stretch" Width="Auto" />
+                </DockPanel>
+                <TextBlock Text="Received:" />
+                <TextBox Text="{Binding ReceivedMessage}" HorizontalAlignment="Stretch" Width="Auto" Height="90" />
+            </StackPanel>
+        </GroupBox>
+        <GroupBox Grid.Row="2" Header="Maintenance Message" Width="{Binding ElementName=SettingPanel, Path=ActualWidth}"  HorizontalAlignment="Left">
+            <TextBox Text="{Binding MaintenanceMessage}" HorizontalAlignment="Stretch" Width="Auto" Style="{StaticResource MiTMessageTxtBoxStyle}" />
+        </GroupBox>
+    </Grid>
+</UserControl>

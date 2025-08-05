@@ -1,0 +1,26 @@
+﻿<UserControl x:Class="MitLib.Modules.Jobs.Views.JobsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:inf="clr-namespace:MitLib.Modules.Jobs;assembly=MitLib.Modules.Jobs"
+             xmlns:inf1="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:viewModels="clr-namespace:MitLib.Modules.Jobs.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="850" d:DesignHeight ="500 ">
+    <Grid Background="{StaticResource GlobalPageBackground}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ContentControl Grid.Column="1"
+                        Name="JobsLotsControlRegion"
+                        prism:RegionManager.RegionName="{x:Static inf:JobsRegionNames.JobsLotsControlRegion}">
+        </ContentControl>
+        <ContentControl Grid.Column="0"
+                        Name="JobsRecipeRegion"
+                        prism:RegionManager.RegionName="{x:Static inf1:RegionNames.JobsRecipeRegion}">
+        </ContentControl>
+    </Grid>
+</UserControl>

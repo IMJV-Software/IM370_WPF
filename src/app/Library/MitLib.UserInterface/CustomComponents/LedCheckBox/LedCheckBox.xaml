@@ -1,0 +1,105 @@
+﻿<UserControl x:Class="MitLib.UserInterface.CustomComponents.UIComponents.LedCheckBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.UserInterface.CustomComponents.UIComponents"
+             xmlns:custctrl="clr-namespace:MitLib.UserInterface.CustomControls"
+             mc:Ignorable="d"
+             d:DesignHeight="100" d:DesignWidth="300">
+    <UserControl.Resources>
+        <ResourceDictionary Source="LedCheckBoxResourceLibrary.xaml" />
+        <!--<Style TargetType="local:LedControl">
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="Black" />
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="local:LedControl">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+
+                            <Grid Background="Transparent" Name="grd"
+                            Margin="{TemplateBinding Padding}"
+                            VerticalAlignment="Stretch"
+                            Width="{Binding Path=ActualHeight, Mode=OneWay, RelativeSource={RelativeSource Self}}">
+
+                                <Ellipse x:Name="LedBorder"
+                                    Fill="{TemplateBinding Background}"
+                                    Stroke="{TemplateBinding BorderBrush}"
+                                    StrokeThickness="2"
+                                    Stretch="Uniform" />
+
+                                <Ellipse x:Name="CenterGlow" Stretch="Uniform">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush>
+                                            <GradientStop Color="White" Offset="-0.25" />
+                                            <GradientStop Color="Transparent" Offset="0.91" />
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+
+                                <Ellipse x:Name="CornerLight" Stretch="Uniform" Margin="2">
+                                    <Ellipse.Fill>
+                                        <RadialGradientBrush Center="0.15 0.15" RadiusX="0.5" RadiusY="0.5">
+                                            <GradientStop Color="White" Offset="0" />
+                                            <GradientStop Color="Transparent" Offset="1" />
+                                        </RadialGradientBrush>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
+
+                            <ContentPresenter x:Name="content" Grid.Column="1" Margin="4,0,0,0"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            RecognizesAccessKey="True" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="true">
+                                <Setter TargetName="LedBorder" Property="Fill" Value="{Binding Path=OnColor, RelativeSource={RelativeSource TemplatedParent}}" />
+                                --><!--<Setter TargetName="content" Property="TextElement.Foreground" Value="{Binding Path=OnColor, RelativeSource={RelativeSource TemplatedParent}}" />--><!--
+                            </Trigger>
+
+                            <Trigger Property="IsChecked" Value="false">
+                                <Setter TargetName="LedBorder" Property="Fill" Value="{Binding Path=OffColor, RelativeSource={RelativeSource TemplatedParent}}" />
+                                --><!--<Setter TargetName="content" Property="TextElement.Foreground" Value="{Binding Path=OffColor, RelativeSource={RelativeSource TemplatedParent}}" />--><!--
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter TargetName="CenterGlow" Property="Fill">
+                                    <Setter.Value>
+                                        <RadialGradientBrush Opacity="1">
+                                            <GradientStop Color="Transparent" Offset="-0.5" />
+                                            <GradientStop Color="#888" Offset="1" />
+                                        </RadialGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                                <Setter TargetName="content" Property="TextElement.Foreground" Value="#888" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>-->
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <custctrl:LedControl Grid.Column="0" IsEnabled="False"
+                          Style="{Binding Path=CheckBoxStyle, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}, Converter={StaticResource IntToStyleConverter}, FallbackValue={StaticResource EclipseLEDCheckBox}}"
+                          Height="{Binding Path=CheckBoxLedHeight, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          OffColor="{Binding Path=CheckBoxOffColor, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          OnColor="{Binding Path=CheckBoxOnColor, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          IsChecked="{Binding Path=CheckBoxIsChecked, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          Visibility="{Binding Path=CheckBoxVisible,Converter={StaticResource BoolToVis},RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          ToolTipContent="{Binding Path=CheckBoxToolTipContent, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          Background="{Binding Path=CheckBoxBackGround, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}"
+                          VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+        <Label Grid.Column="1" Content="{Binding Path=CheckBoxContent, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" />
+    </Grid>
+</UserControl>

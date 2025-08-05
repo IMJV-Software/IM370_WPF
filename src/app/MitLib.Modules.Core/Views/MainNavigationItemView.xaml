@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="MitLib.Modules.Core.Views.MainNavigationItemView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             x:Name="userControl"
+             xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:ei="http://schemas.microsoft.com/expression/2010/interactions"
+             mc:Ignorable="d">
+    <Border x:Name="grid" Width="100" CornerRadius="15">
+        <RadioButton x:Name="NavigationBtn" IsEnabled="{Binding isenabled}"
+                     IsChecked="{Binding ischecked}"
+                     Command="{Binding ShowMainViewCommand}"
+                Style="{StaticResource MiTNavigationBtnStyle}">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="Checked" SourceName="NavigationBtn">
+                    <ei:ChangePropertyAction TargetName="grid" PropertyName="Background" Value="{StaticResource NavigationCheckedBackground}" />
+                </i:EventTrigger>
+                <i:EventTrigger EventName="Unchecked" SourceName="NavigationBtn">
+                    <ei:ChangePropertyAction TargetName="grid" PropertyName="Background">
+                        <ei:ChangePropertyAction.Value>
+                            <SolidColorBrush Color="Transparent" />
+                        </ei:ChangePropertyAction.Value>
+                    </ei:ChangePropertyAction>
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+            <RadioButton.Template>
+                <ControlTemplate>
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Home" Style="{StaticResource MiTNavigationBtnTxtStyle}" />
+                        <Border Width="50" Height="50">
+                            <Image Width="50" Height="50" Source="{StaticResource MenuHomeImage}" x:Name="imageHelp" />
+                        </Border>
+                        <Border Width="50" Height="50">
+                            <Border.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,0.8">
+                                    <GradientStop Offset="0" Color="Black" />
+                                    <GradientStop Offset="0.6" Color="Transparent" />
+                                </LinearGradientBrush>
+                            </Border.OpacityMask>
+                            <Border.Background>
+                                <VisualBrush Visual="{Binding ElementName=imageHelp}">
+                                    <VisualBrush.Transform>
+                                        <ScaleTransform ScaleX="1" ScaleY="-1" CenterX="25" CenterY="25" />
+                                    </VisualBrush.Transform>
+                                </VisualBrush>
+                            </Border.Background>
+                        </Border>
+                    </StackPanel>
+                </ControlTemplate>
+            </RadioButton.Template>
+        </RadioButton>
+    </Border>
+</UserControl>

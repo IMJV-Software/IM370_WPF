@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="MitLib.Modules.Recipes.Views.RecipeMgmtView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:e="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:converters="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:infbehaviors="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             mc:Ignorable="d"
+             xmlns:behavior="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             behavior:ElementLoadUnloadBehavior.LoadedCommand="{Binding cmdLoadPage}"
+             d:DesignHeight="500" d:DesignWidth="850">
+    <UserControl.Resources>
+        <converters:SelectionStatusConverter x:Key="RecipeStatusConverter" />
+    </UserControl.Resources>
+    <GroupBox Header="Recipes">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width ="Auto" />
+            </Grid.ColumnDefinitions>
+            <UniformGrid Name="uniformGrid1" Margin="14,0,6,116" Grid.Column="1" FlowDirection="LeftToRight" Columns="1" HorizontalAlignment="Center" VerticalAlignment="Bottom" Height="350">
+                <Button Content="Sync" Command="{Binding cmdSync}" Visibility="{Binding IsVisibleSyncBtn, Converter={StaticResource BoolToVis}}" />
+                <Button Content="Add" Command="{Binding cmdAdd}" />
+                <Button Content="Edit" Command="{Binding cmdEdit}" />
+                <Button Content="Copy" Command="{Binding cmdCopy}" />
+                <Button Content="Delete" Command="{Binding cmdDelete}" />
+            </UniformGrid>
+            <!--AutoGeneratingColumn="DG1_AutoGeneratingColumn"  For hiding column purpose, use new DataGridAttributedColumnHeaderBehavior to achieve it-->
+            <!--SelectedItem="{Binding SelectRecipe}" Use Index Instead-->
+            <DataGrid x:Name="RecipeDataGrid" ItemsSource="{Binding RecipeList}"
+                          SelectedValuePath="RecipeName"
+                          SelectedValue="{Binding SelectedRecipeName, Mode=TwoWay}"
+                          FrozenColumnCount="2"
+                          AutoGenerateColumns="True">
+                <e:Interaction.Behaviors>
+                    <infbehaviors:DataGridAttributedColumnHeaderBehavior />
+                </e:Interaction.Behaviors>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding SelectionStatus, Converter={StaticResource RecipeStatusConverter}}"
+                                           Height="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Height}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </GroupBox>
+</UserControl>

@@ -1,0 +1,119 @@
+﻿<UserControl x:Class="MitLib.Modules.Reports.Views.LotReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:e="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:behaviors="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:System="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="850">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0">
+            <GroupBox DockPanel.Dock="Left" Header="{Binding LGSearchOption}" VerticalAlignment="Stretch" Style="{StaticResource MiTScrollableGBStyle}" HorizontalAlignment="Stretch">
+                <StackPanel>
+                    <UniformGrid x:Name="SearchOptionRadioButtonGroup" Columns="4">
+                        <RadioButton x:Name="AllRB" Content="{Binding LGAll}" IsChecked="True" Command="{Binding cmdSelectAllLot}"/>
+                        <RadioButton x:Name="ByNumberRB" Content="{Binding LGByLotNumber}" IsChecked="False" Command="{Binding cmdSelectByLot}"/>
+                        <RadioButton x:Name="ByDateRB" Content="{Binding LGByDate}" IsChecked="False" Command="{Binding cmdSelectByDate}"/>
+                        <RadioButton x:Name="ByRecipeRB" Content="{Binding LGByRecipeName}" IsChecked="False" Command="{Binding cmdSelectByRecipe}"/>
+                    </UniformGrid>
+                    <ContentControl>
+                        <ContentControl.Style>
+                            <Style TargetType="ContentControl">
+                                <Style.Resources>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}">
+                                        <Setter Property="VerticalAlignment" Value="Center"/>
+                                        <Setter Property="Margin" Value="5"/>
+                                    </Style>
+                                </Style.Resources>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ElementName=ByNumberRB, Path=IsChecked}" Value="True">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding LGLotName}"/>
+                                                        <ComboBox ItemsSource="{Binding LotList}" SelectedItem="{Binding LotNumber}" IsEditable="True" StaysOpenOnEdit="True"/>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ElementName=ByDateRB, Path=IsChecked}" Value="True">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate>
+                                                    <UniformGrid Columns="2">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding LGStartDate}"/>
+                                                            <DatePicker SelectedDate ="{Binding StartDate}"/>
+                                                        </StackPanel>
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding LGEndDate}"/>
+                                                            <DatePicker SelectedDate="{Binding EndDate}"/>
+                                                        </StackPanel>
+                                                    </UniformGrid>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding ElementName=ByRecipeRB, Path=IsChecked}" Value="True">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding LGRecipeName}"/>
+                                                        <ComboBox ItemsSource="{Binding RecipeList}" SelectedItem="{Binding RecipeName}" IsEditable="True" StaysOpenOnEdit="True"/>
+                                                    </StackPanel>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ContentControl.Style>
+                    </ContentControl>
+                </StackPanel>
+            </GroupBox>
+            <UniformGrid DockPanel.Dock="Left" Rows="1" Columns="3" Width="Auto" VerticalAlignment="Top">
+                <Button Content="{Binding LGCombineLotView}" Command="{Binding cmdViewCombineLot}"/>
+                <Button Content="{Binding LGView}" Command="{Binding cmdViewLot}"/>
+                <Button Content="{Binding LGDelete}" Command="{Binding cmdDeleteLot}"/>
+            </UniformGrid>
+        </DockPanel>
+        <GroupBox Grid.Row="1" Margin="3,17,3,3" VerticalAlignment="Stretch">
+            <DataGrid x:Name="lotDataGrid" ItemsSource="{Binding UpdateLotList}"
+                         FrozenColumnCount="1" CanUserSortColumns="True" SelectionMode="Extended">
+                <DataGrid.Resources>
+                    <behaviors:BindingProxy x:Key="DataContextProxy" Data="{Binding}"/>
+                </DataGrid.Resources>
+                <e:Interaction.Behaviors>
+                    <behaviors:MultiSelectBehavior SelectedItems="{Binding SelectedLotItems,Mode=TwoWay}"/>
+                </e:Interaction.Behaviors>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="32">
+                        <DataGridTemplateColumn.Header>
+                            <CheckBox Margin="-2,0" IsChecked="{Binding Data.IsSelectAll, Source={StaticResource DataContextProxy}}" Command="{Binding Data.CmdBatchSet, Source={StaticResource DataContextProxy}}"/>
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding Path=IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Lot Number" Width="*" Binding="{Binding Path=LotNumber}"/>
+                    <DataGridTextColumn Header="Recipe Name" Width="*" Binding="{Binding Path=RecipeName}"/>
+                    <!--<DataGridTextColumn Header="Start Lot Time" Width="190" Binding="{Binding Path=StartLotTime}"/>-->
+                    <!--<DataGridTextColumn Header="End Lot Time" Width="190" Binding="{Binding Path=EndLotTime}"/>-->
+                    <DataGridTextColumn Header="StartLot Time" Width="210" Binding="{Binding Path=DateTimeStartLot, StringFormat=\{0:dd/MM/yyyy hh:mm:ss tt\}}"/>
+                    <DataGridTextColumn Header="End Lot Time" Width="210" Binding="{Binding Path=DateTimeEndLot, StringFormat=\{0:dd/MM/yyyy hh:mm:ss tt\}}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</UserControl>

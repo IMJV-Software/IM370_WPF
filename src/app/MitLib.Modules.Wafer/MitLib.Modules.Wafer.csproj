@@ -1,0 +1,254 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{992B1C0D-F3E7-4125-A894-0A436756960F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MitLib.Modules.Wafer</RootNamespace>
+    <AssemblyName>MitLib.Modules.Wafer</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FlatBuffers">
+      <HintPath>..\..\..\thirdparty\libs\flatbuffers\FlatBuffers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Expression.Interactions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Expression.Interactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism.MefExtensions">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.MefExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation">
+      <HintPath>..\..\..\thirdparty\libs\prism\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity">
+      <HintPath>..\..\..\thirdparty\libs\prism\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="WriteableBitmapEx.Wpf, Version=1.6.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\thirdparty\libs\WriteableBitmapEx\net40\WriteableBitmapEx.Wpf.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BitMapSourceClass\RGB32BitmapSource.cs" />
+    <Compile Include="Converter\MapOrientationConverter.cs" />
+    <Compile Include="Data\Enums.cs" />
+    <Compile Include="Data\UltBinFbDTO.cs" />
+    <Compile Include="Data\ULTInspectionEnums.cs" />
+    <Compile Include="Data\WaferInfoFbDTO.cs" />
+    <Compile Include="Data\ULTMapDrawingInfo.cs" />
+    <Compile Include="Data\ULTMapInfo.cs" />
+    <Compile Include="Data\ULTModule.cs" />
+    <Compile Include="Data\ULTRejectCode.cs" />
+    <Compile Include="Data\WafeMapEntities.cs" />
+    <Compile Include="Delegates\NotifyDelegates.cs" />
+    <Compile Include="Helpers\ULTMapDataHelper.cs" />
+    <Compile Include="Helpers\ULTMapDrawingHelper.cs" />
+    <Compile Include="Helpers\ULTWaferMapDataHelper.cs" />
+    <Compile Include="Helpers\ViewModelCommon.cs" />
+    <Compile Include="Helpers\WaferMapDataHelper.cs" />
+    <Compile Include="Helpers\WaferMapDrawingHelper.cs" />
+    <Compile Include="Helpers\WaferMapInfoHelper.cs" />
+    <Compile Include="Interfaces\IULTWaferMapManager.cs" />
+    <Compile Include="Interfaces\IULTWaferMapService.cs" />
+    <Compile Include="Interfaces\IWaferMapManager.cs" />
+    <Compile Include="Interfaces\IWaferMapService.cs" />
+    <Compile Include="MapManager\ULTWaferMapManager.cs" />
+    <Compile Include="MapManager\WaferMapManager.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Service\ULTFbMapService.cs" />
+    <Compile Include="Service\WaferMapService.cs" />
+    <Compile Include="ViewModels\RealTimeULTBinCodeViewModel.cs" />
+    <Compile Include="ViewModels\MapViewerButtonViewModel.cs" />
+    <Compile Include="ViewModels\BinCodeColorViewModel.cs" />
+    <Compile Include="ViewModels\DataLogWaferMapViewModel.cs" />
+    <Compile Include="ViewModels\RecipeWaferMapViewModel.cs" />
+    <Compile Include="ViewModels\ULTMapBatchConversionViewModel.cs" />
+    <Compile Include="ViewModels\ULTWaferMapViewModel.cs" />
+    <Compile Include="ViewModels\WaferMapViewModel.cs" />
+    <Compile Include="Views\BinCodeColorView.xaml.cs">
+      <DependentUpon>BinCodeColorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RealTimeULTBinCodeView.xaml.cs">
+      <DependentUpon>RealTimeULTBinCodeView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ULTMapBatchConversionView.xaml.cs">
+      <DependentUpon>ULTMapBatchConversionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MapViewerButtonView.xaml.cs">
+      <DependentUpon>MapViewerButtonView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PromptChangeBinCodeWindow.xaml.cs">
+      <DependentUpon>PromptChangeBinCodeWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DataLogWaferMapView.xaml.cs">
+      <DependentUpon>DataLogWaferMapView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\RecipeWaferMapView.xaml.cs">
+      <DependentUpon>RecipeWaferMapView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ULTWaferMapView.xaml.cs">
+      <DependentUpon>ULTWaferMapView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\WaferMapView.xaml.cs">
+      <DependentUpon>WaferMapView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="WaferModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="WaferRegionNames.cs" />
+    <Compile Include="WaferSubRegionModule.cs" />
+    <Compile Include="WaferSubRegionNames.cs" />
+    <Compile Include="WaferSubViewModule.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\GlobalSingleton\GlobalSingleton.csproj">
+      <Project>{94F286C2-634C-4614-80D1-FF5C94AF30B0}</Project>
+      <Name>GlobalSingleton</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MItLib.Components\MitLib.Components.csproj">
+      <Project>{93d97857-218b-4933-aee6-021b34340eb1}</Project>
+      <Name>MitLib.Components</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.InfrastructureModules\MitLib.InfrastructureModules.csproj">
+      <Project>{3564ad68-3aa4-4a63-b22e-71707b5487ce}</Project>
+      <Name>MitLib.InfrastructureModules</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Infrastructure\MitLib.Infrastructure.csproj">
+      <Project>{a4cd2755-5840-4446-b0a0-04093603481e}</Project>
+      <Name>MitLib.Infrastructure</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.UserInterface\MitLib.UserInterface.csproj">
+      <Project>{7180da66-65c3-436b-ab9f-8614c69e21e5}</Project>
+      <Name>MitLib.UserInterface</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\MitLib.Utility\MitLib.Utility.csproj">
+      <Project>{df1e3c11-4a6c-4fdc-916c-e7ba59bbe835}</Project>
+      <Name>MitLib.Utility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Library\UserControls\MitLib.UserControls.UCWaferTable\MitLib.UserControls.UCWaferTable.csproj">
+      <Project>{ab3fb6b3-9e19-4151-8e21-18794d14cd36}</Project>
+      <Name>MitLib.UserControls.UCWaferTable</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MItLib.Modules.UserAccount\MItLib.Modules.UserAccount.csproj">
+      <Project>{F04BEC67-AB37-4113-9DAC-09A396A14853}</Project>
+      <Name>MItLib.Modules.UserAccount</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MitLib.Modules.WaferMap\MitLib.Modules.WaferMap.csproj">
+      <Project>{FE08BA98-A1B5-4D61-A062-F557B98BEE62}</Project>
+      <Name>MitLib.Modules.WaferMap</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\BinCodeColorView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\RealTimeULTBinCodeView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ULTMapBatchConversionView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\MapViewerButtonView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\PromptChangeBinCodeWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DataLogWaferMapView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\RecipeWaferMapView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ULTWaferMapView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\WaferMapView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>PublicSettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

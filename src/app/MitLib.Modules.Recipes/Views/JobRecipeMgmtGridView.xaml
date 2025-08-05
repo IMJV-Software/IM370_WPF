@@ -1,0 +1,46 @@
+﻿<UserControl x:Class="MitLib.Modules.Recipes.Views.JobRecipeMgmtGridView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:converters="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:e="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:infbehaviors="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:behavior ="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:behavior1="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             mc:Ignorable="d"
+             d:DesignHeight="400" d:DesignWidth="600">
+    <UserControl.Resources>
+        <converters:SelectionStatusConverter x:Key="RecipeStatusConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <GroupBox Header="{Binding LGRecipes}" VerticalAlignment="Stretch">
+            <Grid>
+                <!--behavior1:DataGridRowSelector.ClickToSelect ="True" Jannex Remove, Use SelectedPathValue-->
+                <!--behavior1:DataGridRowSelector.SelectedRow="{Binding SelectedRow, Mode=OneWayToSource}"-->
+                <DataGrid Name="jobgrid"
+                          FrozenColumnCount="2"
+                          AutoGenerateColumns="True"
+                          ItemsSource="{Binding RecipeList}"
+                          SelectedValuePath="RecipeName"
+                          SelectedValue="{Binding SelectedRecipeName, Mode=TwoWay}"
+                          AutoGeneratingColumn="DG1_AutoGeneratingColumn"
+                          MouseDoubleClick="jobgrid_MouseDoubleClick">
+                    <e:Interaction.Behaviors>
+                        <infbehaviors:DataGridAttributedColumnHeaderBehavior/>
+                    </e:Interaction.Behaviors>
+                    <!--SelectedItem="{Binding CurrentSelectRecipeItem}"-->
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding SelectionStatus, Converter={StaticResource RecipeStatusConverter}}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

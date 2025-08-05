@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="MitLib.Modules.SecsGem.Views.SecsGemStateView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:local1="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             xmlns:data="clr-namespace:MitLib.Modules.SecsGem.Data"
+             mc:Ignorable="d" Background="{StaticResource GlobalPageBackground}">
+    <UserControl.Resources>
+        <local:EnumDisplayer Type="{x:Type data:SGControlStateEnum}" x:Key="SGControlStateEnumDisplayer" />
+        <local:EnumDisplayer Type="{x:Type data:SGLinkStateEnum}" x:Key="SGLinkStateEnumDisplayer" />
+        <local:EnumDisplayer Type="{x:Type data:SGSpoolStateEnum}" x:Key="SGSpoolStateEnumDisplayer" />
+        <local:EnumDisplayer Type="{x:Type data:SGE10StateEnum}" x:Key="SGE10StateEnumDisplayer" />
+        <local:EnumDisplayer Type="{x:Type data:SGHandlerLinkStateEnum}" x:Key="SGHandlerLinkStateEnumDisplayer" />
+        <local:EnumDisplayer Type="{x:Type data:SGMainModeEnum}" x:Key="SGMainModeStateEnumDisplayer" />
+        <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Visibility="{Binding IsPageExpanded, Converter={StaticResource BoolToVis}}">
+        <!--<Expander Header=""
+                  Visibility="{Binding IsPageExpanded, Converter={StaticResource BoolToVis}}"
+                  local1:ExpanderAttachedProperties.HideExpanderArrow="True"
+                  BorderThickness="2"
+                  BorderBrush="WhiteSmoke"
+                  ExpandDirection="Down"
+                  IsEnabled="false"
+                  IsExpanded="{Binding IsPageExpanded}"
+                  Foreground="Blue">-->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="1.7*" />
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <GroupBox Grid.Column="0" FontSize="18"
+                          Header="Control">
+                    <Label
+                        Content="{Binding ControlState,
+                           Converter={StaticResource SGControlStateEnumDisplayer}}"
+                        Foreground="{Binding ControlStateColor}" />
+                </GroupBox>
+            <GroupBox Grid.Column="1" FontSize="18"
+                          Header="Link">
+                    <Label
+                        Content="{Binding LinkState,
+                           Converter ={StaticResource SGLinkStateEnumDisplayer}}"
+                        Foreground="{Binding LinkStateColor}" />
+                </GroupBox>
+            <GroupBox Grid.Column="2" FontSize="18"
+                          Header="Spool">
+                    <Label
+                        Content="{Binding SpoolState,
+                           Converter={StaticResource SGSpoolStateEnumDisplayer}}"
+                        Foreground="Green" />
+                </GroupBox>
+            <GroupBox Grid.Column="3" FontSize="18"
+                          Header="E10">
+                    <Label
+                        Content="{Binding E10State,
+                           Converter={StaticResource SGE10StateEnumDisplayer}}"
+                        Foreground="{Binding E10StateColor}" />
+                </GroupBox>
+            <GroupBox Grid.Column="4" FontSize="18"
+                          Header="Mode">
+                    <Label
+                        Content="{Binding MainModeState,
+                           Converter ={StaticResource SGMainModeStateEnumDisplayer}}"
+                        Foreground="{Binding MainModeStateColor}" />
+                </GroupBox>
+            <GroupBox Grid.Column="5" FontSize="18"
+                          Header="Handler">
+                    <Label
+                        Content="{Binding HandlerLinkState,
+                           Converter ={StaticResource SGHandlerLinkStateEnumDisplayer}}"
+                        Foreground="{Binding HandlerLinkStateColor}" />
+                </GroupBox>
+            </Grid>
+        <!--</Expander>-->
+    </Grid>
+</UserControl>

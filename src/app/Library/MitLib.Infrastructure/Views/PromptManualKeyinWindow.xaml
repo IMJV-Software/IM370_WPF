@@ -1,0 +1,39 @@
+﻿<Window x:Class="MitLib.Infrastructure.Views.PromptManualKeyinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        Title="Manual Key in ID"
+        mc:Ignorable="d"
+        d:DesignHeight="200" d:DesignWidth="400"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        Style="{StaticResource MiTPopUpWindowStyle}"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style TargetType="Label" BasedOn="{StaticResource MiTDynamicTxtStyle}">
+            <Setter Property="Margin" Value="15,0,0,0" />
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0.2*" />
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="0.2*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Label x:Name ="LabelName"  Grid.Row ="0" Grid.Column="1" VerticalAlignment="Center" Content ="{Binding LabelName, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+        <TextBox  Grid.Row ="0" Grid.Column="2" Width="150" VerticalAlignment="Center" Text="{Binding KeyInID, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" />
+        <UniformGrid Grid.Row="2" Grid.ColumnSpan="4" Columns="2" FlowDirection="LeftToRight">
+            <Button Content="OK" Click="OK_Click" />
+            <Button Content="Cancel" Click="Cancel_Click" />
+        </UniformGrid>
+    </Grid>
+</Window>

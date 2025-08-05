@@ -1,0 +1,39 @@
+﻿<UserControl x:Class="MitLib.Modules.Maintenance.Views.MaintenanceIOOutputView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:viewModels="clr-namespace:MitLib.Modules.Maintenance.ViewModels"
+             xmlns:converters="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             xmlns:i="clr-namespace:System.Windows.Interactivity;assembly=System.Windows.Interactivity"
+             xmlns:behavior ="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:behavior1="clr-namespace:MitLib.Components.Behavior;assembly=MitLib.Components"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <converters:IOStatusConverter x:Key="IOStatusConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Expander ExpandDirection="Right" Header="{Binding LGOutputs}" IsExpanded="{Binding IsPageExpanded}" Template="{StaticResource MiTVertiHeaderExpander}">
+            <GroupBox Header="{Binding GroupHeader}"
+                  Margin="1">
+                <Grid>
+                    <DataGrid x:Name="outputDataGrid" ItemsSource="{Binding IOOutputList}" FrozenColumnCount="1"
+                              behavior1:DataGridRowSelector.ClickToSelect ="True"
+                              behavior1:DataGridRowSelector.SelectedRow="{Binding SelectedRow, Mode=OneWayToSource}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Image Source="{Binding OutputStatus, Converter={StaticResource IOStatusConverter}}" Margin="{DynamicResource GlobalMargin}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Output Name" Width="Auto" Binding="{Binding Path=OutputName}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </GroupBox>
+        </Expander>
+    </Grid>
+</UserControl>

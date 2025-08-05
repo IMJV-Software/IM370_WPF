@@ -1,0 +1,637 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A4CD2755-5840-4446-B0A0-04093603481E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MitLib.Infrastructure</RootNamespace>
+    <AssemblyName>MitLib.Infrastructure</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <RegisterForComInterop>false</RegisterForComInterop>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FlatBuffers">
+      <HintPath>..\..\..\..\thirdparty\libs\flatbuffers\FlatBuffers.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\..\thirdparty\libs\log4net\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism">
+      <HintPath>..\..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Prism.MefExtensions">
+      <HintPath>..\..\..\..\thirdparty\libs\prism\Microsoft.Practices.Prism.MefExtensions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\thirdparty\libs\prism\Microsoft.Practices.ServiceLocation.dll</HintPath>
+    </Reference>
+    <Reference Include="OFFICE, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>C:\Windows\assembly\GAC_MSIL\office\15.0.0.0__71e9bce111e9429c\OFFICE.DLL</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Interactivity">
+      <HintPath>..\..\..\..\thirdparty\libs\prism\System.Windows.Interactivity.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.XML" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Attributes\BrushAttribute.cs" />
+    <Compile Include="Behavior\AutoPopulateExportedViewsBehavior.cs" />
+    <Compile Include="Behavior\AutoScrollBehavior.cs" />
+    <Compile Include="Behavior\AutoScrollPlusBehavior.cs" />
+    <Compile Include="Behavior\BindingProxy.cs" />
+    <Compile Include="Behavior\ChangeWebBroswerResourceBehavior.cs" />
+    <Compile Include="Behavior\DataGridAttributedColumnHeaderBehavior.cs" />
+    <Compile Include="Behavior\DatagridBindableColumns.cs" />
+    <Compile Include="Behavior\MultiSelectBehavior.cs" />
+    <Compile Include="Behavior\DisplayStringAttribute.cs" />
+    <Compile Include="Behavior\EnumDisplayer.cs" />
+    <Compile Include="Behavior\EnumMapAttribute.cs" />
+    <Compile Include="Behavior\EnumMapper.cs" />
+    <Compile Include="Behavior\GetScreenSizeBehavior.cs" />
+    <Compile Include="Converters\ArrayConverter.cs" />
+    <Compile Include="Converters\BitVector32ToBool.cs" />
+    <Compile Include="Converters\BoolToStarLengthConverter.cs" />
+    <Compile Include="Converters\MapEditModeConverter.cs" />
+    <Compile Include="Converters\NotConverter.cs" />
+    <Compile Include="Converters\DataBackgoundConverter.cs" />
+    <Compile Include="Converters\EnumStringConverter.cs" />
+    <Compile Include="Converters\GetDictValueConverter.cs" />
+    <Compile Include="Converters\MarginConverter.cs" />
+    <Compile Include="Behavior\ScrollSynchronizer.cs" />
+    <Compile Include="Behavior\ViewDataPiping.cs" />
+    <Compile Include="Behavior\IEnumMapper.cs" />
+    <Compile Include="Behavior\IViewRegionRegistration.cs" />
+    <Compile Include="Behavior\MouseTracker.cs" />
+    <Compile Include="Behavior\MouseTrackerDecorator.cs" />
+    <Compile Include="Behavior\SizeObserver.cs" />
+    <Compile Include="Behavior\ViewExportAttribute.cs" />
+    <Compile Include="Converters\IOStatusConverter.cs" />
+    <Compile Include="Converters\LightColorConverter.cs" />
+    <Compile Include="Converters\NullToVisibilityConverter.cs" />
+    <Compile Include="Converters\RadioButtonCheckedConverter.cs" />
+    <Compile Include="Converters\RectConverter.cs" />
+    <Compile Include="Converters\SelectionStatusConverter.cs" />
+    <Compile Include="Converters\ValueConverterGroup.cs" />
+    <Compile Include="DataBaseTableServices\ClusterWaferService.cs" />
+    <Compile Include="DataBaseTableServices\MotorProfileService.cs" />
+    <Compile Include="DataBaseTableServices\ReelAutoChangerService.cs" />
+    <Compile Include="DataBaseTable\CassetteInfoDto.cs" />
+    <Compile Include="DataBaseTable\ClusterWaferDto.cs" />
+    <Compile Include="DataBaseTable\MotorProfileDto.cs" />
+    <Compile Include="DataBaseTable\ReelAutoChangerDto.cs" />
+    <Compile Include="DataBaseTable\ToolLifeDto.cs" />
+    <Compile Include="DataEnum\AlarmCategory.cs" />
+    <Compile Include="DataEnum\CommanDefEnum.cs" />
+    <Compile Include="DataEnum\DataTypesEnum.cs" />
+    <Compile Include="DataEnum\ShiftMonitor.cs" />
+    <Compile Include="DataEnum\SystemWarningEnum.cs" />
+    <Compile Include="DataEnum\VisionDataEnum.cs" />
+    <Compile Include="Data\ColumnAttribute.cs" />
+    <Compile Include="Data\CommandString.cs" />
+    <Compile Include="Data\DateFormat.cs" />
+    <Compile Include="Data\FolderConstData.cs" />
+    <Compile Include="Data\InterProcessData.cs" />
+    <Compile Include="Data\MatrixRange.cs" />
+    <Compile Include="Data\MessageConstantData.cs" />
+    <Compile Include="Data\RemoteCommandString.cs" />
+    <Compile Include="Data\LampInfo.cs" />
+    <Compile Include="Data\LotMessageInfo.cs" />
+    <Compile Include="Data\LotInfo.cs" />
+    <Compile Include="Data\MessageDisplay.cs" />
+    <Compile Include="Data\Modules.cs" />
+    <Compile Include="DataBaseTable\MotorSubFieldDto.cs" />
+    <Compile Include="Data\MyPoint.cs" />
+    <Compile Include="DataEnum\RunMachineRelated.cs" />
+    <Compile Include="DataEnum\SecurityLevelMode.cs" />
+    <Compile Include="Data\SecurityLevelPageName.cs" />
+    <Compile Include="DataEnum\SelectionStatus.cs" />
+    <Compile Include="Data\StringMessageConstData.cs" />
+    <Compile Include="Enums\SecsgemEnums.cs" />
+    <Compile Include="Enums\EnumerationExtensions.cs" />
+    <Compile Include="Enums\TnRStateEnums.cs" />
+    <Compile Include="Enums\WaferMapEnums.cs" />
+    <Compile Include="Enums\WaferTableStatusEnums.cs" />
+    <Compile Include="Events\ApplicationActionEvent.cs" />
+    <Compile Include="Events\AutoDeleteEvent.cs" />
+    <Compile Include="Events\DatalogEvents.cs" />
+    <Compile Include="Events\InitializationEvents.cs" />
+    <Compile Include="Events\MessageDisplayEvents.cs" />
+    <Compile Include="Events\NavigationEvent.cs" />
+    <Compile Include="Events\PackageEvents.cs" />
+    <Compile Include="Events\ReportEvent.cs" />
+    <Compile Include="Events\GraphEvent.cs" />
+    <Compile Include="Events\MMFDataEvent.cs" />
+    <Compile Include="Events\ReportsEvents.cs" />
+    <Compile Include="Events\SecsGemUpdateEvent.cs" />
+    <Compile Include="Events\SetupEvent.cs" />
+    <Compile Include="Events\UserAccessEvent.cs" />
+    <Compile Include="Factory\PackageHandlerFactory.cs" />
+    <Compile Include="Factory\RaCPackageHandlerFactory.cs" />
+    <Compile Include="Factory\RecipeHandlerFactory.cs" />
+    <Compile Include="Factory\SharedMemServiceFactory.cs" />
+    <Compile Include="Initialization\CustomModuleExportAttribute.cs" />
+    <Compile Include="Initialization\ModuleNameEnum.cs" />
+    <Compile Include="Initialization\ModuleNames.cs" />
+    <Compile Include="Initialization\ServiceInitialization.cs" />
+    <Compile Include="Initialization\ViewInitialization.cs" />
+    <Compile Include="Interfaces\IDataReportService.cs" />
+    <Compile Include="Interfaces\IEventClass.cs" />
+    <Compile Include="Interfaces\IBackupSystemService.cs" />
+    <Compile Include="Interfaces\IExportImportService.cs" />
+    <Compile Include="Interfaces\ILanguageService.cs" />
+    <Compile Include="LanguageTableService\AlarmsLanguageService.cs" />
+    <Compile Include="LanguageTableService\CommonLanguageService.cs" />
+    <Compile Include="LanguageTableService\CommonMessageService.cs" />
+    <Compile Include="LanguageTableService\DatalogLanguageService.cs" />
+    <Compile Include="LanguageTableService\HelpLanguageService.cs" />
+    <Compile Include="LanguageTableService\JobsLanguageService.cs" />
+    <Compile Include="LanguageTableService\LanguageLanguageService.cs" />
+    <Compile Include="LanguageTableService\LanguageSevice.cs" />
+    <Compile Include="LanguageTableService\MaintenanceLanguageService.cs" />
+    <Compile Include="LanguageTableService\MainViewLanguageService.cs" />
+    <Compile Include="LanguageTableService\RecipesLanguageService.cs" />
+    <Compile Include="LanguageTableService\SetupLanguageService.cs" />
+    <Compile Include="LanguageTableService\SetupMessageService.cs" />
+    <Compile Include="LanguageTable\AlarmsLanguageDto.cs" />
+    <Compile Include="LanguageTable\CommonLanguageDto.cs" />
+    <Compile Include="LanguageTable\DatalogLanguageDto.cs" />
+    <Compile Include="LanguageTable\HelpLanguageDto.cs" />
+    <Compile Include="LanguageTable\JobsLanguageDto.cs" />
+    <Compile Include="LanguageTable\LanguageLanguageDto.cs" />
+    <Compile Include="LanguageTable\MaintenanceLanguageDto.cs" />
+    <Compile Include="LanguageTable\MainViewLanguageDto.cs" />
+    <Compile Include="LanguageTable\RecipesLanguageDto.cs" />
+    <Compile Include="LanguageTable\SetupLanguageDto.cs" />
+    <Compile Include="MMFInterfaces\ISharedMemService.cs" />
+    <Compile Include="MMFData\InputStatus.cs" />
+    <Compile Include="MMFData\MotorStatus.cs" />
+    <Compile Include="MMFData\OutputStatus.cs" />
+    <Compile Include="MMFInterfaces\IMMFDataService.cs" />
+    <Compile Include="MMFInterfaces\IMMFService.cs" />
+    <Compile Include="MMFServices\MMFDataService.cs" />
+    <Compile Include="MMFServices\MMFInputService.cs" />
+    <Compile Include="MMFServices\MMFMotorService.cs" />
+    <Compile Include="MMFServices\MMFOutputService.cs" />
+    <Compile Include="MMFServices\SharedMemService.cs" />
+    <Compile Include="Models\ConfigData.cs" />
+    <Compile Include="Models\GUILogData.cs" />
+    <Compile Include="Models\DataReport.cs" />
+    <Compile Include="Models\DataReportCsv.cs" />
+    <Compile Include="Models\DataReportTxt.cs" />
+    <Compile Include="Models\DataReportXml.cs" />
+    <Compile Include="Models\RunTimeData.cs" />
+    <Compile Include="PackageDatas\MotorPosition.cs" />
+    <Compile Include="PackageDatas\MotorSpeed.cs" />
+    <Compile Include="PackageDatas\PackageData.cs" />
+    <Compile Include="PackageDatas\PackageInfo.cs" />
+    <Compile Include="PackageHandlers\IPackageHandler.cs" />
+    <Compile Include="PackageHandlers\PackageHandler.cs" />
+    <Compile Include="PathConfigs\PathConfig.cs" />
+    <Compile Include="PnPStnConfig\ePnPStn.cs" />
+    <Compile Include="PnPStnConfig\eStn.cs" />
+    <Compile Include="PnPStnConfig\PnPConfigFb.cs" />
+    <Compile Include="PnPStnConfig\PnPStnConfig.cs" />
+    <Compile Include="PnPStnConfig\PnPStnConfiguration.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="RaCPackageDatas\RaCPackageData.cs" />
+    <Compile Include="RaCPackageDatas\RaCPackageInfo.cs" />
+    <Compile Include="RaCPackageHandlers\IRaCPackageHandler.cs" />
+    <Compile Include="RaCPackageHandlers\RaCPackageHandler.cs" />
+    <Compile Include="RecipeDatas\RecipeData.cs" />
+    <Compile Include="RecipeHandlers\IRecipeHandler.cs" />
+    <Compile Include="RecipeHandlers\RecipeHandler.cs" />
+    <Compile Include="RmsHandler\IRmsHandler.cs" />
+    <Compile Include="RmsHandler\RmsHandler.cs" />
+    <Compile Include="Services\BackupSystemService.cs" />
+    <Compile Include="Services\DataReportService.cs" />
+    <Compile Include="DataBaseTableServices\MotorSubPosService.cs" />
+    <Compile Include="DataBaseTable\LotInfoDto.cs" />
+    <Compile Include="DataBaseTable\MotorDto.cs" />
+    <Compile Include="DataBaseTable\MotorPositionDto.cs" />
+    <Compile Include="DataBaseTable\MotorSpeedDto.cs" />
+    <Compile Include="Events\LotEvent.cs" />
+    <Compile Include="IniFile\IniConstData.cs" />
+    <Compile Include="DataEnum\IOStatus.cs" />
+    <Compile Include="DataBaseTable\PackageInfoDto.cs" />
+    <Compile Include="Data\DataAdapter.cs" />
+    <Compile Include="DataBaseTable\AlarmDto.cs" />
+    <Compile Include="Data\AlarmType.cs" />
+    <Compile Include="DataBaseTable\ModuleDto.cs" />
+    <Compile Include="DataBaseTable\RecipeManagementDto.cs" />
+    <Compile Include="DataBaseTable\SecurityLevelDto.cs" />
+    <Compile Include="DataEnum\SignalMode.cs" />
+    <Compile Include="DataBaseTable\SubSecurityLevelDto.cs" />
+    <Compile Include="Data\TableAttribute.cs" />
+    <Compile Include="DataBaseTable\LightConfigDto.cs" />
+    <Compile Include="Data\ViewModelBase.cs" />
+    <Compile Include="Events\AlarmUpdateEvent.cs" />
+    <Compile Include="Events\MachineMessageReceivedEvent.cs" />
+    <Compile Include="Events\RecipeEvent.cs" />
+    <Compile Include="InfrastructureModule.cs" />
+    <Compile Include="Interfaces\IAlarmService.cs" />
+    <Compile Include="Interfaces\IConnectableStreamProvider.cs" />
+    <Compile Include="Interfaces\IConnectionStringProvider.cs" />
+    <Compile Include="Interfaces\IHeaderProvider.cs" />
+    <Compile Include="Interfaces\IMachineService.cs" />
+    <Compile Include="Interfaces\IRecipeService.cs" />
+    <Compile Include="Data\AlarmInfo.cs" />
+    <Compile Include="Logging\GenericLoggingExtensions.cs" />
+    <Compile Include="Logging\ILogger.cs" />
+    <Compile Include="Logging\Log4NetLogger.cs" />
+    <Compile Include="Logging\Logger.cs" />
+    <Compile Include="Logging\LoggerExtensions.cs" />
+    <Compile Include="Logging\LoggingActivity.cs" />
+    <Compile Include="Logging\LoggingActivityExtensions.cs" />
+    <Compile Include="Logging\LogManager.cs" />
+    <Compile Include="Models\CommandMachineMessage.cs" />
+    <Compile Include="Models\AlarmMachineMessage.cs" />
+    <Compile Include="Models\IMessageDecoder.cs" />
+    <Compile Include="Models\MachineMessageDecoder.cs" />
+    <Compile Include="Models\MachineMessageFactory.cs" />
+    <Compile Include="Models\MachineMessage.cs" />
+    <Compile Include="Models\NamedPipeServer.cs" />
+    <Compile Include="Models\RecipeInfo.cs" />
+    <Compile Include="Models\StringMachineMessage.cs" />
+    <Compile Include="PipeInterfaces\IControlService.cs" />
+    <Compile Include="PipeService\ControlService.cs" />
+    <Compile Include="RegionName\RegionNames.cs" />
+    <Compile Include="Interfaces\IMachineDataService.cs" />
+    <Compile Include="DataBaseTableServices\AlarmService.cs" />
+    <Compile Include="Services\ConnectableStreamService.cs" />
+    <Compile Include="DataBaseTableServices\PackageInfoService.cs" />
+    <Compile Include="DataBaseTableServices\LotInfoService.cs" />
+    <Compile Include="DataBaseTableServices\PkgMotorSpeedService.cs" />
+    <Compile Include="DataBaseTableServices\PkgMotorPosService.cs" />
+    <Compile Include="DataBaseTableServices\RecipeManagementService.cs" />
+    <Compile Include="DataBaseTableServices\MotorPosService.cs" />
+    <Compile Include="DataBaseTableServices\JamInfoService.cs" />
+    <Compile Include="DataBaseTableServices\LightConfigService.cs" />
+    <Compile Include="Services\ExportImportService.cs" />
+    <Compile Include="Services\MachineDatabaseConnectionStringProvider.cs" />
+    <Compile Include="Services\MachineService.cs" />
+    <Compile Include="DataBaseTableServices\ModuleService.cs" />
+    <Compile Include="Services\RecipeService.cs" />
+    <Compile Include="DataBaseTableServices\SecurityLevelService.cs" />
+    <Compile Include="DataBaseTableServices\SubSecurityLevelService.cs" />
+    <Compile Include="SharedMem\LotSPCStatus.cs" />
+    <Compile Include="SharedMem\MotionControllerdataStatus.cs" />
+    <Compile Include="SharedMem\nsLotSPC\eConstants.cs" />
+    <Compile Include="SharedMem\nsLotSPC\eSpcByte.cs" />
+    <Compile Include="SharedMem\nsLotSPC\eSpcDbl.cs" />
+    <Compile Include="SharedMem\nsLotSPC\eSpcLng.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eInputIOdataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eMotorAlarmdataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eMotorEnabledataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eMotorHomedataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eMotorInPositiondataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eMotorNegativeLimitdataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eMotorPositiveLimitdataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\eOutputIOdataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\ePositiondataDbl.cs" />
+    <Compile Include="SharedMem\nsMotionControllerdata\ePositionErrordataDbl.cs" />
+    <Compile Include="SharedMem\nsRunMode\eConstOperation.cs" />
+    <Compile Include="SharedMem\nsRunMode\eRunModeLng.cs" />
+    <Compile Include="SharedMem\nsWaferData\eConstants.cs" />
+    <Compile Include="SharedMem\nsWaferData\eWaferByte.cs" />
+    <Compile Include="SharedMem\nsWaferData\eWaferDbl.cs" />
+    <Compile Include="SharedMem\nsWaferData\eWaferLng.cs" />
+    <Compile Include="SharedMem\nsWaferData\eWaferStr.cs" />
+    <Compile Include="SharedMem\RunModeStatus.cs" />
+    <Compile Include="SharedMem\WaferInfoStatus.cs" />
+    <Compile Include="Users\User.cs" />
+    <Compile Include="Utilities\GenericDatabase.cs" />
+    <Compile Include="Utilities\GenericUtility.cs" />
+    <Compile Include="Utilities\PropertyChangedEX.cs" />
+    <Compile Include="Views\ConfirmMessageBoxWindow.xaml.cs">
+      <DependentUpon>ConfirmMessageBoxWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\InformTypeMessageBoxView.xaml.cs">
+      <DependentUpon>InformTypeMessageBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PromptLanguageSelectionWindow.xaml.cs">
+      <DependentUpon>PromptLanguageSelectionWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PromptMessageBox.xaml.cs">
+      <DependentUpon>PromptMessageBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MessageBoxView.xaml.cs">
+      <DependentUpon>MessageBoxView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProgressBarView.xaml.cs">
+      <DependentUpon>ProgressBarView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProgressStatusWindow.xaml.cs">
+      <DependentUpon>ProgressStatusWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PromptInputDataWindow.xaml.cs">
+      <DependentUpon>PromptInputDataWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PromptManualKeyinWindow.xaml.cs">
+      <DependentUpon>PromptManualKeyinWindow.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="log4net.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>PublicSettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\IO_Off.png" />
+    <Resource Include="Resources\IconIndicator\IO_On.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\msg_jam.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\msg_warn.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\msg_cat1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\msg_cat2.png" />
+    <Resource Include="Resources\IconIndicator\msg_cat3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icon\accounttype.ico" />
+    <Resource Include="Resources\Icon\Advance.ico" />
+    <Resource Include="Resources\Icon\changename.ico" />
+    <Resource Include="Resources\Icon\delete.ico" />
+    <Resource Include="Resources\Icon\new_user.ico" />
+    <Resource Include="Resources\IconIndicator\no.ico" />
+    <Resource Include="Resources\Icon\password.ico" />
+    <Resource Include="Resources\Resource Library\lamp.bmp" />
+    <Resource Include="Resources\Resource Library\mainbackground_blue.png" />
+    <Resource Include="Resources\Resource Library\mainBackground_green.png" />
+    <Resource Include="Resources\Resource Library\mainBackground_greenblue.png" />
+    <Resource Include="Resources\Resource Library\mit-135x69.png" />
+    <Resource Include="Resources\Resource Library\pickplace_mit.ico" />
+    <Resource Include="Resources\IconIndicator\yes.ico" />
+    <Resource Include="Resources\IconIndicator\Jog.ico" />
+    <Resource Include="Resources\IconIndicator\NoJog.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icon\exit.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Alarm.png" />
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Datalog.png" />
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Jobs.png" />
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Recipe.png" />
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Setup.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Home.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_help.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Maintain.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_SecsGem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconLamp\lamp_amb.bmp" />
+    <Resource Include="Resources\IconLamp\lamp_gre.bmp" />
+    <Resource Include="Resources\IconLamp\lamp_grey.bmp" />
+    <Resource Include="Resources\IconLamp\lamp_red.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\motor_cs.bmp" />
+    <Resource Include="Resources\IconIndicator\motor_ct.bmp" />
+    <Resource Include="Resources\IconIndicator\motor_po.bmp" />
+    <Resource Include="Resources\IconIndicator\motor_ps.bmp" />
+    <Resource Include="Resources\IconIndicator\msg_offl.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnShaped\ZoomIn.png" />
+    <Resource Include="Resources\BtnShaped\ZoomOut.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnControl\BtnBgAqua.png" />
+    <Resource Include="Resources\BtnControl\BtnBgBrown.png" />
+    <Resource Include="Resources\BtnControl\BtnBgGreen.png" />
+    <Resource Include="Resources\BtnControl\BtnBgOrange.png" />
+    <Resource Include="Resources\BtnControl\BtnBgRed.png" />
+    <Resource Include="Resources\BtnControl\BtnBgWhite.png" />
+    <Resource Include="Resources\Icon\ProfilePhoto.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Shell\Machine.bmp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\IconIndicator\SelectedItem.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="ADODB">
+      <Guid>{B691E011-1797-432E-907A-4D8C69339129}</Guid>
+      <VersionMajor>6</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="ADOX">
+      <Guid>{00000600-0000-0010-8000-00AA006D2EA4}</Guid>
+      <VersionMajor>6</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Views\ConfirmMessageBoxWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\InformTypeMessageBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PromptLanguageSelectionWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PromptMessageBox.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\MessageBoxView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ProgressBarView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\ProgressStatusWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PromptInputDataWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\PromptManualKeyinWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnShaped\Next.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Shell\BG_Engineer.png" />
+    <Resource Include="Resources\Shell\BG_Operator.png" />
+    <Resource Include="Resources\Shell\BG_SuperUser.png" />
+    <Resource Include="Resources\Shell\BG_Technician.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icon\Orient0.png" />
+    <Resource Include="Resources\Icon\Orient180.png" />
+    <Resource Include="Resources\Icon\Orient270.png" />
+    <Resource Include="Resources\Icon\Orient90.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MItLib.Components\MitLib.Components.csproj">
+      <Project>{93D97857-218B-4933-AEE6-021B34340EB1}</Project>
+      <Name>MitLib.Components</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MitLib.Utility\MitLib.Utility.csproj">
+      <Project>{DF1E3C11-4A6C-4FDC-916C-E7BA59BBE835}</Project>
+      <Name>MitLib.Utility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnShaped\ZoomReset.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Shell\Flipper.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Shell\PNP.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\BtnNavigation\mainMenuBtn_Exit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Icon\comm_connect.ico" />
+    <Resource Include="Resources\Icon\comm_disconnect.ico" />
+    <Resource Include="Resources\Icon\nw_connect.ico" />
+    <Resource Include="Resources\Icon\nw_disconnect.ico" />
+    <Resource Include="Resources\Icon\SendData.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Shell\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Image\WaferPickOrientation.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Image\WaferLoadOrientation.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Image\Arrow.png" />
+    <Resource Include="Resources\Image\ArrowLeft.png" />
+    <Resource Include="Resources\Image\ArrowRight.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Shell\MachineTrack.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

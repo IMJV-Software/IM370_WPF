@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="MitLib.Modules.Maintenance.Views.MaintenanceIOInputView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:viewModels="clr-namespace:MitLib.Modules.Maintenance.ViewModels"
+             xmlns:converters="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+             mc:Ignorable="d"
+             d:DesignHeight="300" d:DesignWidth="400">
+    <UserControl.Resources>
+        <converters:IOStatusConverter x:Key="IOStatusConverter"/>
+    </UserControl.Resources>
+    <Expander IsExpanded="{Binding IsPageExpanded}" Header="{Binding LGInputs}" ExpandDirection="Right" Template="{StaticResource MiTVertiHeaderExpander}">
+        <GroupBox Header="{Binding GroupHeader}"
+                  Height="Auto">
+            <Grid>
+                <DataGrid ItemsSource="{Binding IOInputList}"
+                          AreRowDetailsFrozen="True"
+                          FrozenColumnCount="1">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="SizeToCells" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Source="{Binding InputStatus, Converter={StaticResource IOStatusConverter}}" Margin="{DynamicResource GlobalMargin}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Input Name" Width="Auto" Binding="{Binding Path=InputName}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+    </Expander>
+</UserControl>

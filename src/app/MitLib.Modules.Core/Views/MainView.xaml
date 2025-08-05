@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="MitLib.Modules.Core.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:prism="http://www.codeplex.com/prism"
+             xmlns:inf="clr-namespace:MitLib.Infrastructure;assembly=MitLib.Infrastructure"
+             xmlns:local="clr-namespace:MitLib.Infrastructure.Behavior;assembly=MitLib.Infrastructure"
+             xmlns:viewinfo="clr-namespace:MitLib.UserControls.UCSystemInfo;assembly=MitLib.UserControls.UCSystemInfo"
+             mc:Ignorable="d"
+             d:DesignHeight="500" d:DesignWidth="1200">
+    <DockPanel Background="{StaticResource GlobalPageBackground}">
+        <Grid DockPanel.Dock="Left">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <viewinfo:SystemInfoView Grid.ColumnSpan="2" />
+
+            <UniformGrid Grid.Column="1" Grid.Row="0" Columns="1" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Grid DockPanel.Dock="Left">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Button Grid.Row="0" Content="Home XZ" Command="{Binding cmdHomeXZ}" 
+                            Visibility="{Binding IsLoaderUnloader, Converter={StaticResource BoolToVis}}"/>
+                    <Button Grid.Row="1" Content="Gripper On" Command="{Binding cmdGripperOn}" 
+                            Visibility="{Binding IsLoaderUnloader, Converter={StaticResource BoolToVis}}"/>
+                    <Button Grid.Row="2" Content="Gripper Off" Command="{Binding cmdGripperOff}" 
+                            Visibility="{Binding IsLoaderUnloader, Converter={StaticResource BoolToVis}}"/>
+                    <ComboBox Grid.Row="3" ItemsSource="{Binding SlotList}" Text="{Binding SelectedSlot}" HorizontalAlignment="Center"
+                              Visibility="{Binding IsLoaderUnloader, Converter={StaticResource BoolToVis}}"/>
+                    <Button Grid.Row="4" Content="Slot Number Set" Command="{Binding cmdSlotNumber}" 
+                            Visibility="{Binding IsLoaderUnloader, Converter={StaticResource BoolToVis}}"/>
+                </Grid>
+            </UniformGrid>
+            <UniformGrid Grid.Column="0" Grid.Row="1" Columns="1" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                <Button Content="{Binding LGTransferSet}" Command="{Binding cmdAutoTransferSetting}" Width="Auto" 
+                        Visibility="{Binding IsTransferSetEnable, Converter={StaticResource BoolToVis}}"/>
+            </UniformGrid>
+            <UniformGrid Grid.Column="1" Grid.Row="1" Columns="1" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                <Button Content="Datalog WaferMap" Command="{Binding cmdNavDatalogWaferMap}" />
+            </UniformGrid>
+        </Grid>
+    </DockPanel>
+</UserControl>

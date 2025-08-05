@@ -1,0 +1,58 @@
+﻿<Window x:Class="MitLib.Modules.Wafer.Views.PromptChangeBinCodeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:conv="clr-namespace:MitLib.Infrastructure.Converters;assembly=MitLib.Infrastructure"
+        xmlns:mitCtrl ="clr-namespace:MitLib.Components.MiTControl;assembly=MitLib.Components"
+        Title="Change Bin Code"
+        Width="450"
+        Height="250"
+        mc:Ignorable="d"
+        d:DesignHeight="300" d:DesignWidth="400"
+        WindowStartupLocation="{StaticResource MiTPopUpWndLocation}"
+        Style="{StaticResource MiTPopUpWindowStyle}">
+    <Window.Resources>
+        <conv:BackgoundConverter x:Key="BackgroundColorConverter" />
+        <Style TargetType="TextBlock" BasedOn="{StaticResource MiTStaticTxtStyle}" />
+        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <EventSetter Event="TextBox.PreviewTextInput" Handler="NumberValidationTextBox" />
+            <Setter Property="Width" Value="120" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row ="0" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.2*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock  Grid.Row ="0" Grid.Column="1" TextAlignment="Right" VerticalAlignment="Center" Text ="Bin Code(decimal):" />
+            <TextBox  Grid.Row ="0" Grid.Column="2" Text="{Binding BinCode, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}" UndoLimit="255" />
+            <TextBlock   Grid.Row ="0" Grid.Column="3" HorizontalAlignment="Left" VerticalAlignment="Center" Text ="[0~255]" />
+            <TextBlock  Grid.Row ="1" Grid.Column="1" TextAlignment="Right" VerticalAlignment="Center" Text ="Bin Color:" />
+            <Button Style="{x:Null}" Grid.Row ="1" Grid.Column="2" Width="50" Height ="50" Margin="5" Foreground="Black"
+                                            Content=""
+                                            Background="{Binding BinColor, Converter={StaticResource BackgroundColorConverter},RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window}}"
+                                            BorderThickness="3"
+                                            BorderBrush="DarkBlue"
+                                            Click="Color_Click" />
+        </Grid>
+        <UniformGrid Grid.Row="1" Rows="1" FlowDirection="LeftToRight" HorizontalAlignment="Center">
+                <Button Content="OK" Click="OK_Click" />
+                <Button Content="Cancel" Click="Cancel_Click" />
+        </UniformGrid>
+    </Grid>
+</Window>
